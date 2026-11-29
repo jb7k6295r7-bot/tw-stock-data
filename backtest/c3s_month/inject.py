@@ -4,7 +4,7 @@
 與 produce.py 的正式產出（stage/summary.json、舊版 raw 換股單）比對。輸出只寫 --out。
 
 判準（finalize.py 用）：
-  換股單 proxy 模式（＝ 正式單的做法：e 開盤 ≈ 月底收盤，只用 ≤ M 的資料）除構造欄外逐欄相同；
+  換股單（forward 簿 ＝ 主要、主臂續抱簿 ＝ 描述，兩張都驗）proxy 模式（＝ 正式單的做法：e 開盤 ≈ 月底收盤，只用 ≤ M 的資料）除構造欄外逐欄相同；
   構造欄 ＝ 換股日、月底、記錄時間、備註（e 在不在資料內才不同）。
   auto 模式（e 在資料內 ⇒ exact，用假的 e 開盤價成交）只記錄差異、不當判準：有賣有買的月份，賣出所得 ＝ 股數 × 假開盤價，買得到幾檔本來就會跟著假價變。
   C3sF：M 的濾網（擋／不擋、SPY 還原收盤、200 日線）相同。停用條件：主臂判後級、原因、R12、D 相同；前瞻 ② 簿級別、原因相同。
@@ -88,19 +88,21 @@ CM.patch_forward_now(F, C11)
 R = K.rworld(); cal = R["cal"]
 Mi = int(cal.searchsorted(pd.Timestamp(M)))
 S = json.load(open(os.path.join(a.stage, "summary.json"), encoding="utf-8"))
-real = list(csv.reader(open(S["換股單"]["舊版raw"]["路徑"], encoding="utf-8-sig")))
-rc, rr = real[0], dict(zip(real[0], real[1]))
 by_constr = {3, 4, 24, 25}       # 換股日（資料內 vs 資料外）、月底、記錄時間、備註（「e 在資料外」字樣）
 rep = {"KIND": KIND, "假列": [str(fake[0].date()), str(fake[-1].date()), k], "注入後 cal 最後": str(cal[-1].date())}
 tick = R["Wd"]["tick"]
-for mode in ("auto", "proxy"):
-    o, T = OPS.order_for(Mi, "main", mode)
-    cols, row = OPS.order_row(o, T)
-    assert cols == rc
-    diff = [(c, rr[c], row[c]) for c in cols if rr[c] != row[c]]
-    rep[mode] = {"實際模式": o["mode"], "不同欄": diff, "除構造欄外相同": all(rc.index(c) in by_constr for c, _, _ in diff),
-                 "賣": [str(tick[j]) for j, _ in o["sells"]], "買": [str(tick[j]) for j in o["buys"]],
-                 "換股後持股": [str(tick[j]) for j in o["after"]], "候補": [str(tick[j]) for j in o["cand"]]}
+for book in ("forward", "main"):                 # seq533：forward 簿是主要換股單；主臂續抱簿是描述附件，兩張都驗
+    real = list(csv.reader(open(S["換股單"][book]["舊版raw"]["路徑"], encoding="utf-8-sig")))
+    rc, rr = real[0], dict(zip(real[0], real[1]))
+    rep[book] = {}
+    for mode in ("auto", "proxy"):
+        o, T = OPS.order_for(Mi, book, mode)
+        cols, row = OPS.order_row(o, T)
+        assert cols == rc
+        diff = [(c, rr[c], row[c]) for c in cols if rr[c] != row[c]]
+        rep[book][mode] = {"實際模式": o["mode"], "不同欄": diff, "除構造欄外相同": all(rc.index(c) in by_constr for c, _, _ in diff),
+                           "賣": [str(tick[j]) for j, _ in o["sells"]], "買": [str(tick[j]) for j in o["buys"]],
+                           "換股後持股": [str(tick[j]) for j in o["after"]], "候補": [str(tick[j]) for j in o["cand"]]}
 # C3sF：同一 update() 寫到 OUT（⛔ 不寫 repo）
 F.update(M, root=iroot, fwd=os.path.join(OUT, "us_c3sf"), priv=os.path.join(OUT, "priv"))
 fi = [x for x in csv.DictReader(open(os.path.join(OUT, "us_c3sf", "filter.csv"), encoding="utf-8-sig")) if x["月底"] == M]
@@ -113,7 +115,7 @@ assert MEs[-1] == Mi, "注入後 M 應為已結束月底"
 st = SR.path_stats(eq, R["B"], a0, Mi, MEs); lv = SR.levels(st["RJ"], st["D"], ST.X_FIX, ST.DMAX_FIX)
 rep["主臂"] = {"R12": float(st["R12"][-1]), "D": float(st["D"][-1]), "判後級": lv[-1]["L"], "原因": lv[-1]["why"] or "正常", "月序": len(MEs)}
 fw = ST.month_level(M)
-rep["前瞻②"] = {"級別": fw["級別"], "原因": fw["原因"]}
+rep["前瞻②"] = {"級別": fw["級別"], "原因": fw["原因"], "R": fw.get("R"), "D": fw.get("D")}
 json.dump(rep, open(os.path.join(OUT, "inject.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=str)
-print(f"注入 {KIND}：proxy 除構造欄外相同 {rep['proxy']['除構造欄外相同']}｜auto({rep['auto']['實際模式']}) {rep['auto']['除構造欄外相同']}"
-      f"｜濾網 {fi[0]['濾網'] if fi else None}｜主臂級 {rep['主臂']['判後級']}｜前瞻② {rep['前瞻②']['級別']}")
+print(f"注入 {KIND}：forward 簿 proxy 除構造欄外相同 {rep['forward']['proxy']['除構造欄外相同']}｜主臂 proxy {rep['main']['proxy']['除構造欄外相同']}"
+      f"｜濾網 {fi[0]['濾網'] if fi else None}｜forward 簿級 {rep['前瞻②']['級別']}｜主臂級（描述）{rep['主臂']['判後級']}")

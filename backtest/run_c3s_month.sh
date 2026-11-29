@@ -10,15 +10,18 @@
 #   1 快速判斷：沒給 --month 時，M ＝ 上一個日曆月最後一個 NYSE 交易日（c3s_month/c3sm_cal.py 規則日曆）；
 #     只在「M 的換股單還沒出、而且今天（台北）在 M 之後 1～5 個日曆日內」才進正式流程；其他日子幾秒內退出 0（不 fetch、不建快照）
 #   2 鎖 ~/us_work/c3s_month/.lock（flock）；已有一個在跑 ⇒ 記 log 後退出 0。log 追加到 backtest/forward/us_c3s_month.log（台北時間）
-#   3 重複跑安全：M 已出單（~/us_work/c3s_month/<M>/delivered.json，含驗算通過紀錄）⇒ 略過；repo 已有 order_<M>.csv（手動補記等）⇒ 也略過、不覆蓋
+#   3 重複跑安全：M 已出單（~/us_work/c3s_month/<M>/delivered.json，含驗算通過紀錄）⇒ 略過；repo 已有 order_<M>_forward.csv（手動補記等）⇒ 也略過、不覆蓋
 #     同一資料 commit 已驗算不過 ⇒ 略過（退出 1），等新資料或人工
 #   4 資料到了沒：git -C ~/us-stock-data fetch（⛔ 不 pull、不改工作樹）後用 origin/main 最新 commit；c3s_month/data_ready.py：
 #     M 那天 SPY、^GSPC 有列，且 S&P 500 現役成分有 M 那一列的檔數 ≥ 前一交易日的 98%；^GSPC 已有下月資料時以資料日曆覆核月底
 #     未到 ⇒ 不出單；過了預期時間（M 的次日 13:00 台北）才寫「未到」信（同一原因只寫一次），之前只記 log
 #   5 產出（M 之後的列全部截掉）：rebuild_usdata.sh 抽唯讀快照 ⇒ c3s_month/cut_root.py 截到 M ⇒ build_world.py 建本期世界 ⇒
-#     produce.py（程式 f56133f55a：researchUSC3s_ops --month M、新版 e71b5bc77e 全名欄、forward_us_c3sf --month M、forward_us_c11 --month M、
-#     researchUSC3s_stop --month M ＋主臂續抱簿級別）⇒ inject.py ones／rand ⇒ finalize.py（驗算判定、加註、sha）
-#   6 驗算不過或程式錯誤 ⇒ 不出單，寫「未出」信；通過 ⇒ deliver()：_營量觀察/c3s_<M>.md ＋ c3s_<M>_order.csv（新版、含全名欄）；⛔ 信箱只寫 _營量觀察/（同 run_daily_list.sh 規則 6）
+#     produce.py（程式 f56133f55a：⭐ researchUSC3s_ops --month M --book forward（主要，裁定 seq533）＋ --month M 主臂續抱簿（只當描述）、
+#     新版 e71b5bc77e 全名欄、forward 簿完整持股、forward_us_c3sf --month M、forward_us_c11 --month M、
+#     ⭐ researchUSC3s_stop --month M（forward 簿級別）＋主臂續抱簿級別（描述）⇒ inject.py ones／rand ⇒ finalize.py（驗算判定、加註、sha）
+#   6 驗算不過或程式錯誤 ⇒ 不出單，寫「未出」信；通過 ⇒ deliver()：_營量觀察/c3s_<M>.md ＋ c3s_<M>_order.csv（forward 簿、新版含全名欄）
+#     ＋ c3s_<M>_holdings.csv（換股後完整持股：代號、全名、目標權重 12.5%、空槽 ＝ 現金）＋ c3s_<M>_main_描述.csv（主臂續抱簿，描述）；
+#     ⛔ 信箱只寫 _營量觀察/（同 run_daily_list.sh 規則 6）。使用者實際欄文字在 c3s_month/finalize.py 檔頭 USER_ACTUAL（使用者改決定時由回測線改）
 #   7 repo（只正式模式）：產出檔複製到 ~/tw-p17 對應路徑，git add 指定檔、commit（只含那幾個檔）、push 到 claude/stock-analysis-backtest-iv9xji
 #     共用世界檔 ~/us_work/a4/world.npz 換成本期版，舊檔備份成 world_<舊檔月底>.npz
 #   8 退出碼：成功、略過、資料未到 0；失敗 1
@@ -78,7 +81,7 @@ else
   GATE="換股窗第 $DAYS 天"
 fi
 
-setm() { M="$1"; MD=${M//-/}; WD="$WROOT/$M"; ORD="$RDST/backtest/resultsUSC/C3s/ops/order_$MD.csv"; mkdir -p "$WD"; }
+setm() { M="$1"; MD=${M//-/}; WD="$WROOT/$M"; ORD="$RDST/backtest/resultsUSC/C3s/ops/order_${MD}_forward.csv"; mkdir -p "$WD"; }
 setm "$M"
 
 # 未出信（同一原因只寫一次）：notice <原因短語> <內文>
@@ -104,10 +107,12 @@ notice() {
 
 # 出單（測試模式 MB 在 C3S_OUT 底下）
 deliver() {
-  local ts="$1" f d
+  local ts="$1" f src dst
   mkdir -p "$MB" || return 1
-  d="$MB"
-  cp "$WD/stage/final/order_$MD.csv" "$d/c3s_${M}_order.csv.tmp" && mv "$d/c3s_${M}_order.csv.tmp" "$d/c3s_${M}_order.csv" || return 1
+  for src in order_fwd:order holdings:holdings order_main:main_描述; do       # forward 簿換股單、完整持股、主臂（描述）
+    dst="$MB/c3s_${M}_${src#*:}.csv"
+    cp "$WD/stage/final/${src%%:*}.csv" "$dst.tmp" && mv "$dst.tmp" "$dst" || return 1
+  done
   f="$MB/c3s_$M.md"
   cp "$WD/stage/final/mail.md" "$f.tmp" && mv "$f.tmp" "$f" || return 1
   DELIVERED="$f"
