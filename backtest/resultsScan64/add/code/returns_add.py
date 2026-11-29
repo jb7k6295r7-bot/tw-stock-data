@@ -5,6 +5,7 @@
   - 因子清單只有 S29、S87（S30 登錄歧義不跑）；
   - Bonferroni 依 seq526：同族 64＋新格數，新格數未定（4 或 5）⇒ 0.05/68 與 0.05/69 兩種都算、並列；
   - 另報自助法雙尾 p（百分位法 2×min 尾比例，只描述；判語照區間）。
+seq533：加 S83 漲停次數（官方漲跌停價；判語門檻只用 0.05/69；「判語固定附註」欄寫必連講）；正式跑必須指定格：returns_add.py real S83。
 用法：returns_add.py dry  ⇒ 報酬全寫 0（還原收盤一律換 1），輸出到 ~/scanadd/dry/；
       returns_add.py real ⇒ 正式跑，輸出到 ~/scanadd/。"""
 import os, sys, time
@@ -30,8 +31,11 @@ B, BLOCK, SEED = 4000, 6, 5
 COST = 0.00585
 SPEC = [("S29", "籌碼", "內部人持股增加", "橫斷面", "high"),
         ("S87", "籌碼", "董監持股比例水準", "橫斷面", "high"),
-        ("S30", "籌碼", "內部人質押比上升（seq527：董監質押比月變化）", "橫斷面", "high")]
+        ("S30", "籌碼", "內部人質押比上升（seq527：董監質押比月變化）", "橫斷面", "high"),
+        ("S83", "價量技術", "漲停次數（官方漲跌停價，seq533）", "橫斷面", "high")]   # factors/S83.parquet 由 s83_limit.py 產生；判語門檻只用 0.05/69（seq533）
+NOTE = {"S83": "前組其實是「20 日內有過漲停的全部股票」，不是真的五分之一；前組幾乎是 S10 樂透型前組的子集；只有 2015 起"}
 ONLY = sys.argv[2:]            # 指定只跑哪幾格（seq527：S30 單獨補跑，S29、S87 不重跑）；結果併入既有 result_add.csv
+assert MODE != "real" or ONLY, "正式跑必須指定格（例：returns_add.py real S83），S29／S87／S30 已入庫不重跑"
 if ONLY:
     SPEC = [s for s in SPEC if s[0] in ONLY]
     assert len(SPEC) == len(ONLY), ONLY
@@ -211,7 +215,8 @@ def main():
                          "假訊號_Q1−Q5": fmt(zs["q15"]["mean"], 5), "假訊號_IC": fmt(zs["ic"]["mean"]), "假訊號_扣成本後": fmt(zs["net"]["mean"], 5),
                          "描述標籤(0053,95%)": lab if sg == "確認" else "",
                          "依門檻落點(確認段,0.05/68)": vd["68"] if sg == "確認" else "", "依門檻落點(確認段,0.05/69)": vd["69"] if sg == "確認" else "",
-                         "假訊號落點(0.05/68)": vs["68"] if sg == "確認" else "", "假訊號落點(0.05/69)": vs["69"] if sg == "確認" else ""})
+                         "假訊號落點(0.05/68)": vs["68"] if sg == "確認" else "", "假訊號落點(0.05/69)": vs["69"] if sg == "確認" else "",
+                         **({"判語固定附註": NOTE[code] if sg == "確認" else ""} if code in NOTE else {})})
             shuf.append(dict(code=code, seg=sg, mean=zs["ex"]["mean"], lo95=zs["ex"]["lo95"], hi95=zs["ex"]["hi95"],
                              loB68=zs["ex"]["loB68"], hiB68=zs["ex"]["hiB68"], loB69=zs["ex"]["loB69"], hiB69=zs["ex"]["hiB69"], n=zs["n"]))
         print(code, vd, "| shuf", vs, f"{time.time() - t1:.0f}s", flush=True)
