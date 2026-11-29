@@ -49,7 +49,7 @@ def c1():
     out = {}
     for k, sh in (("seq2", "800ad3a4bcacd7da"), ("seq1", "2f0f5925257a3260")):
         fs = []
-        for d in ["/mnt/c/SynologyDrive/跨線信箱"] + sorted(glob.glob("/mnt/c/SynologyDrive/跨線信箱/_封存-*")):
+        for d in ["/mnt/d/跨線信箱"] + sorted(glob.glob("/mnt/d/跨線信箱/_封存-*")):
             fs += [f for f in glob.glob(os.path.join(d, "*.md")) if f"sha{sh}" in os.path.basename(f)]
         out[k] = {"檔數": len(fs), "相符": bool(fs) and all(my_sha(f) == sh for f in fs)}
     return out

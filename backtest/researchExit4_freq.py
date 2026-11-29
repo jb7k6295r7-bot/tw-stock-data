@@ -70,7 +70,7 @@ from backtest import research11 as R11                      # noqa: E402  limit_
 from backtest import tradability as TRD                     # noqa: E402  CUT
 
 REG_SHA = "e86e45b37aaa66e2"
-MAILBOX = "/mnt/c/SynologyDrive/跨線信箱"
+MAILBOX = "/mnt/d/跨線信箱"
 OUT = os.environ.get("X4F_OUT", os.path.expanduser("~/tw-p17/backtest/resultsExit4/freq"))
 EXR_PKL = os.path.expanduser("~/b2fwork/exrtab_b5532121f8d8.pkl")
 THR, THR5, THR25 = 0.15, -0.05, -0.25

@@ -7,7 +7,7 @@
     cd ~/tw-p17 && PYTHONPATH=~/tw-p17 ~/tw-p16/.venv/bin/python -m backtest.researchLampCensus [--src 清單1.csv 清單2.csv ...] [--dry --out 目錄]
     對帳：PYTHONPATH=~/tw-p17 ~/tw-p16/.venv/bin/python -m backtest.researchLampCensus_check [--out 目錄]
     --dry：照算但輸出到 --out（預設 ~/rtfwork/lampcensus_dry，⛔ 不寫 repo），先跑通再出數。
-輸入（預設）：/mnt/c/SynologyDrive/跨線信箱/附件-近年燈號普查訊號清單v3_產業分析線-20261025-1610.csv（44 列）；電子類清單（產業代碼 24～28）來時用 --src 一起給。
+輸入（預設）：/mnt/d/跨線信箱/附件-近年燈號普查訊號清單v3_產業分析線-20261025-1610.csv（44 列）；電子類清單（產業代碼 24～28）來時用 --src 一起給。
      複本存輸出夾 signals_input.csv（第 2 份起 signals_input_2.csv …）。
 輸出：rows.csv（每訊號×每檔×每段）、caps.csv、signals.csv（每訊號一列）、stats.csv、summary.md、main.json、run.log
 
@@ -55,9 +55,9 @@ os.chdir(os.path.expanduser("~/tw-p17"))
 from backtest import researchV41EV as V                    # noqa: E402
 from backtest import researchTopSell_freq as TS             # noqa: E402
 
-SRC = "/mnt/c/SynologyDrive/跨線信箱/附件-近年燈號普查訊號清單v4_加判定把握_產業分析線-20261025-1830.csv"
-SRC_E = "/mnt/c/SynologyDrive/跨線信箱/附件-電子類燈號普查訊號清單v5_產業分析線-20261026-0130.csv"   # 產業 seq50：v5 取代 v4（E38 補回、E29 燈 2 改兩可）   # 產業 seq45：v4 取代 v3（加判定把握、兩可理由欄）
-SRC_V3 = "/mnt/c/SynologyDrive/跨線信箱/附件-近年燈號普查訊號清單v3_產業分析線-20261025-1610.csv"
+SRC = "/mnt/d/跨線信箱/附件-近年燈號普查訊號清單v4_加判定把握_產業分析線-20261025-1830.csv"
+SRC_E = "/mnt/d/跨線信箱/附件-電子類燈號普查訊號清單v5_產業分析線-20261026-0130.csv"   # 產業 seq50：v5 取代 v4（E38 補回、E29 燈 2 改兩可）   # 產業 seq45：v4 取代 v3（加判定把握、兩可理由欄）
+SRC_V3 = "/mnt/d/跨線信箱/附件-近年燈號普查訊號清單v3_產業分析線-20261025-1610.csv"
 OUT = "backtest/resultsLampCensus"
 DRY_OUT = os.path.expanduser("~/rtfwork/lampcensus_dry")
 COST = V.COST_TW

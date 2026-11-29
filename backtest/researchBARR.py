@@ -67,7 +67,7 @@ UG.set_gate_v2(True)
 
 TIME = "2026-10-10 23:55（台北）"
 REG_SHA = "e5021a177af9277d"
-MAILBOX = "/mnt/c/SynologyDrive/跨線信箱"
+MAILBOX = "/mnt/d/跨線信箱"
 EOTC = os.path.expanduser("~/earlydata/eotc_f65bb03e11/otc/data")
 MAIN = RR.H2D
 OUT = os.path.expanduser("~/tw-p17/backtest/resultsBARR")

@@ -34,7 +34,7 @@ os.chdir(os.path.expanduser("~/tw-p17"))
 from backtest import tradecheck as TC
 
 OUT = "backtest/resultsTradeCheck"
-HOLD = "/mnt/c/SynologyDrive/跨線信箱/_持股/持股.csv"
+HOLD = "/mnt/d/跨線信箱/_持股/持股.csv"
 NPL = 200
 SEED = 20261002
 FRAC = {"營量 v1": 0.05, "營飆 v1": 0.10}

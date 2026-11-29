@@ -125,7 +125,7 @@ from backtest import rerun17 as RR                          # noqa: E402
 TIME = "2026-11-10（台北）"
 OUT = "backtest/resultsGroupRevUp/freq"
 WORK = os.path.expanduser("~/grpwork")
-MAILBOX = "/mnt/c/SynologyDrive/跨線信箱"
+MAILBOX = "/mnt/d/跨線信箱"
 REG_SHA, REG_BYTES = "e72a759aefc7bfdc", 6686
 NSEED = int(os.environ.get("GRU_NSEED", "200"))
 STRATS = {"營量": dict(H=60, N=20, gate=False, seed0=RR.P1_SEED0),

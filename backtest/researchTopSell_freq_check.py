@@ -37,7 +37,7 @@ from backtest import researchTopSell_freq as TS             # noqa: E402
 from backtest import researchIndMom_freq as IMF             # noqa: E402
 from backtest import researchAddOn as RA                    # noqa: E402
 
-MAILBOX = "/mnt/c/SynologyDrive/跨線信箱"
+MAILBOX = "/mnt/d/跨線信箱"
 
 
 def sha_of(f):

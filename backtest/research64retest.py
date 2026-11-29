@@ -41,7 +41,7 @@ from . import data as D
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "results64retest")
-DTB3_DEF = "/mnt/c/SynologyDrive/跨線信箱/DTB3.csv"
+DTB3_DEF = "/mnt/d/跨線信箱/DTB3.csv"
 WA = ("2018-01-15", "2026-08-24"); WB = ("2022-01-03", "2026-08-24")
 STRESS = MX.STRESS; P08 = MX.P08
 LIMIT = -0.70

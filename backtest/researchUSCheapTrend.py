@@ -83,7 +83,7 @@ from backtest import researchUSFairValue_freq as FQ   # noqa: E402
 from backtest import researchUSFairValue as FV         # noqa: E402
 
 REG_NAME = ("登錄全文-美股便宜加趨勢轉強_合理價可買再切趨勢四態_美股策略線_seq1_sha68b7253a5f696d15-3718B-20261028-1452.md")
-REG_DIR = os.environ.get("US_CT_REG_DIR", "/mnt/c/SynologyDrive/跨線信箱")
+REG_DIR = os.environ.get("US_CT_REG_DIR", "/mnt/d/跨線信箱")
 REG_SHA16, REG_BYTES = "68b7253a5f696d15", 3718
 RULING = "seq484"                      # 正式跑閘門（沿革：seq482 → seq484）
 FIXED_VERDICT = "還沒測（依構造，7 群 < 24）"   # 裁定 seq484 §一：事先固定，不看數字

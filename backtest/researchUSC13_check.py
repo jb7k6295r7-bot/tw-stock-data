@@ -31,7 +31,7 @@ import pandas as pd
 ROOT = os.path.expanduser("~/usdata/60d2f99/data/macro")
 OUT = os.path.expanduser("~/tw-p17/backtest/resultsUSC13")
 WORK = os.path.expanduser("~/us_work/usc13")
-REGF = "/mnt/c/SynologyDrive/跨線信箱/登錄全文-USREG-C13_VIX分層進場_seq1_美股策略線_shad72fc2fdccf2c4c0-3535B-20261019-2234.md"
+REGF = "/mnt/d/跨線信箱/登錄全文-USREG-C13_VIX分層進場_seq1_美股策略線_shad72fc2fdccf2c4c0-3535B-20261019-2234.md"
 END = "2026-09-30"
 THR = (30.0, 50.0, 75.0); W = (0.2, 0.3, 0.5)
 R = {}

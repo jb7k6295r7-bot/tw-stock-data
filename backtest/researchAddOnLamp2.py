@@ -34,7 +34,7 @@ sys.path.insert(0, os.path.expanduser("~/tw-p17")); sys.path.insert(0, os.path.e
 os.chdir(os.path.expanduser("~/tw-p17"))
 from backtest import researchLampCensus as LC               # noqa: E402
 
-MB_DIR = "/mnt/c/SynologyDrive/跨線信箱/"
+MB_DIR = "/mnt/d/跨線信箱/"
 F_WIN = MB_DIR + "附件-舊16段大漲燈1燈2月份_產業分析線-20261025-1455.csv"
 F_LOSE = MB_DIR + "附件-舊15段失敗燈2月份_產業分析線-20261025-1525.csv"
 V41 = "backtest/resultsV41EV"

@@ -8,7 +8,7 @@
    D4 seq=8 §4-2 逐字指名籌碼來源是 **`newdim.csv.gz`** ⇒ ⛔ **那個檔不存在**。
    查過的樹：~/tw-p17（本線 worktree，含 data/ 全樹）／git --all 全歷史（從未 A 過這個檔名）／
             ~/tw-stock-data、~/tw-p16、~/tw-trial 三個 worktree／
-            /mnt/c/SynologyDrive/跨線信箱／/mnt/c/SynologyDrive/投資 全樹
+            /mnt/d/跨線信箱／/mnt/d/投資 全樹
    ⇒ 「newdim」這個字只出現在 D4 全文與兩封信的【文字】裡，⛔ 沒有對應的檔案。
    ⇒ ⭐ 所以本支用【實際存在的】籌碼來源做閘：
       data/universe/inst（上市）＋ data/universe/otcinst（上櫃）

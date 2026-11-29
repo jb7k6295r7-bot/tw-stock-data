@@ -75,7 +75,7 @@ from backtest import universe_gate as UG                    # noqa: E402
 UG.set_gate_v2(True)
 
 REG_SHA = "1d295bb0edd70326"
-MAILBOX = "/mnt/c/SynologyDrive/跨線信箱"
+MAILBOX = "/mnt/d/跨線信箱"
 OUT = "backtest/resultsIndMom/freq"
 WORK = os.path.expanduser("~/b2fwork")
 PARTS_GIT = ["data/meta/industry_hist", "data/meta/industry.csv", "data/meta/stocks.csv", "data/mops/revenue_hist", "data/early/revenue",

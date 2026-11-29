@@ -12,7 +12,7 @@
 from __future__ import annotations
 import os, re, sys, datetime
 
-BOX = "/mnt/c/SynologyDrive/跨線信箱"
+BOX = "/mnt/d/跨線信箱"
 names = [n for n in os.listdir(BOX) if os.path.isfile(os.path.join(BOX, n)) and "回✖" in n]
 
 

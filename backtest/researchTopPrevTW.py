@@ -93,7 +93,7 @@ from backtest import researchIndRev_prereg as PRE           # noqa: E402
 
 TIME = "2026-10-14 00:22（台北）"
 REG_SHA = "175d13ec810ad683"
-MAILBOX = "/mnt/c/SynologyDrive/跨線信箱"
+MAILBOX = "/mnt/d/跨線信箱"
 OUT = "backtest/resultsTopPrevTW"
 WORK = os.path.expanduser("~/topprevwork")
 V2DATA = os.path.expanduser("~/earlydata/950ad26e12/reduce_v2/data")

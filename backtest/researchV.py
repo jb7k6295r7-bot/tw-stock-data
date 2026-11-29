@@ -39,7 +39,7 @@ import pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 OUT = os.path.join(HERE, "resultsV")
-DBDRAFT = "/mnt/c/SynologyDrive/投資/資料庫用/草稿/early_checks_out.json"
+DBDRAFT = "/mnt/d/投資/資料庫用/草稿/early_checks_out.json"
 ANN = 245
 B_BOOT = 20_000
 BOOT_SEED = 20260927

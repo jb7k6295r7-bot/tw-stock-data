@@ -254,7 +254,7 @@ from backtest import research11 as R11
 
 TAG2 = "2026-10-05 08:30（台北）"
 REG2 = "PREREG重大訊息類別反應 seq2（台股策略線 sha b48ee3f4f02bf049）｜裁定 seq298（N＝36）、seq302（凍結開算、含早年）"
-SEQ2_REF = "/mnt/c/SynologyDrive/跨線信箱/附件-重大訊息分類_seq2_台股策略線-20261005-0809.py"
+SEQ2_REF = "/mnt/d/跨線信箱/附件-重大訊息分類_seq2_台股策略線-20261005-0809.py"
 SEQ2_SHA256 = "e25bd78fe7a7f00b400158568aa9041a9f937b0b07bd57e2b0f0fbc1d9ec7e9e"
 # ⭐ 逐字照搬（台股策略線 1005-0809 附件；一個位元組都沒改）；用 exec 載入，免得改名時動到內容
 SEQ2_SRC = '''import re

@@ -13,7 +13,7 @@ import hashlib
 import os
 import re
 
-BOX = "/mnt/c/SynologyDrive/跨線信箱"
+BOX = "/mnt/d/跨線信箱"
 REPORT = os.path.expanduser("~/tw-p17/backtest/resultsp17/P17_REPORT.md")
 # ⭐ 改版時只改這三行（⛔ 其餘不動）：台股策略線每出一個新 seq 就重抄一次
 WANT = "312156a895d4fe12"

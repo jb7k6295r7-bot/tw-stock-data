@@ -41,8 +41,8 @@ DELI_REV = "3720ce1a06"  # 資料庫 main：data/meta/revenue_delisted/revenue_d
 DELI_PATH = "data/meta/revenue_delisted/revenue_delisted.csv"
 SPLICE = {"5371": "3718"}  # 5371 中光電 → 3718 中光電投控（換股 1:1）：5371 沒有的期別取 3718（本線 1:1 接續）
 OUT = "backtest/resultsH1half/freq_e"
-SRCS = ["/mnt/c/SynologyDrive/跨線信箱/附件-近年燈號普查訊號清單v4_加判定把握_產業分析線-20261025-1830.csv",
-        "/mnt/c/SynologyDrive/跨線信箱/附件-電子類燈號普查訊號清單v5_產業分析線-20261026-0130.csv"]
+SRCS = ["/mnt/d/跨線信箱/附件-近年燈號普查訊號清單v4_加判定把握_產業分析線-20261025-1830.csv",
+        "/mnt/d/跨線信箱/附件-電子類燈號普查訊號清單v5_產業分析線-20261026-0130.csv"]
 CLASSES = ("電子", "傳產", "合計")
 SCEN = ("照實", "寬鬆", "嚴格", "剔自評知道")
 LOG = []

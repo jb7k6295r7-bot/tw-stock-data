@@ -99,7 +99,7 @@ UG.set_gate_v2(True)
 
 TIME = "2026-10-18 11:20～11:50（台北）"
 REG_SHA = "6fdcea50f3a9e53d"
-MAILBOX = "/mnt/c/SynologyDrive/跨線信箱"
+MAILBOX = "/mnt/d/跨線信箱"
 OUT = "backtest/resultsTurtleS2PF"
 TFREQ = "backtest/resultsTurtle/freq"
 TEV = "backtest/resultsTurtle/events"

@@ -90,7 +90,7 @@ from backtest import research11 as R11                        # noqa: E402
 
 REPO = os.path.expanduser("~/tw-p17")
 REG_SHA = "ac703a66dbd7ffcc"
-MAILBOX = "/mnt/c/SynologyDrive/跨線信箱"
+MAILBOX = "/mnt/d/跨線信箱"
 OUT = "backtest/resultsAddOn/mkt_v2"
 TIME = "2026-10-14 00:20（台北）"
 SEED = 20261014

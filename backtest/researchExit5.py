@@ -88,7 +88,7 @@ from backtest import researchAddOn as AO                    # noqa: E402
 
 TIME = "2026-10-12 22:19（台北）"
 REG_SHA = "e59718354bec67e0"
-MAILBOX = "/mnt/c/SynologyDrive/跨線信箱"
+MAILBOX = "/mnt/d/跨線信箱"
 OUT = "backtest/resultsExit5"
 WORK = os.path.expanduser("~/exit5work")
 NSEED = 200

@@ -105,7 +105,7 @@ from backtest import researchCrashOversold as CO            # noqa: E402
 UG.set_gate_v2(True)
 
 TIME = "2026-10-11 10:40（台北）"
-MAILBOX = "/mnt/c/SynologyDrive/跨線信箱"
+MAILBOX = "/mnt/d/跨線信箱"
 HERE = os.path.expanduser("~/tw-p17/backtest")
 OUTROOT = os.path.join(HERE, "resultsCrashExt")
 WORK = os.path.expanduser("~/crashextwork")

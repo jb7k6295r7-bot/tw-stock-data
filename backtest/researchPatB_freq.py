@@ -60,7 +60,7 @@ import researchPatAll_freq as RPF                           # noqa: E402  load_r
 UG.set_gate_v2(True)
 
 REG_SHA = "15b61be1b85b426d"
-MAILBOX = "/mnt/c/SynologyDrive/跨線信箱"
+MAILBOX = "/mnt/d/跨線信箱"
 OUT = "backtest/resultsPatB/freq"
 HS = (20, 60)
 MERGE = 20

@@ -90,7 +90,7 @@ import backtest.data as D                                   # noqa: E402
 UG.set_gate_v2(True)
 
 REGS = {"fe24579779402ee8": "主件", "1ac2310c08e8b759": "§四b 附件"}
-MAILBOX = "/mnt/c/SynologyDrive/跨線信箱"
+MAILBOX = "/mnt/d/跨線信箱"
 OUT = "backtest/resultsLong3/freq"
 PTHEV = "backtest/resultsPTH/freq/events_{}.csv.gz"
 HS = (120, 250, 750, 1250)

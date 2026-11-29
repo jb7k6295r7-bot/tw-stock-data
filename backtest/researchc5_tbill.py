@@ -12,7 +12,7 @@ import numpy as np, pandas as pd
 sys.path.insert(0, os.path.expanduser("~/tw-p17")); os.chdir(os.path.expanduser("~/tw-p17"))
 from backtest import researchc1 as C, researchc2 as C2, researchc5 as C5, funding as F
 
-SRC = "/mnt/c/SynologyDrive/跨線信箱/資料-FRED_DTB3_2019-09起_裁定線取_shaf93f5dc5628ad8d1-20260925-1122.csv"
+SRC = "/mnt/d/跨線信箱/資料-FRED_DTB3_2019-09起_裁定線取_shaf93f5dc5628ad8d1-20260925-1122.csv"
 SHA = "f93f5dc5628ad8d138119197eb6cc0dee454eb92f057404172e5fd09d1a35e8a"
 assert hashlib.sha256(open(SRC, "rb").read()).hexdigest() == SHA, "⛔ DTB3 檔 sha256 不符"
 t = pd.read_csv(SRC)

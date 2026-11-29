@@ -94,7 +94,7 @@ from backtest import exit_signal as XS                      # noqa: E402  ⛔ �
 TIME = "2026-10-17 02:20（台北）"
 REG_SHA = "d8681fd9d1e3bf72"
 PAT_SHA = "b7b4a05af0341797"
-MAILBOX = "/mnt/c/SynologyDrive/跨線信箱"
+MAILBOX = "/mnt/d/跨線信箱"
 OUT = "backtest/resultsBearExit"
 WORK = os.path.expanduser("~/bearexitwork")
 NSEED, NRAND = 200, 200

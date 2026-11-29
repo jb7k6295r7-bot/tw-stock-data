@@ -72,7 +72,7 @@ from researchTWCheapTrend import bad_bars                                    # n
 SNAP_COMMIT = '8e5d22eb306895d15bd93643284330983c57a823'
 SNAP = os.path.expanduser('~/twdata/' + SNAP_COMMIT)
 OUT = os.path.join(HERE, 'resultsLongDownFilter', 'freq')
-REG_DIR = os.environ.get('LDF_REG_DIR', '/mnt/c/SynologyDrive/跨線信箱')
+REG_DIR = os.environ.get('LDF_REG_DIR', '/mnt/d/跨線信箱')
 REG_GLOB = '*不接長期下跌濾網_年線半年線兩版回測登錄seq96.md'
 REG_SHA16, REG_BYTES = '2b9b3d9778382198', 6675
 REG = '產業 seq96 pw1 2b9b3d9778382198'

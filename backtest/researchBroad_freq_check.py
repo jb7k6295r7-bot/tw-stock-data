@@ -31,7 +31,7 @@ from backtest import researchBroad_freq as BF               # noqa: E402
 from backtest import researchRevTurn_freq as RT             # noqa: E402
 from backtest import researchTriple_freq as TP              # noqa: E402
 
-MAILBOX = "/mnt/c/SynologyDrive/跨線信箱"
+MAILBOX = "/mnt/d/跨線信箱"
 LOGL: list = []
 
 

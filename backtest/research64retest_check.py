@@ -95,7 +95,7 @@ def main():
     RES["② 隨機配比臂"] = {"不同": bad, "過": not bad}
     print(RES["② 隨機配比臂"], flush=True)
     # ③
-    dt = pd.read_csv("/mnt/c/SynologyDrive/跨線信箱/DTB3.csv"); dt.columns = ["d", "v"]; dt["v"] = pd.to_numeric(dt["v"], errors="coerce"); dt = dt.dropna()
+    dt = pd.read_csv("/mnt/d/跨線信箱/DTB3.csv"); dt.columns = ["d", "v"]; dt["v"] = pd.to_numeric(dt["v"], errors="coerce"); dt = dt.dropna()
     dd = dt["d"].tolist(); vv = (dt["v"] / 100).tolist()
     rate = np.full(N, np.nan)
     for t, day in enumerate(cal):

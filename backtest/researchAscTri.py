@@ -87,7 +87,7 @@ UG.set_gate_v2(True)
 
 TIME = "2026-10-17 09:55～10:30（台北）"
 REG_SHA = "3be823297d0b36d5"
-MAILBOX = "/mnt/c/SynologyDrive/跨線信箱"
+MAILBOX = "/mnt/d/跨線信箱"
 OUT = "backtest/resultsAscTri"
 FREQ = "backtest/resultsAscTri/freq"
 NRAND = 200

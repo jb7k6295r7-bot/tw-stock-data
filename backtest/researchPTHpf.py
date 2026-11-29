@@ -87,7 +87,7 @@ UG.set_gate_v2(True)
 
 TIME = "2026-10-20 19:05～19:40（台北）"
 REG_SHA = "eae8a7706bf45b1f"
-MAILBOX = "/mnt/c/SynologyDrive/跨線信箱"
+MAILBOX = "/mnt/d/跨線信箱"
 OUT = "backtest/resultsPTHpf"
 EVD = "backtest/resultsPTH/events"
 PTHJ = "backtest/resultsPTH/PTH.json"

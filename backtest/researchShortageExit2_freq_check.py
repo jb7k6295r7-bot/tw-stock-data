@@ -30,7 +30,7 @@ os.chdir(os.path.expanduser("~/tw-p17"))
 from backtest import researchRevTurn_freq as RT             # noqa: E402
 from backtest import researchShortageExit2_freq as S2       # noqa: E402
 
-MAILBOX = "/mnt/c/SynologyDrive/跨線信箱"
+MAILBOX = "/mnt/d/跨線信箱"
 LOGL: list = []
 
 

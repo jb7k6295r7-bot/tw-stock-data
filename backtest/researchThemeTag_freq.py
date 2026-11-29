@@ -10,7 +10,7 @@
  營量 v1、營飆 v1 逐筆進場 ＝ backtest/resultsYFallin/trades_W.csv.gz（＝ backtest/researchTurnover.py 同一出處）：世界「主」、帳 YL（營量 v1：無閘、H60、20 檔、relvol）、
     帳 v1（營飆 v1：t−1 大盤閘、H120、10 檔、抽籤 r0 ＝ rerun17.P10_SEED0 那一顆；E1 閘 eq_sha ＝ resultsYF_N）；日期 ＝ 同夾 daily_W.csv.gz 世界「主」t→日期（2015-01-05～2026-09-24；
     t＝2859 為世界尾平倉根、無日期）。
- 普查標籤 ＝ /mnt/c/SynologyDrive/跨線信箱/附件-近年燈號普查訊號清單v4_加判定把握_產業分析線-20261025-1830.csv（傳產 44 列）
+ 普查標籤 ＝ /mnt/d/跨線信箱/附件-近年燈號普查訊號清單v4_加判定把握_產業分析線-20261025-1830.csv（傳產 44 列）
           ＋ 附件-電子類燈號普查訊號清單v5_產業分析線-20261026-0130.csv（電子 67 列）；複本存輸出夾。
  前瞻標籤 ＝ 附件-前沿研究前瞻紀錄第1期_產業分析線-20261026-0206.md（sha256 前 16 ＝ 30e87e3eb701136f，本檔重算核對；42 家）。
 
@@ -57,7 +57,7 @@ os.chdir(REPO)
 B = "backtest"
 YFA = os.path.join(B, "resultsYFallin")
 OUT = os.path.join(B, "resultsThemeTag", "freq")
-MB = "/mnt/c/SynologyDrive/跨線信箱"
+MB = "/mnt/d/跨線信箱"
 SRC = {"v4": os.path.join(MB, "附件-近年燈號普查訊號清單v4_加判定把握_產業分析線-20261025-1830.csv"),
        "v5": os.path.join(MB, "附件-電子類燈號普查訊號清單v5_產業分析線-20261026-0130.csv")}
 FWD1 = os.path.join(MB, "附件-前沿研究前瞻紀錄第1期_產業分析線-20261026-0206.md")

@@ -54,7 +54,7 @@ from backtest import researchAddOn as RA                    # noqa: E402  early_
 from backtest import data as D                              # noqa: E402
 
 REG_SHA = "3180c03723d875e3"
-MAILBOX = "/mnt/c/SynologyDrive/跨線信箱"
+MAILBOX = "/mnt/d/跨線信箱"
 OUT = "backtest/resultsExit3/freq"
 THR = 0.15
 S0N = (30, 40, 60)

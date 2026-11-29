@@ -25,7 +25,7 @@
 #   磁碟：archive 依【資料內容】（相關 data 子樹的 git tree id）存 ~/h2data/daily_<key>，~/h2data/<sha> 只放 symlink ⇒ 只改了別的 feed 的新 commit 不會再多一份 800MB
 set -uo pipefail
 REPO=$HOME/tw-p17
-MB="${DAILY_MB:-/mnt/c/SynologyDrive/跨線信箱/_營量觀察}"                     # DAILY_MB 只給測試用（指到暫存資料夾）
+MB="${DAILY_MB:-/mnt/d/跨線信箱/_營量觀察}"                     # DAILY_MB 只給測試用（指到暫存資料夾）
 WD="$REPO/backtest/resultsYLwatch"
 LOG="$WD/daily_run.log"
 LOCK="$WD/.daily.lock"

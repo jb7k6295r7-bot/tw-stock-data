@@ -73,7 +73,7 @@ from backtest import universe_gate as UG                    # noqa: E402
 UG.set_gate_v2(True)
 
 REG_SHA = "92d0b5b84554d22e"
-MAILBOX = "/mnt/c/SynologyDrive/跨線信箱"
+MAILBOX = "/mnt/d/跨線信箱"
 OUT = "backtest/resultsWR/freq"
 WR_N = 14
 WR_TH = -80.0

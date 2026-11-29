@@ -37,7 +37,7 @@ def main():
     def lagd(dates, vals):                                      # t 用 < t 的最近一筆
         idx = np.searchsorted(np.array(dates), np.array(cal), side="left") - 1
         return np.where(idx >= 0, np.array(vals)[np.maximum(idx, 0)] / 100.0, np.nan)
-    d = pd.read_csv("/mnt/c/SynologyDrive/跨線信箱/DTB3.csv"); d.columns = ["d", "v"]; d["v"] = pd.to_numeric(d["v"], errors="coerce"); d = d.dropna()
+    d = pd.read_csv("/mnt/d/跨線信箱/DTB3.csv"); d.columns = ["d", "v"]; d["v"] = pd.to_numeric(d["v"], errors="coerce"); d = d.dropna()
     m = pd.read_csv(os.path.join(src, "cbc_EG41M01_money_market_monthly.csv"), dtype={"month": str})
     cpm = dict(zip(m["month"], pd.to_numeric(m["商業本票-初級市場-1-30天"], errors="coerce")))
     cp = []

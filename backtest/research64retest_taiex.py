@@ -39,7 +39,7 @@ from . import researchLowFreq as LF
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "results64retest")
-DTB3 = "/mnt/c/SynologyDrive/跨線信箱/DTB3.csv"
+DTB3 = "/mnt/d/跨線信箱/DTB3.csv"
 WINS = {"① 1990": ("1990-01-05", "1990-12-31"), "② 2000～2002": ("2000-01-04", "2002-12-31"),
         "③ 2008（2006-09-12～2014-12-31，同 researchMix70 壓力窗）": ("2006-09-12", "2014-12-31"), "③b 2008-01～2009-03": ("2008-01-02", "2009-03-31")}
 LIMIT = -0.70

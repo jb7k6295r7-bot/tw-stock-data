@@ -17,7 +17,7 @@ import os
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CSV_DEFAULT = "/mnt/c/SynologyDrive/跨線信箱/_持股/持股.csv"
+CSV_DEFAULT = "/mnt/d/跨線信箱/_持股/持股.csv"
 TXT_FLOW = os.path.join(HERE, "holdings_flow.txt")
 TXT_SS = os.path.join(HERE, "holdings_same_state.txt")
 

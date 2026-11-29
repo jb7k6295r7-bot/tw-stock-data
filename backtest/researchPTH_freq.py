@@ -71,7 +71,7 @@ from backtest import universe_gate as UG                    # noqa: E402
 UG.set_gate_v2(True)
 
 REG_SHA = "e5d57b29ddb34ee7"
-MAILBOX = "/mnt/c/SynologyDrive/跨線信箱"
+MAILBOX = "/mnt/d/跨線信箱"
 ARCH = os.path.join(MAILBOX, "_封存-2026-10-19_附件與登錄全文-舊")
 OUT = "backtest/resultsPTH/freq"
 TOPQ = 0.30

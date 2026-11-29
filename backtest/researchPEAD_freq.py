@@ -64,7 +64,7 @@ from backtest import researchExit5 as X5                    # noqa: E402  avail_
 UG.set_gate_v2(True)
 
 REG_SHA = "af545cdcfa5bf94f"
-MAILBOX = "/mnt/c/SynologyDrive/跨線信箱"
+MAILBOX = "/mnt/d/跨線信箱"
 ARCH = os.path.join(MAILBOX, "_封存-2026-10-19_附件與登錄全文-舊")
 OUT = "backtest/resultsPEAD/freq"
 MAIN_SHA = "006adbd009e7f6c461e1d904f0349f395e54a5f6"

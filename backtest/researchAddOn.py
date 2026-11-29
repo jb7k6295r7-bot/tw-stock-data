@@ -92,7 +92,7 @@ from backtest import universe_gate as UG                    # noqa: E402
 
 TIME = "2026-10-12 19:00（台北）"
 REG_SHA = "fd1a36205bacf2d8"
-MAILBOX = "/mnt/c/SynologyDrive/跨線信箱"
+MAILBOX = "/mnt/d/跨線信箱"
 OUT = "backtest/resultsAddOn"
 WORK = os.path.expanduser("~/addonwork")
 RLU_WORK = os.path.expanduser("~/rluwork")

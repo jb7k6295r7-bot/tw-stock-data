@@ -24,7 +24,7 @@ from collections import defaultdict
 REPO = os.path.expanduser("~/tw-p17")
 OUT = os.path.join(REPO, "backtest", "resultsThemeTag", "freq")
 YFA = os.path.join(REPO, "backtest", "resultsYFallin")
-MB = "/mnt/c/SynologyDrive/跨線信箱"
+MB = "/mnt/d/跨線信箱"
 V4 = os.path.join(MB, "附件-近年燈號普查訊號清單v4_加判定把握_產業分析線-20261025-1830.csv")
 V5 = os.path.join(MB, "附件-電子類燈號普查訊號清單v5_產業分析線-20261026-0130.csv")
 FWD = os.path.join(MB, "附件-前沿研究前瞻紀錄第1期_產業分析線-20261026-0206.md")

@@ -82,7 +82,7 @@ from backtest import researchIndRev_prereg as PRE           # noqa: E402
 UG.set_gate_v2(True)
 
 TIME_CORE = "2026-10-10 23:37（台北）"
-MAILBOX = "/mnt/c/SynologyDrive/跨線信箱"
+MAILBOX = "/mnt/d/跨線信箱"
 WORK = os.path.expanduser("~/pre5work")
 EOTC = os.path.expanduser("~/earlydata/eotc_f65bb03e11/otc/data")
 SEGS = {"探索": ("2017-03-02", "2021-12-30"), "確認": ("2022-01-03", "2026-08-24"), "主窗": ("2017-03-02", "2026-08-24")}

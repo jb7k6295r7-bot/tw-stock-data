@@ -27,7 +27,7 @@ import pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "resultsAudit5", "1")
 M1_CSV = os.path.join(HERE, "resultsm1", "layer1.csv")
-GB_DOC = "/mnt/c/SynologyDrive/投資/台股策略用/專案搬出_20260925/門檻B全期回測與五問登錄地圖_策略線_20260920.md"
+GB_DOC = "/mnt/d/投資/台股策略用/專案搬出_20260925/門檻B全期回測與五問登錄地圖_策略線_20260920.md"
 COST_IDX, COST_STK = 0.00385, 0.00585
 # 門檻B：原件 §二 表（pp；⭐ 逐字抄錄，查核從原件文字重新解析）
 GB = [("全期", 98, 6.95, 4.33, 9.57), ("除四月", 97, 6.71, 4.10, 9.31), ("2021-01~2026-03", 57, 7.03, 3.79, 10.26), ("2017-2020（中心擬合段）", 41, 6.84, 2.43, 11.25)]

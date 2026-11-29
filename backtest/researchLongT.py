@@ -336,7 +336,7 @@ def main():
         m = f"[{time.time() - T0:6.0f}s] {m}"; print(m, flush=True); logf.write(m + "\n"); logf.flush()
     log(f"===== researchLongT {pd.Timestamp.now(tz='Asia/Taipei'):%Y-%m-%d %H:%M}（台北）｜PREREG長線戰法 seq1 件 T sha {PREREG_SHA} =====")
     S = {"登錄": f"PREREG長線戰法 seq1 sha {PREREG_SHA}（裁定 seq272 §二）件 T", "閘": {}, "共用閘": "innov_ky 開（-創、-KY創 都剔）；面板為舊快取、母體再經 gate3 交集"}
-    reg = [os.path.join("/mnt/c/SynologyDrive/跨線信箱", f) for f in os.listdir("/mnt/c/SynologyDrive/跨線信箱") if f.startswith("登錄全文-外部長線戰法三件")]
+    reg = [os.path.join("/mnt/d/跨線信箱", f) for f in os.listdir("/mnt/d/跨線信箱") if f.startswith("登錄全文-外部長線戰法三件")]
     for p_ in reg:                                                          # 信箱現存 seq2（取代 seq1；件 T §一 不動，本線人工逐字比對過）
         txt = open(p_, "rb").read().decode("utf-8").splitlines(keepends=True)
         h_ = hashlib.sha256("".join(x for x in txt if "pw1" not in x).encode("utf-8")).hexdigest()[:16]

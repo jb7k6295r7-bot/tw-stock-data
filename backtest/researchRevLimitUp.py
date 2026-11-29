@@ -95,7 +95,7 @@ UG.set_gate_v2(True)
 
 TIME = "2026-10-11 00:09（台北）"
 REG_SHA = "8ac33880a1527851"
-MAILBOX = "/mnt/c/SynologyDrive/跨線信箱"
+MAILBOX = "/mnt/d/跨線信箱"
 HERE = os.path.expanduser("~/tw-p17/backtest")
 OUT = os.path.join(HERE, "resultsRevLimitUp")
 PAGE = os.path.join(HERE, "好營收再加漲停.html")

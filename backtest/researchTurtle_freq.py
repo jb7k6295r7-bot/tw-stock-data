@@ -86,7 +86,7 @@ from backtest import universe_gate as UG                    # noqa: E402
 UG.set_gate_v2(True)
 
 REG_SHA = "87b39da0f38816e0"
-MAILBOX = "/mnt/c/SynologyDrive/跨線信箱"
+MAILBOX = "/mnt/d/跨線信箱"
 OUT = "backtest/resultsTurtle/freq"
 NS = {"S1": 20, "S2": 55}
 ADX_N = 14

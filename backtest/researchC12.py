@@ -53,7 +53,7 @@ import researchc1 as C1
 
 SHA = "1fb8815e81aa53edf91aacb8ebb4125c716ead3f"
 ROOT = os.path.expanduser(f"~/c10data/{SHA}/data/crypto")
-MIRROR = "/mnt/c/SynologyDrive/投資/市場資料庫/虛擬貨幣/data/crypto"
+MIRROR = "/mnt/d/投資/市場資料庫/虛擬貨幣/data/crypto"
 REPO = os.path.expanduser("~/tw-p17")
 OUT = os.path.join(REPO, "backtest", "resultsC12")
 COINS = ("BTC", "ETH", "BNB", "SOL", "XRP", "DOGE")

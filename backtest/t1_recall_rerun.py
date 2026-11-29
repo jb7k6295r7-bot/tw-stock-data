@@ -23,10 +23,10 @@ import pandas as pd
 sys.path.insert(0, os.path.expanduser("~/tw-p17"))
 import backtest.patterns as P           # noqa: E402  ⭐ 先載入【本版】，t1_synth 之後 import 到的就是它
 
-ORIG = ("/mnt/c/SynologyDrive/投資/回測用/交件/"
+ORIG = ("/mnt/d/投資/回測用/交件/"
         "T1_偵測器召回率健檢_20260923/t1_synth.py")
 OUT = os.path.expanduser("~/tw-p17/backtest/resultsp5win")
-REF = ("/mnt/c/SynologyDrive/投資/回測用/交件/"
+REF = ("/mnt/d/投資/回測用/交件/"
        "T1_偵測器召回率健檢_20260923/recall.csv")
 
 os.makedirs(OUT, exist_ok=True)

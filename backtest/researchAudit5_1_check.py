@@ -11,7 +11,7 @@ import re
 
 HERE = os.path.expanduser("~/tw-p17/backtest")
 OUT = os.path.join(HERE, "resultsAudit5", "1")
-DOC = "/mnt/c/SynologyDrive/投資/台股策略用/專案搬出_20260925/門檻B全期回測與五問登錄地圖_策略線_20260920.md"
+DOC = "/mnt/d/投資/台股策略用/專案搬出_20260925/門檻B全期回測與五問登錄地圖_策略線_20260920.md"
 errs = []; info = {}
 R = list(csv.DictReader(open(os.path.join(OUT, "rejudge.csv"), encoding="utf-8")))
 lines = [ln for ln in open(os.path.join(HERE, "resultsm1", "layer1.csv"), encoding="utf-8") if not ln.startswith("#")]

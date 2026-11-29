@@ -6,7 +6,7 @@
 import os, sys, hashlib, io
 sys.path.insert(0, os.path.expanduser("~/tw-p17")); os.chdir(os.path.expanduser("~/tw-p17"))
 
-SRC = "/mnt/c/SynologyDrive/跨線信箱/訂正段全文-results3_amt五千萬母體_市場情報分析線_shaef3dd1e2d4ab60fa-11105B-20260924-1931.md"
+SRC = "/mnt/d/跨線信箱/訂正段全文-results3_amt五千萬母體_市場情報分析線_shaef3dd1e2d4ab60fa-11105B-20260924-1931.md"
 WANT, WANT_B = "ef3dd1e2d4ab60fa", 11105
 DST = "backtest/results3_amt/summary.md"
 MARK = "訂正段（市場情報分析線"

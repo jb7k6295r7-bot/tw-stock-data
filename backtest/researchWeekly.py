@@ -723,7 +723,7 @@ def main():
         m = f"[{time.time() - T0:6.0f}s] {m}"; print(m, flush=True); logf.write(m + "\n"); logf.flush()
     log(f"===== researchWeekly {pd.Timestamp.now(tz='Asia/Taipei'):%Y-%m-%d %H:%M}（台北）｜PREREG週線 seq1 sha {PREREG_SHA} =====")
     S = {"登錄": f"PREREG週線 seq1 sha {PREREG_SHA}（裁定 seq271 §三）", "使用者原話": RAW, "閘": {}, "共用閘": "「-KY創」補丁未套（預設關），照現行 gate3"}
-    reg = [os.path.join("/mnt/c/SynologyDrive/跨線信箱", f) for f in os.listdir("/mnt/c/SynologyDrive/跨線信箱") if f.startswith("登錄全文-週線兩件")]
+    reg = [os.path.join("/mnt/d/跨線信箱", f) for f in os.listdir("/mnt/d/跨線信箱") if f.startswith("登錄全文-週線兩件")]
     if reg:
         txt = open(reg[0], "rb").read().decode("utf-8").splitlines(keepends=True)
         S["閘"]["登錄全文 sha（去 pw1 行）"] = hashlib.sha256("".join(x for x in txt if "pw1" not in x).encode("utf-8")).hexdigest()[:16] == PREREG_SHA

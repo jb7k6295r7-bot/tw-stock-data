@@ -116,7 +116,7 @@ def lock_ok():
 def main():
     CK = {}
     fs = []
-    for d in ["/mnt/c/SynologyDrive/跨線信箱"] + sorted(glob.glob("/mnt/c/SynologyDrive/跨線信箱/_封存-*")):
+    for d in ["/mnt/d/跨線信箱"] + sorted(glob.glob("/mnt/d/跨線信箱/_封存-*")):
         fs += [f for f in glob.glob(os.path.join(d, "*.md")) if "sha800ad3a4bcacd7da" in os.path.basename(f)]
     CK["C1_登錄sha"] = {"檔數": len(fs), "相符": bool(fs) and all(my_sha(f) == "800ad3a4bcacd7da" for f in fs)}
     dj = json.load(open(os.path.join(OUT, "dry.json"), encoding="utf-8"))

@@ -110,7 +110,7 @@ UG.set_gate_v2(True)
 
 TIME = "2026-10-14 21:18～21:24（台北）"
 REG_SHA = "c675b705610a6eed"
-MAILBOX = "/mnt/c/SynologyDrive/跨線信箱"
+MAILBOX = "/mnt/d/跨線信箱"
 OUT = "backtest/resultsDumb"
 WORK = os.path.expanduser("~/dumbwork")
 NRAND = 200

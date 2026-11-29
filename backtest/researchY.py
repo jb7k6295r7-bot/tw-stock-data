@@ -40,7 +40,7 @@ YD = os.path.expanduser(f"~/ydata/{DB_SHA[:10]}")
 EXTRACT = ["data/early/daily", "data/early/instamt", "data/early/marginmkt", "data/early/exright", "data/early/_structure.csv",
            "data/extra", "data/universe/instamt", "data/universe/marginmkt", "data/meta/calendar_twse.csv"]
 CBC_ATTACH = "附件-央行重貼現率54次調整對決議公布日_資料庫線_sha18a7e036eb15f3c6-1398B-20260925-1542.csv"
-MAILBOX = "/mnt/c/SynologyDrive/跨線信箱"
+MAILBOX = "/mnt/d/跨線信箱"
 
 W0, W1 = "2017-03-02", "2026-08-24"            # 登錄 §三③
 WIN_DAYS = 2313

@@ -89,7 +89,7 @@ from backtest import tradability as TR                      # noqa: E402
 TIME = "2026-10-22 23:29（台北）"
 OUT = "backtest/resultsIndRevHold/freq"
 WORK = os.path.expanduser("~/indrevholdwork")
-MAILBOX = "/mnt/c/SynologyDrive/跨線信箱"
+MAILBOX = "/mnt/d/跨線信箱"
 REG = {"seq2": "800ad3a4bcacd7da", "seq1": "2f0f5925257a3260"}
 AS = ("A1", "A2", "A3"); KS = (1, 3); HS = (250, 500, 750); SS = ("S1", "S3")
 NSL = {H: int(round(H / 21)) for H in HS}

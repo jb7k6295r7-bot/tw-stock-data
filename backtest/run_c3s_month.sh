@@ -51,7 +51,7 @@ done
 if [ -n "${C3S_OUT:-}" ]; then
   TEST=1; MB="$C3S_OUT/mailbox"; LOG="$C3S_OUT/us_c3s_month.log"; WROOT="$C3S_OUT/work"; RDST="$C3S_OUT/repo"
 else
-  TEST=0; MB="/mnt/c/SynologyDrive/跨線信箱/_營量觀察"; LOG="$REPO/backtest/forward/us_c3s_month.log"; WROOT="$HOME/us_work/c3s_month"; RDST="$REPO"
+  TEST=0; MB="/mnt/d/跨線信箱/_營量觀察"; LOG="$REPO/backtest/forward/us_c3s_month.log"; WROOT="$HOME/us_work/c3s_month"; RDST="$REPO"
 fi
 tpe() { TZ=Asia/Taipei date "$@"; }
 logline() { echo "[$(tpe '+%Y-%m-%d %H:%M:%S') 台北]$([ $TEST = 1 ] && echo ' [測試]')${M:+ M=$M} $*" >> "$LOG"; echo "$*"; }

@@ -96,7 +96,7 @@ from backtest import universe_gate as UG
 
 TAGT = "2026-10-07 02:10（台北）"
 REG_SHA = "d38143d4aa992c6e"
-MAILBOX = "/mnt/c/SynologyDrive/跨線信箱"
+MAILBOX = "/mnt/d/跨線信箱"
 MAIN_SHA = "796d94c9dafd8f3860ef241b915a2df17de8c5be"
 MAIN = os.path.expanduser("~/h2data/mine_796d94c9dafd/data")
 EARLY = os.path.expanduser("~/earlydata/3edc0e2206/main/data")

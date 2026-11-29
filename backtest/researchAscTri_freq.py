@@ -70,7 +70,7 @@ UG.set_gate_v2(True)
 
 REG_SHA = "735a20737f9dd17c"
 PAT_SHA = "b7b4a05af0341797"
-MAILBOX = "/mnt/c/SynologyDrive/跨線信箱"
+MAILBOX = "/mnt/d/跨線信箱"
 OUT = "backtest/resultsAscTri/freq"
 PATALL_EV = "backtest/resultsPatAll/events_S06_上升三角_向上.csv.gz"
 VID = "S06"

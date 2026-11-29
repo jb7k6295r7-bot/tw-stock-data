@@ -113,7 +113,7 @@ UG.set_gate_v2(True)
 
 TIME = "2026-10-11 02:33（台北）"
 REG_SHA = "db323ccbe775d244"
-MAILBOX = "/mnt/c/SynologyDrive/跨線信箱"
+MAILBOX = "/mnt/d/跨線信箱"
 HERE = os.path.expanduser("~/tw-p17/backtest")
 OUT = os.path.join(HERE, "resultsCrashOversold")
 PAGE_NAME = "急跌錯殺.html"
