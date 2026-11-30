@@ -1,0 +1,2 @@
+date,stock_id,pre_close,ref_price,value,kind,open_base,limit_up,limit_down,ex_div_ref
+2026-11-30,2543,24.95,24.45,0.500000,息,24.45,26.85,22.05,24.45

@@ -56,3 +56,4 @@ date,stock_id,name,market,open,high,low,close,volume,amount,change,limit,shares,
 2026-11-25,7725,列特博,emerging,,,,,0,,,,,,無成交,,0
 2026-11-26,7725,列特博,emerging,,,,,0,,,,,,無成交,,0
 2026-11-27,7725,列特博,emerging,,,,,0,,,,,,無成交,,0
+2026-11-30,7725,列特博,emerging,,20.55,20.55,20.55,6000,123300,0.10,,,,均價/額推算,20.55,1
