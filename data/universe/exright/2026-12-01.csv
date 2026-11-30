@@ -1,0 +1,3 @@
+date,stock_id,pre_close,ref_price,value,kind,open_base,limit_up,limit_down,ex_div_ref
+2026-12-01,00939,22.18,22.03,0.150000,息,22.03,24.23,19.83,22.03
+2026-12-01,00984D,9.66,9.57,0.085000,息,9.57,9999.95,0.01,9.57
