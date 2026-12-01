@@ -1,14 +1,15 @@
-# 端點偵察 2026-12-01T07:36:31+08:00 目標日 2026-11-30
-twse OK   https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261130&type=ALLBUT0999&response=json
-    bytes=247975
-    欄位=['證券代號', '證券名稱', '成交股數', '成交筆數', '成交金額', '開盤價', '最高價', '最低價', '收盤價', '漲跌(+/-)', '漲跌價差', '最後揭示買價', '最後揭示買量', '最後揭示賣價', '最後揭示賣量', '本益比']
-    解析出 1395 列
+# 端點偵察 2026-12-01T14:16:29+08:00 目標日 2026-11-30
+twse FAIL https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261130&type=ALLBUT0999&response=json
+    RemoteDisconnected: Remote end closed connection without response
+twse FAIL https://www.twse.com.tw/exchangeReport/MI_INDEX?date=20261130&type=ALLBUT0999&response=json
+    RemoteDisconnected: Remote end closed connection without response
+twse FAIL https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY_ALL?response=json
+    RemoteDisconnected: Remote end closed connection without response
 tpex OK   https://www.tpex.org.tw/www/zh-tw/afterTrading/otc?date=2026/11/30&type=EW&id=&response=json
     bytes=146415
     欄位=['代號', '名稱', '收盤 ', '漲跌', '開盤 ', '最高 ', '最低', '成交股數  ', ' 成交金額(元)', ' 成交筆數 ', '最後買價', '最後買量<br>(張數)', '最後賣價', '最後賣量<br>(張數)', '發行股數 ', '次日漲停價 ', '次日跌停價']
     解析出 1022 列
 emerging OK   https://www.tpex.org.tw/openapi/v1/tpex_esb_latest_statistics
-    bytes=147540
-    欄位=['Date', 'Time', 'SecuritiesCompanyCode', 'CompanyName', 'PreviousAveragePrice', 'BuyingPrice', 'BuyingQuantity', 'SellingPrice', 'SellingQuantity', 'Highest', 'Lowest', 'Average', 'LatestPrice', 'Buy/Sell', 'SuspendTime', 'TransactionVolume', 'ApplyingDate', 'ApplyingStatus']
-    解析出 377 列
-  發行股數（上市，MI_QFIIS）：1377 列｜取得 1377 檔的發行股數｜補上 1375／1395 列　⚠ 有 20 檔官方那張表沒有
+    bytes=148183
+    ✗ 回應說它是 20261201，不是 2026-11-30 ⇒ 不採用（休市日端點回最近一個交易日）
+  發行股數（上市，MI_QFIIS）：上市列的 shares 都已經有值（或今天沒有上市列）

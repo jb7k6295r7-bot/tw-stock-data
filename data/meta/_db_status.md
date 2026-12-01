@@ -1,4 +1,4 @@
-# 資料庫現況　2026-12-01T07:56:10+08:00（台北）
+# 資料庫現況　2026-12-01T14:34:47+08:00（台北）
 
 **這一頁報的是資料庫現況，不是某一趟做了什麼。**
 
@@ -108,7 +108,7 @@
 
 | 檔 | 列數 | 區間 | 市場 | 種類 |
 |---|---|---|---|---|
-| 停牌 `suspend.csv` | 10041 | 2011-09-29 ~ 2026-11-30（425 天）| {'twse': 7260, 'tpex': 2781} | {'其他': 9594, '普通股': 413, '興櫃': 34} |
+| 停牌 `suspend.csv` | 10043 | 2011-09-29 ~ 2026-12-01（426 天）| {'twse': 7260, 'tpex': 2783} | {'其他': 9595, '普通股': 414, '興櫃': 34} |
 | 處置 `disposal.csv` | 6532 | 2010-12-14 ~ 2026-11-30（2535 天）| {'twse': 2681, 'tpex': 3851} | {'其他': 1778, '普通股': 4754} |
 | 注意 `attention.csv` | 76765 | 2011-01-03 ~ 2026-11-30（3886 天）| {'twse': 39486, 'tpex': 37279} | {'普通股': 67957, '其他': 8808} |
 
@@ -121,21 +121,21 @@
 
 **產業別 `industry.csv`**
 
-- 1996 檔；有股本但無產業別 772、有產業別但無股本 **2**
+- 1997 檔；有股本但無產業別 770、有產業別但無股本 **1**
 - 無中文名的代碼：twse 91（10 檔）
 
-**財報回補帳本 `_hist_status.csv`**：611 列 {'ok': 609, 'pending': 2}
+**財報回補帳本 `_hist_status.csv`**：613 列 {'ok': 609, 'fail': 2, 'pending': 2}
 　⚠ 這個帳本記的是**上一趟碰到的期別**，不是資料庫現況。要判斷有沒有洞得看 `data/mops/*_hist/` 本身。
 
 ## ③ 最近一輪各支腳本
 
 - suspend　✗ 有問題
-- fetch　✓ 正常
-- backfill:inst　✓ 正常
+- fetch　✗ 有問題
+- backfill:inst　✗ 有問題
 - feeds:otcinst　✓ 正常
 - mops　✓ 正常
-- feeds:exright　✓ 正常
-- feeds:reduce　✓ 正常
+- feeds:exright　✗ 有問題
+- feeds:reduce　✗ 有問題
 - adjust　✓ 正常
 - transpose　✓ 正常
 - calendar　✓ 正常
@@ -179,7 +179,7 @@
 - esb_day_repair　✓ 正常
 - shares_check　✓ 正常
 - feeds:fulldelivery　✓ 正常
-- delisted　✓ 正常
+- delisted　✗ 有問題
 - feeds:stophalt　✗ 有問題
 - schema_audit　✓ 正常
 - margin_universe　✓ 正常
@@ -229,18 +229,23 @@
 - otc_reduce_history:fetch　✓ 正常
 - otc_exright_history:fetch　✓ 正常
 - longhalt　✓ 正常
-- industry　✗ 有問題
-- exright_pre　✓ 正常
+- industry　✓ 正常
+- exright_pre　✗ 有問題
 - feeds:pricelimit　✓ 正常
 - feeds:otcpricelimit　✓ 正常
 
 **沒過的檢查：**
-  - **✗**　這一趟沒有被擋下來的請求　（4 筆，見 _suspend_skipped.txt）
+  - **✗**　這一趟沒有被擋下來的請求　（6 筆，見 _suspend_skipped.txt）
+  - **✗**　有資料的日子上市與上櫃都收到了　（整個市場沒收到：twse）
+  - **✗**　端點的第一發就通過（preflight）　（第一發就失敗，整趟沒有開始——先查端點與參數）
+  - **✗**　每個月都問到了　（失敗 1 / 1 個月）
+  - **✗**　每個月都問到了　（失敗 1 / 1 個月）
   - **✗**　上櫃股本空白沒有變多　（127 → 128）
-  - **✗**　回應解析得出來　（不是 JSON：Expecting value: line 1 column 1 (char 0)）
+  - **✗**　抓得到 TWTAWU　（RemoteDisconnected: Remote end closed connection without response）
+  - **✗**　抓得到 suspendListing　（RemoteDisconnected: Remote end closed connection without response｜⛔ 抓不到不等於沒有下市公司（開發容器對交易所一律 403，這一支要在 Actions 上跑））
   - **✗**　沒有「連問都問不到」的日子（⛔ 只算**已經結束**的那幾天）　（已結束的日子失敗 1 天）
   - **✗**　跑完整個區間，沒有提前收手　（連續 30 天回「沒有資料」且無一有列｜⚠ 失敗 0 天 ⇒ 端點是通的、也明講了「這天沒資料」，⛔ 這**不是**日期下限（越界會大聲失敗，會算進失敗天數））
-  - **✗**　覆蓋率沒有整批掉光（> 80%）　（79.3%）
+  - **✗**　兩個市場都抓到且形狀對　（上市 抓不到：RemoteDisconnected: Remote end closed connection without response）
 
 ## ④ 來源狀態（人維護的清單，不是算出來的）
 

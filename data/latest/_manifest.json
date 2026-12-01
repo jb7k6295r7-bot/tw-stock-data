@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T07:35:28+08:00",
+  "generated_at": "2026-12-01T14:15:39+08:00",
   "target_trading_day": "2026-11-30",
   "stocks": {
     "7879": {
@@ -525,57 +525,41 @@
     }
   },
   "market": {
-    "ok": [
-      "index",
-      "summary",
-      "t86",
-      "bfi82u"
-    ],
-    "errors": null,
-    "csv": {
-      "index": {
-        "total": 9471,
-        "added": 0,
-        "changed": null
-      },
-      "breadth": {
-        "total": 60,
-        "added": 0,
-        "changed": null
-      },
-      "amount": {
-        "total": 60,
-        "added": 0,
-        "changed": null
-      },
-      "inst": {
-        "total": 60,
-        "added": 0,
-        "changed": null
-      }
+    "ok": [],
+    "errors": {
+      "index": "RemoteDisconnected: Remote end closed connection without response",
+      "summary": "RemoteDisconnected: Remote end closed connection without response",
+      "t86": "RemoteDisconnected: Remote end closed connection without response",
+      "bfi82u": "RemoteDisconnected: Remote end closed connection without response"
     },
-    "parse_errors": null
+    "csv": null,
+    "parse_errors": {
+      "index": "找不到『發行量加權股價指數』那一列",
+      "breadth": "找不到漲跌證券數合計那張表",
+      "amount": "找不到大盤統計資訊那張表",
+      "inst": "BFI82U 未取得"
+    }
   },
   "note": "date_max 才是真正的資料基準日；target_trading_day 只是查詢用的猜測值。下游一律讀 data/latest 底下的 CSV，不要讀 JSON——JSON 檔太大，經 WebFetch 會被截斷並被憑空補齊。可讀的檔：<代號>_price／_inst／_per／_revenue／_margin／_capital，以及 market_index／market_breadth／market_amount。",
   "version": "v8.0 2026-09-04",
   "calendar_days": 462,
   "universe": {
     "counts": {
-      "twse": 1395,
       "tpex": 1022,
-      "emerging": 377,
       "warrants_excluded": 0,
-      "total": 2794,
+      "total": 1022,
       "by_kind": {
-        "etf": 368,
-        "other": 27,
-        "stock": 2362,
-        "special": 27,
-        "dr": 10
+        "etf": 118,
+        "stock": 897,
+        "special": 1,
+        "other": 6
       }
     },
-    "errors": null,
-    "rows_written": 2794,
+    "errors": {
+      "twse": "所有候選端點都失敗",
+      "emerging": "回應是 20261201，不是 2026-11-30（不採用）"
+    },
+    "rows_written": 1022,
     "coverage_days": 62,
     "phantom_days_removed": null,
     "stocks_meta": {

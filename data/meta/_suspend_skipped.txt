@@ -432,3 +432,11 @@ twse-halt	2026-11-01~2026-12-01	JSON 失敗 Expecting value: line 1 column 1 (ch
 suspend.csv	4174 浩鼎	鍵有空值 ('4174', '')	→ 不落檔
 suspend.csv	8087 麗升能源	鍵有空值 ('8087', '')	→ 不落檔
 suspend.csv	7876 鼎晉生技	鍵有空值 ('7876', '')	→ 不落檔
+
+# ── 2026-12-01T14:31:30+08:00　2026-11-01~2026-12-01　擋下 6 筆
+twse-halt	2026-11-01~2026-12-01	URLError: <urlopen error [Errno 111] Connection refused>（重試 3 次都失敗）
+twse-disposal	2026-11-01~2026-12-01	RemoteDisconnected: Remote end closed connection without response（重試 3 次都失敗）
+twse-attention	2026-11-01~2026-12-01	RemoteDisconnected: Remote end closed connection without response（重試 3 次都失敗）
+suspend.csv	4174 浩鼎	鍵有空值 ('4174', '')	→ 不落檔
+suspend.csv	8087 麗升能源	鍵有空值 ('8087', '')	→ 不落檔
+suspend.csv	7876 鼎晉生技	鍵有空值 ('7876', '')	→ 不落檔
