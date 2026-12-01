@@ -426,3 +426,9 @@ twse-attention	2026-11-01~2026-12-01	JSON 失敗 Expecting value: line 1 column 
 suspend.csv	4174 浩鼎	鍵有空值 ('4174', '')	→ 不落檔
 suspend.csv	8087 麗升能源	鍵有空值 ('8087', '')	→ 不落檔
 suspend.csv	7876 鼎晉生技	鍵有空值 ('7876', '')	→ 不落檔
+
+# ── 2026-12-01T07:52:21+08:00　2026-11-01~2026-12-01　擋下 4 筆
+twse-halt	2026-11-01~2026-12-01	JSON 失敗 Expecting value: line 1 column 1 (char 0)
+suspend.csv	4174 浩鼎	鍵有空值 ('4174', '')	→ 不落檔
+suspend.csv	8087 麗升能源	鍵有空值 ('8087', '')	→ 不落檔
+suspend.csv	7876 鼎晉生技	鍵有空值 ('7876', '')	→ 不落檔
