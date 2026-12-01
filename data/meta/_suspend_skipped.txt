@@ -440,3 +440,8 @@ twse-attention	2026-11-01~2026-12-01	RemoteDisconnected: Remote end closed conne
 suspend.csv	4174 浩鼎	鍵有空值 ('4174', '')	→ 不落檔
 suspend.csv	8087 麗升能源	鍵有空值 ('8087', '')	→ 不落檔
 suspend.csv	7876 鼎晉生技	鍵有空值 ('7876', '')	→ 不落檔
+
+# ── 2026-12-01T18:27:32+08:00　2026-11-01~2026-12-01　擋下 3 筆
+suspend.csv	4174 浩鼎	鍵有空值 ('4174', '')	→ 不落檔
+suspend.csv	8087 麗升能源	鍵有空值 ('8087', '')	→ 不落檔
+suspend.csv	7876 鼎晉生技	鍵有空值 ('7876', '')	→ 不落檔

@@ -1,0 +1,2 @@
+date,stock_id,name,market,open,high,low,close,volume,amount,change,limit,shares,transactions,price_basis,last_price,valid_bar
+2026-12-01,009835,貝萊德世界礦業,twse,15.03,15.03,14.91,14.98,2354392,35284209,-0.01,,,305,,,1
