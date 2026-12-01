@@ -1052,14 +1052,14 @@
 
 ## mops_history　✓ 正常
 
-最後執行：2026-12-01T12:08:49+08:00（台北）｜觸發 schedule｜月營收彙總表（每日重抓近 3 期）｜ref main｜run 46571017663
+最後執行：2026-12-02T02:04:19+08:00（台北）｜觸發 schedule｜月營收彙總表（每日重抓近 3 期）｜ref main｜run 46706156263
 
 - **這一趟**：kind=revenue｜start=2026-09｜fill=⭐ **否**（整批重抓）
 - **狀態帳本**：data/mops/_hist_status.csv　⭐ 逐期的 note 裡寫著**每一段各幾列**（`0／國內 N 列｜1／外國企業（KY／DR） M 列`）
 - **⭐ 外國企業（`-KY`／`-DR`）那一段**：**323** 個期別檔有值｜合計 **14,250** 列｜0 列的有 **102** 個（前幾個：['2015-01_esb', '2015-02_esb', '2015-03_esb', '2015-04_esb', '2015-05_esb', '2015-06_esb']）
 - **⭐ 兩條路的**類別**差集（當期 feed vs 歷史面板）**：比得了 **6** 期（⛔ 兩條路涵蓋的期間本來就不同）｜一整類只有一邊有的：**0** 期　⇒ ⭐ KY／DR 兩邊都講得出來
-- **期別結果**：ok 609｜fail 4｜尚未公告 2
-- ⚠ 有問題的期別（前 10）：revenue 2026-09 otc｜0 列（0／國內 0 列（URLError: <urlopen erro...ssl.c:1011)>（重試 4 次仍失敗））｜1／外國企業（KY／DR） 0 列（URLError: <urlopen erro...ssl.c:1011)>（重試 4 次仍失敗）））；revenue 2026-10 otc｜⚠ 外國企業那一段 0 列（URLError: <urlopen error timed out>（重試 4 次仍失敗））　⇒ ⛔ 不算失敗，⛔ 也不算「那一期沒有 KY」；revenue 2026-11 sii｜0 列（0／國內 0 列（編碼 big5｜0 張表｜0 列）｜1／外國企業（KY／DR） 0 列（URLError: <urlopen erro...th hostname>（重試 4 次仍失敗）））；revenue 2026-11 otc｜0 列（0／國內 0 列（編碼 big5｜0 張表｜0 列）｜1／外國企業（KY／DR） 0 列（編碼 big5｜0 張表｜0 列））
+- **期別結果**：ok 609｜fail 5｜尚未公告 2
+- ⚠ 有問題的期別（前 10）：revenue 2026-09 sii｜0 列（0／國內 0 列（URLError: <urlopen erro...ssl.c:1011)>（重試 4 次仍失敗））｜1／外國企業（KY／DR） 93 列（編碼 big5｜68 張表｜93 列｜跳過 33 列））；revenue 2026-09 otc｜0 列（0／國內 0 列（URLError: <urlopen erro...ssl.c:1011)>（重試 4 次仍失敗））｜1／外國企業（KY／DR） 0 列（URLError: <urlopen erro...ion refused>（重試 4 次仍失敗）））；revenue 2026-10 otc｜⚠ 外國企業那一段 0 列（URLError: <urlopen erro...ion refused>（重試 4 次仍失敗））　⇒ ⛔ 不算失敗，⛔ 也不算「那一期沒有 KY」；revenue 2026-11 sii｜0 列（0／國內 0 列（URLError: <urlopen erro...ssl.c:1011)>（重試 4 次仍失敗））｜1／外國企業（KY／DR） 0 列（URLError: <urlopen erro...ssl.c:1011)>（重試 4 次仍失敗）））；revenue 2026-11 otc｜0 列（0／國內 0 列（URLError: <urlopen erro...ssl.c:1011)>（重試 4 次仍失敗））｜1／外國企業（KY／DR） 0 列（URLError: <urlopen erro...ssl.c:1011)>（重試 4 次仍失敗）））
 
 檢查：
 - ok　⭐⭐ 外國企業那一段**真的進來了**（⛔ 全部 0 列 ⇒ `_1` 沒抓到，⚠ 而它跟「官方沒發」長得一樣）　（有值的期別檔 323 個｜合計 14,250 列）
