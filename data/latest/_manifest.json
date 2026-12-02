@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-01T23:57:45+08:00",
-  "target_trading_day": "2026-12-01",
+  "generated_at": "2026-12-02T16:10:09+08:00",
+  "target_trading_day": "2026-12-02",
   "stocks": {
     "7879": {
       "extra": {
@@ -62,7 +62,7 @@
         },
         "margin": {
           "total": 220,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-01"
         },
@@ -81,17 +81,17 @@
       },
       "fs_types_seen": 17,
       "capital_source": "OrdinaryShare",
-      "price_date_max": "2026-12-01",
-      "inst_date_max": "2026-12-01",
+      "price_date_max": "2026-12-02",
+      "inst_date_max": "2026-12-02",
       "history": {
         "price": {
-          "total": 463,
-          "added": 0,
+          "total": 464,
+          "added": 1,
           "changed": null
         },
         "inst": {
-          "total": 220,
-          "added": 0,
+          "total": 221,
+          "added": 1,
           "changed": null
         },
         "dividend_rows": 2
@@ -115,7 +115,7 @@
         },
         "margin": {
           "total": 220,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-01"
         },
@@ -134,12 +134,12 @@
       },
       "fs_types_seen": 18,
       "capital_source": "OrdinaryShare",
-      "price_date_max": "2026-12-01",
+      "price_date_max": "2026-12-02",
       "inst_date_max": "2026-12-01",
       "history": {
         "price": {
-          "total": 463,
-          "added": 0,
+          "total": 464,
+          "added": 1,
           "changed": null
         },
         "inst": {
@@ -168,7 +168,7 @@
         },
         "margin": {
           "total": 220,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-01"
         },
@@ -187,12 +187,12 @@
       },
       "fs_types_seen": 17,
       "capital_source": "OrdinaryShare",
-      "price_date_max": "2026-12-01",
+      "price_date_max": "2026-12-02",
       "inst_date_max": "2026-12-01",
       "history": {
         "price": {
-          "total": 463,
-          "added": 0,
+          "total": 464,
+          "added": 1,
           "changed": null
         },
         "inst": {
@@ -221,7 +221,7 @@
         },
         "margin": {
           "total": 220,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-01"
         },
@@ -240,12 +240,12 @@
       },
       "fs_types_seen": 17,
       "capital_source": "OrdinaryShare",
-      "price_date_max": "2026-12-01",
+      "price_date_max": "2026-12-02",
       "inst_date_max": "2026-12-01",
       "history": {
         "price": {
-          "total": 463,
-          "added": 0,
+          "total": 464,
+          "added": 1,
           "changed": null
         },
         "inst": {
@@ -274,7 +274,7 @@
         },
         "margin": {
           "total": 220,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-01"
         },
@@ -293,18 +293,18 @@
       },
       "fs_types_seen": 17,
       "capital_source": "OrdinaryShare",
-      "price_date_max": "2026-12-01",
+      "price_date_max": "2026-12-02",
       "inst_date_max": "2026-12-01",
       "history": {
         "price": {
-          "total": 463,
-          "added": 0,
+          "total": 464,
+          "added": 1,
           "changed": null
         },
         "inst": {
           "total": 220,
           "added": 0,
-          "changed": 1
+          "changed": null
         },
         "dividend_rows": 2
       },
@@ -327,7 +327,7 @@
         },
         "margin": {
           "total": 220,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-01"
         },
@@ -346,12 +346,12 @@
       },
       "fs_types_seen": 17,
       "capital_source": "OrdinaryShare",
-      "price_date_max": "2026-12-01",
+      "price_date_max": "2026-12-02",
       "inst_date_max": "2026-12-01",
       "history": {
         "price": {
-          "total": 463,
-          "added": 0,
+          "total": 464,
+          "added": 1,
           "changed": null
         },
         "inst": {
@@ -380,7 +380,7 @@
         },
         "margin": {
           "total": 220,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-01"
         },
@@ -399,17 +399,17 @@
       },
       "fs_types_seen": 19,
       "capital_source": "OrdinaryShare",
-      "price_date_max": "2026-12-01",
-      "inst_date_max": "2026-12-01",
+      "price_date_max": "2026-12-02",
+      "inst_date_max": "2026-12-02",
       "history": {
         "price": {
-          "total": 463,
-          "added": 0,
+          "total": 464,
+          "added": 1,
           "changed": null
         },
         "inst": {
-          "total": 220,
-          "added": 0,
+          "total": 221,
+          "added": 1,
           "changed": null
         },
         "dividend_rows": 1
@@ -433,7 +433,7 @@
         },
         "margin": {
           "total": 220,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-01"
         },
@@ -452,12 +452,12 @@
       },
       "fs_types_seen": 19,
       "capital_source": "OrdinaryShare",
-      "price_date_max": "2026-12-01",
+      "price_date_max": "2026-12-02",
       "inst_date_max": "2026-12-01",
       "history": {
         "price": {
-          "total": 463,
-          "added": 0,
+          "total": 464,
+          "added": 1,
           "changed": null
         },
         "inst": {
@@ -486,7 +486,7 @@
         },
         "margin": {
           "total": 220,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-01"
         },
@@ -505,18 +505,18 @@
       },
       "fs_types_seen": 15,
       "capital_source": "OrdinaryShare",
-      "price_date_max": "2026-12-01",
+      "price_date_max": "2026-12-02",
       "inst_date_max": "2026-12-01",
       "history": {
         "price": {
-          "total": 463,
-          "added": 0,
+          "total": 464,
+          "added": 1,
           "changed": null
         },
         "inst": {
           "total": 220,
           "added": 0,
-          "changed": 1
+          "changed": null
         },
         "dividend_rows": 2
       },
@@ -534,40 +534,40 @@
     "errors": null,
     "csv": {
       "index": {
-        "total": 9472,
-        "added": 0,
+        "total": 9473,
+        "added": 1,
         "changed": null
       },
       "breadth": {
-        "total": 61,
-        "added": 0,
+        "total": 62,
+        "added": 1,
         "changed": null
       },
       "amount": {
-        "total": 61,
-        "added": 0,
+        "total": 62,
+        "added": 1,
         "changed": null
       },
       "inst": {
-        "total": 61,
-        "added": 0,
-        "changed": 1
+        "total": 62,
+        "added": 1,
+        "changed": null
       }
     },
     "parse_errors": null
   },
   "note": "date_max 才是真正的資料基準日；target_trading_day 只是查詢用的猜測值。下游一律讀 data/latest 底下的 CSV，不要讀 JSON——JSON 檔太大，經 WebFetch 會被截斷並被憑空補齊。可讀的檔：<代號>_price／_inst／_per／_revenue／_margin／_capital，以及 market_index／market_breadth／market_amount。",
   "version": "v8.0 2026-09-04",
-  "calendar_days": 463,
+  "calendar_days": 464,
   "universe": {
     "counts": {
-      "twse": 1397,
+      "twse": 1396,
       "tpex": 1023,
       "emerging": 379,
       "warrants_excluded": 0,
-      "total": 2799,
+      "total": 2798,
       "by_kind": {
-        "etf": 370,
+        "etf": 369,
         "other": 27,
         "stock": 2365,
         "special": 27,
@@ -575,8 +575,8 @@
       }
     },
     "errors": null,
-    "rows_written": 2799,
-    "coverage_days": 63,
+    "rows_written": 2798,
+    "coverage_days": 64,
     "phantom_days_removed": null,
     "stocks_meta": {
       "total": 3077,
@@ -584,5 +584,5 @@
       "purged_warrants": null
     }
   },
-  "history_rows_changed": 3
+  "history_rows_changed": null
 }

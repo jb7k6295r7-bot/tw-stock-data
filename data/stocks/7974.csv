@@ -1,2 +1,3 @@
 date,stock_id,name,market,open,high,low,close,volume,amount,change,limit,shares,transactions,price_basis,last_price,valid_bar
 2026-12-01,7974,數聯資安,emerging,,142,90,117.6,230794,27141374,,,,,均價/額推算,135.5,1
+2026-12-02,7974,數聯資安,emerging,,131,99.8,112.91,200139,22597694,-4.69,,,,均價/額推算,111.5,1

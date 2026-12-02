@@ -58,3 +58,4 @@ date,stock_id,name,market,open,high,low,close,volume,amount,change,limit,shares,
 2026-11-27,6999,瀚醫生技,emerging,,,,,0,,,,,,無成交,,0
 2026-11-30,6999,瀚醫生技,emerging,,,,,0,,,,,,無成交,,0
 2026-12-01,6999,瀚醫生技,emerging,,,,,0,,,,,,無成交,,0
+2026-12-02,6999,瀚醫生技,emerging,,23.7,23.7,23.7,2001,47424,0.48,,,,均價/額推算,23.7,1
