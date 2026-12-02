@@ -1,6 +1,6 @@
-# 端點偵察 2026-12-02T16:11:01+08:00 目標日 2026-12-02
+# 端點偵察 2026-12-02T18:31:59+08:00 目標日 2026-12-02
 twse OK   https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261202&type=ALLBUT0999&response=json
-    bytes=249708
+    bytes=250234
     欄位=['證券代號', '證券名稱', '成交股數', '成交筆數', '成交金額', '開盤價', '最高價', '最低價', '收盤價', '漲跌(+/-)', '漲跌價差', '最後揭示買價', '最後揭示買量', '最後揭示賣價', '最後揭示賣量', '本益比']
     解析出 1396 列
 tpex OK   https://www.tpex.org.tw/www/zh-tw/afterTrading/otc?date=2026/12/02&type=EW&id=&response=json
