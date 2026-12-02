@@ -239,8 +239,16 @@ def main():
     ap.add_argument("--outdir", default=HERE, help="年檔寫到哪裡（月排程寫 data/meta/insider_predeclare）")
     ap.add_argument("--recent", action="store_true",
                     help="月排程用：自動取「上個完整月所在那一年」的 1 月到上個月（年檔整檔覆寫，所以必須從 1 月起）")
+    ap.add_argument("--today", action="store_true",
+                    help="日排程用（情報 1202-1642、使用者「有缺的訊號資料請資料庫補」）：今年 1 月到【本月】（當月抓到當天為止）；"
+                         "去年 12 月由 1 月 5 日的月排程補")
     a = ap.parse_args()
-    if a.recent:
+    if a.today:
+        import datetime
+        t = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).date()
+        a.frm, a.to = "%d/01" % (t.year - 1911), "%d/%02d" % (t.year - 1911, t.month)
+        print(f"--today ⇒ {a.frm}～{a.to}", flush=True)
+    elif a.recent:
         import datetime
         t = datetime.date.today().replace(day=1) - datetime.timedelta(days=1)
         a.frm, a.to = "%d/01" % (t.year - 1911), "%d/%02d" % (t.year - 1911, t.month)
