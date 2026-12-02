@@ -1,0 +1,7 @@
+===== researchLights108 --real（裁定 seq538）2026-12-02 21:38（台北）procs=3 reps=200 placebo=50 =====
+[策略鎖 跑前] check 相符｜25 支｜git status 鎖內 ''
+[引擎] 5154 次（正式 1004、假訊號 4150）
+[引擎] 完成 265s
+[閘] 燈全關 eq_sha ＝ resultsT1fix（營量 r0、營飆全部）
+[策略鎖 跑後] check 相符｜25 支｜git status 鎖內 ''
+[完成] 336s

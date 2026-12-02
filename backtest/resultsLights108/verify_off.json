@@ -1,0 +1,28 @@
+{
+ "台北": "2026-12-02 21:34",
+ "原版真實價格對 resultsT1fix": {
+  "營量": {
+   "逐顆 年化／回落／eq_sha 逐位元相同": "1/1",
+   "中位 年化 ＝ resultsT1fix summary t1_年化（repr）": true,
+   "中位 回落 ＝ resultsT1fix summary t1_回落（repr）": true
+  },
+  "營飆": {
+   "逐顆 年化／回落／eq_sha 逐位元相同": "200/200",
+   "中位 年化 ＝ resultsT1fix summary t1_年化（repr）": true,
+   "中位 回落 ＝ resultsT1fix summary t1_回落（repr）": true
+  }
+ },
+ "0050 錨": {
+  "0050 主窗 bench_row ＝ rerun17.ANCHOR（repr）": true,
+  "researchT1fix.C50 ＝ ANCHOR 年化": true,
+  "researchT1fix.R50 ＝ ANCHOR 年化 ÷ |回落|（差 < 1e-15）": true,
+  "登錄 24.02% ＝ round(C50×100, 2)": true,
+  "登錄 0.7074 ＝ round(R50, 4)": true,
+  "resultsT1fix summary 判準 ＝ C50／R50": true,
+  "出處": "rerun17.ANCHOR（P17 W0 釘死值）、researchT1fix.C50／R50、resultsT1fix/summary.json 判準"
+ },
+ "200 顆＋r0 秒": 12.6,
+ "procs": 3,
+ "策略鎖前後相同": true,
+ "註": "⛔ 只存相等與否，不存數值"
+}

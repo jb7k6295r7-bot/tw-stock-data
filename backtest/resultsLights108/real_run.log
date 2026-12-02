@@ -1,0 +1,9 @@
+===== researchLights108 --real（裁定 seq538）2026-12-02 21:38（台北）procs=3 reps=200 placebo=50 =====
+[策略鎖 跑前] check 相符｜25 支｜git status 鎖內 ''
+[T1 AND 資料尾] {"H60": {"xpos<0": 111, "補": 97, "delist_or_halt_end": 0, "badbar": 1, "not_end": 13, "nobars": 0, "pos_mismatch": 0, "補的進場日": ["2026-07-17", "2026-08-07"]}, "H120": {"xpos<0": 374, "補": 350, "delist_or_halt_end": 0, "badbar": 1, "not_end": 23, "nobars": 0, "pos_mismatch": 0, "補的進場日": ["2026-06-16", "2026-08-07"]}, "LD": {"t_LD 假": 1150, "補": 143, "triggered_or_cap": 0, "not_last": 1007, "not_cal_end": 0}}
+[AND] /home/chemtim/tw-p17/backtest/resultsN17/sig_edc6f/and_signals.csv.gz｜2,339 筆／921 檔｜relvol 缺 0｜entry_pos 511～2850（2017-02-13～2026-09-14）
+[引擎] 5154 次（正式 1004、假訊號 4150）
+[引擎] 完成 265s
+[閘] 燈全關 eq_sha ＝ resultsT1fix（營量 r0、營飆全部）
+[策略鎖 跑後] check 相符｜25 支｜git status 鎖內 ''
+[完成] 336s
