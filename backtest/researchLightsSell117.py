@@ -243,7 +243,199 @@ def main(a):
     log(FT.T.to_string()); log(json.dumps(J, ensure_ascii=False))
 
 
+
+
+# ═══════════════════════════════════════════════════════════════════════════════════════════════
+# 報酬段（裁定 seq541 准跑報酬、只當描述、不計 N；⛔ 真實價格套 #117 只在 --real --ruling seq541 時跑——由回測線本 session 下指令）
+# ═══════════════════════════════════════════════════════════════════════════════════════════════
+"""
+══════════ 報酬段讀法（寫在跑任何 #117 報酬之前，2026-12-03 08:2x 台北；〔 〕內為另一讀法）══════════
+ R1 年化、回落 ＝ rerun17.win_metrics(eq, first, end, x, y)（＝ #108 R1 同式）；比值 ＝ 年化 ÷ |回落|。
+      營飆 200 顆：年化中位、回落中位各取中位，比值 ＝ 年化中位 ÷ |回落中位|；另報 P10／P90。
+ R2 判定欄：主窗新亮 17 次 ＜ 24 ⇒ 兩格一律寫「還沒測（依構造）」（seq541），⛔ 不寫合格／不合格。
+      「年化 ＞ 原版 且 比值 ≥ 原版」只當描述欄；原版 ＝ 同引擎燈全關（off_rw，eq_sha 閘 ＝ resultsT1fix）。對 0050 用 researchT1fix.label，只描述。
+ R3 假訊號（登錄 §三）：高點燈新亮日 mask 在主窗訊號日範圍 [w0−1, w1−1] 內環移 k 日（#108 roll_mask），
+      k ＝ #108 同一組 50 個（default_rng(108538)）〔另一讀法：本件另抽——登錄只寫「同 #108」，不採〕；
+      進場閘 A 不動、只換賣出日；營飆每次同一批 20 顆 r ＝ 0, 10, …, 190，比原版同 20 顆中位（R2 同式）；營量 r ＝ 0。
+      比例 ＝ 50 次中「年化高且比值不低於原版」的次數 ÷ 50。必連講：「只有 17 次賣出，假訊號鑑別力很低」。
+ R4 被賣部位的放棄段（登錄 §三另報）：真實價格 S117 路徑中、實際在 s′ 被 #117 賣出的那些筆（買進鍵在改寫明細、實際賣出日 ＝ s′；
+      停止交易強制出場較早者不算），每筆「從賣出到原本出場日在原版裡的報酬」＝ (1 ＋ g_原) ÷ (1 ＋ g_新) − 1（毛，兩邊各一次成本相同不計）；
+      g_原 ＝ 閘 A 訊號表原出場的毛報酬，g_新 ＝ open[s′] ÷ 進場價 − 1。依賣出日 s′ 落段；營飆逐顆平均與中位 ⇒ 200 顆中位與 P10／P90，另報合併去重。
+ R5 真實價格的進場筆數、空手天數（收盤 0 持股）、空槽槽日 ＝ stats() 同式；S117 vs 原版，營飆同顆配對差取中位。
+"""
+REAL_RULING = "seq541"
+YF20 = list(range(0, 200, 10))
+
+
+def pairs(au):
+    """audit ⇒ {(代號, 進場 t): 出場 t}（未出場 −1）。"""
+    open_ = {}; out = {}
+    for a in au:
+        if a["side"] == "buy":
+            open_[a["sid"]] = int(a["t"])
+        else:
+            out[(a["sid"], open_.pop(a["sid"]))] = int(a["t"])
+    for s, t0 in open_.items():
+        out[(s, t0)] = -1
+    return out
+
+
+def job_real(a):
+    sn, arm, sh, r = a
+    ctx = M._G["ctx"]; au = []
+    sig = _G["SIG"][(sn, arm)] if sh is None else _G["SIGX"][(sn, sh)]
+    if _G.get("REAL_DRY"):
+        R.COST = 0.0
+        try:
+            o = M._engine(sn, M.dry_sig(sig, M.STR[sn]["H"]), r, M._G["ONES"], M._G["ONES"], au)
+        finally:
+            R.COST = M._G["COST0"]
+    else:
+        if arm != "off_rw" and not _G.get("REAL_OK"):
+            raise RuntimeError("⛔ #117 真實價格只准 --real --ruling seq541")
+        o = M._engine(sn, sig, r, ctx["closes"], ctx["opens"], au)
+    eq = np.asarray(o["equity"], float)
+    met = {sg: tuple(float(v) for v in M.RR.win_metrics(eq, o["first"], o["end"], x, y)[:2]) for sg, (x, y) in M._G["segp"].items()}
+    eqs = hashlib.sha256(eq.tobytes()).hexdigest()[:16] if arm == "off_rw" else None
+    del eq
+    out = {"sn": sn, "arm": arm, "sh": sh, "r": r, "met": met, "eq_sha": eqs}
+    if sh is None:
+        b, s = M._bs(au)
+        out["ps"] = stats(sn, b, s, M._G["segp"])
+        if arm == "S117":
+            FG = _G["FG"][sn]; pr = pairs(au); fg = []
+            for k, x1 in pr.items():
+                if k in FG and x1 == FG[k][0]:
+                    fg.append((x1, FG[k][1]))
+            out["fg"] = fg
+    return out
+
+
+def main_real(a):
+    global LOGF, OUT
+    pipe_dry = bool(a.pipeline_dry)
+    if pipe_dry:
+        OUT = a.pipeline_dry
+    elif a.ruling != REAL_RULING:
+        raise SystemExit(f"⛔ --real 需要 --ruling {REAL_RULING}")
+    if not os.path.exists(os.path.join(HERE, "resultsLightsSell117", "freq.json")):
+        raise SystemExit("⛔ 先跑頻率表（freq.json 不在）")
+    os.makedirs(OUT, exist_ok=True); LOGF = os.path.join(OUT, "real.log"); open(LOGF, "w").close()
+    t00 = time.time()
+    log(f"===== researchLightsSell117 --real（裁定 {REAL_RULING}；描述・不計 N）{M.now_tpe()}（台北）procs={a.procs} reps={a.reps} placebo={a.placebo}"
+        + ("　⚠ 管線自測（乾跑價格，⛔ 不是交件）" if pipe_dry else "") + " =====")
+    L0 = M.lock_state("跑前")
+    if M.sha16(PREREG) != PREREG_SHA or M.sha16(M.LIGHTS) != M.LIGHTS_SHA:
+        raise SystemExit("⛔ 登錄或燈檔 sha 不符")
+    setup()
+    G = M._G; cal, w0, w1, segp = G["cal"], G["w0"], G["w1"], G["segp"]
+    ctx = G["ctx"]
+    for sn in ("營量", "營飆"):
+        if not _G["SIG"][(sn, "off_rw")].equals(_G["SIG"][(sn, "off")]):
+            raise SystemExit("⛔ 燈全關改寫 ≠ 原表")
+    if len(_G["tn_win"]) != 17:
+        raise SystemExit(f"⛔ 主窗新亮次數 {len(_G['tn_win'])} ≠ 頻率表 17")
+    # 放棄段對照：(代號, 進場) ⇒ (s′, (1+g原)/(1+g新)−1)
+    FG = {}
+    for sn in ("營量", "營飆"):
+        H = M.STR[sn]["H"]; A = _G["SIG"][(sn, "A")]; S = _G["SIG"][(sn, "S117")]
+        if not (A.index.equals(S.index) and (A["sid"].to_numpy() == S["sid"].to_numpy()).all()):
+            raise SystemExit("⛔ 改寫後列序不同")
+        xa, xs = A[f"xpos_{H}"].to_numpy(), S[f"xpos_{H}"].to_numpy()
+        ga, gs = A[f"g_{H}"].to_numpy(float), S[f"g_{H}"].to_numpy(float)
+        FG[sn] = {(sid, int(e)): (int(x2), (1 + g1) / (1 + g2) - 1)
+                  for sid, e, x1, x2, g1, g2 in zip(A["sid"], A["entry_pos"], xa, xs, ga, gs) if x1 != x2}
+    tn = _G["tn"]; ks = M.placebo_shifts(w0, w1)[: a.placebo]
+    SIGX = {}
+    for sn in ("營量", "營飆"):
+        H = M.STR[sn]["H"]
+        for i, k in enumerate(ks):
+            m = M.roll_mask(tn, w0, w1, k)
+            tw = np.flatnonzero(m & (np.arange(len(cal)) >= w0 - 1) & (np.arange(len(cal)) <= w1 - 1))
+            SIGX[(sn, i)], _ = rewrite(_G["SIG"][(sn, "A")], H, tw, ctx["opens"], ctx["closes"])
+    _G.update(SIGX=SIGX, FG=FG, REAL_OK=not pipe_dry, REAL_DRY=pipe_dry)
+    reps = {"營量": [0], "營飆": list(range(a.reps))}
+    pr = {"營量": [0], "營飆": [r for r in YF20 if r < a.reps]}
+    jobs = [(sn, arm, None, r) for sn in reps for arm in ("off_rw", "S117") for r in reps[sn]]
+    jobs += [(sn, "S117", i, r) for sn in reps for i in range(len(ks)) for r in pr[sn]]
+    log(f"[引擎] {len(jobs)} 次（正式 {sum(j[2] is None for j in jobs)}、假訊號 {sum(j[2] is not None for j in jobs)}）")
+    with Pool(a.procs) as pool:
+        res = pool.map(job_real, jobs, chunksize=4)
+    RES = {(x["sn"], x["arm"], x["sh"], x["r"]): x for x in res}
+    sd = pd.read_csv(os.path.join(HERE, "resultsT1fix", "seeds.csv.gz"), dtype={"eq_sha": str}); sd = sd[sd["var"] == "t1"]
+    for sn, key in (("營量", "c13"), ("營飆", "c1")):
+        ref = sd[sd["key"] == key].set_index("r")
+        bad = [r for r in reps[sn] if RES[(sn, "off_rw", None, r)]["eq_sha"] != str(ref.at[r, "eq_sha"])]
+        if bad and not pipe_dry:
+            raise SystemExit(f"⛔ {sn} 燈全關 eq_sha ≠ resultsT1fix：{bad[:10]}")
+    log("[閘] 管線自測：eq_sha 閘略過" if pipe_dry else "[閘] 燈全關 eq_sha ＝ resultsT1fix（營量 r0、營飆全部）")
+    seeds = []
+    for (sn, arm, sh, r), x in RES.items():
+        for sg, (c, m) in x["met"].items():
+            seeds.append({"策略": sn, "臂": arm, "假訊號位移序": -1 if sh is None else sh, "位移k": None if sh is None else ks[sh], "r": r, "段": sg, "年化": c, "回落": m})
+    pd.DataFrame(seeds).to_csv(os.path.join(OUT, "real_seeds.csv.gz"), index=False)
+
+    def med(sn, arm, sg, rs, sh=None):
+        cs = [RES[(sn, arm, sh, r)]["met"][sg][0] for r in rs]; ms = [RES[(sn, arm, sh, r)]["met"][sg][1] for r in rs]
+        return float(np.median(cs)), float(np.median(ms)), cs, ms
+    ratio = M.ratio; better = M.better
+    rows, PLB, FGR = [], [], []
+    for sn in reps:
+        rs = reps[sn]
+        c0_20, m0_20, *_ = med(sn, "off_rw", "主窗", pr[sn]); hits = 0
+        for i, k in enumerate(ks):
+            cp, mp, *_ = med(sn, "S117", "主窗", pr[sn], sh=i); h = better(cp, mp, c0_20, m0_20); hits += h
+            PLB.append({"策略": sn, "位移序": i, "位移k": k, "顆": len(pr[sn]), "年化中位": cp, "回落中位": mp, "比值": ratio(cp, mp), "年化高且比值不低於原版同20顆": h})
+        cg20, mg20, *_ = med(sn, "S117", "主窗", pr[sn])
+        for sg in ("探索", "確認", "主窗"):
+            c, m, cs, ms = med(sn, "S117", sg, rs); c0, m0, cs0, ms0 = med(sn, "off_rw", sg, rs)
+            row = {"策略": sn, "段": sg, "顆數": len(rs), "年化中位": c, "年化P10": float(np.quantile(cs, .1)), "年化P90": float(np.quantile(cs, .9)),
+                   "回落中位": m, "回落P10": float(np.quantile(ms, .1)), "回落P90": float(np.quantile(ms, .9)), "比值": ratio(c, m),
+                   "原版_年化中位": c0, "原版_回落中位": m0, "原版_比值": ratio(c0, m0),
+                   "差_年化pt": (c - c0) * 100, "差_回落pt": (m - m0) * 100, "年化高且比值不低於原版（描述）": better(c, m, c0, m0)}
+            if sn == "營飆":
+                row["逐顆同顆配對_年化高於原版比例"] = float(np.mean([a_ > b_ for a_, b_ in zip(cs, cs0)]))
+            if sg == "主窗":
+                row["判定"] = "還沒測（依構造；主窗新亮 17 次＜24，seq541）"
+                lab = lambda c_, m_: M.T.label(c_, m_)[0] if (np.isfinite(c_) and np.isfinite(m_) and m_ < 0) else "—"
+                row["對0050（描述）"] = lab(c, m); row["原版_對0050"] = lab(c0, m0)
+                row["假訊號_次數"] = len(ks); row["假訊號_顆"] = len(pr[sn]); row["假訊號_比例"] = hits / len(ks) if ks else float("nan")
+                row["本格_20顆中位_年化高且比值不低於原版同20顆"] = better(cg20, mg20, c0_20, m0_20)
+            for met in ("進場", "空手天數", "空槽槽日"):
+                g_ = [RES[(sn, "S117", None, r)]["ps"][sg][met] for r in rs]; o_ = [RES[(sn, "off_rw", None, r)]["ps"][sg][met] for r in rs]
+                row[f"{met}_S117中位"] = float(np.median(g_)); row[f"{met}_原版中位"] = float(np.median(o_))
+                row[f"{met}_差中位"] = float(np.median(np.asarray(g_, float) - np.asarray(o_, float)))
+            rows.append(row)
+        # 放棄段（依賣出日 s′ 落段）
+        for sg, (x, y) in segp.items():
+            mean_, med_, n_ = [], [], []
+            for r in rs:
+                fv = [f for s2_, f in RES[(sn, "S117", None, r)]["fg"] if x <= s2_ <= y]
+                n_.append(len(fv))
+                if fv:
+                    mean_.append(float(np.mean(fv))); med_.append(float(np.median(fv)))
+            FGR.append({"策略": sn, "段": sg, "被賣筆數_中位": float(np.median(n_)),
+                        "逐顆平均_中位": float(np.median(mean_)) if mean_ else float("nan"),
+                        "逐顆平均_P10": float(np.quantile(mean_, .1)) if mean_ else float("nan"),
+                        "逐顆平均_P90": float(np.quantile(mean_, .9)) if mean_ else float("nan"),
+                        "逐顆中位_中位": float(np.median(med_)) if med_ else float("nan"),
+                        "逐顆平均為正比例": float(np.mean([v_ > 0 for v_ in mean_])) if mean_ else float("nan")})
+    CT = pd.DataFrame(rows); CT.to_csv(os.path.join(OUT, "real_cells.csv"), index=False, encoding="utf-8-sig")
+    pd.DataFrame(PLB).to_csv(os.path.join(OUT, "real_placebo.csv"), index=False, encoding="utf-8-sig")
+    FT = pd.DataFrame(FGR); FT.to_csv(os.path.join(OUT, "real_forgone.csv"), index=False, encoding="utf-8-sig")
+    L1 = M.lock_state("跑後")
+    J = {"件": "研究 #117 報酬（裁定 seq541；描述・不計 N）", "台北": M.now_tpe(), "管線自測": pipe_dry, "位移k": ks, "假訊號營飆顆": pr["營飆"],
+         "0050錨": {"C50": M.T.C50, "R50": M.T.R50}, "策略鎖前後相同": L0["sha16"] == L1["sha16"],
+         "程式sha16": M.sha16(os.path.join(HERE, "researchLightsSell117.py")), "秒": round(time.time() - t00)}
+    json.dump(J, open(os.path.join(OUT, "real.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=str)
+    log(CT.T.to_string()); log(FT.T.to_string()); log(json.dumps(J, ensure_ascii=False, default=str))
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--procs", type=int, default=3); ap.add_argument("--reps", type=int, default=200)
-    main(ap.parse_args())
+    ap.add_argument("--real", action="store_true", help="報酬（需 --ruling seq541）"); ap.add_argument("--ruling", default="")
+    ap.add_argument("--placebo", type=int, default=50)
+    ap.add_argument("--pipeline-dry", default="", help="（自測）--real 整條管線改用乾跑價格，輸出到此夾；⛔ 不是交件")
+    a_ = ap.parse_args()
+    main_real(a_) if a_.real else main(a_)

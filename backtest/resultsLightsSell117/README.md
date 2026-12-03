@@ -24,3 +24,11 @@
 - 新亮日清單：top_new_days.csv。
 
 以上是描述，不是買賣建議。
+
+## 報酬段（裁定 seq541 准跑；描述・不計 N；判定欄一律「還沒測（依構造）」）
+- 指令：`PYTHONPATH=~/tw-p17 ~/tw-p16/.venv/bin/python -m backtest.researchLightsSell117 --real --ruling seq541 --procs 3`（2026-12-03 08:12～08:16 台北，211 秒，1452 次引擎：正式 402、假訊號 1050）
+- 讀法寫在程式「報酬段讀法」R1～R5（跑前寫）；跑前另以 `--pipeline-dry`（乾跑價格）自測整條管線，路徑與 freq.csv 一致。
+- 閘：燈全關 eq_sha ＝ resultsT1fix（營量 r0、營飆 200/200）；策略鎖前後相符。
+- 輸出：real_cells.csv（兩策略 × 三段）、real_placebo.csv（環移 50 次）、real_forgone.csv（被賣部位從賣出到原出場的毛報酬）、real_seeds.csv.gz、real.json、real.log。
+- ⚠ R4 被賣筆數只算「實際在 s′ 被賣」的筆（停止交易強制出場較早者不算），故 298／148 與 freq.csv 的 304／149 不同。
+- 必連講：「只有 17 次賣出，假訊號鑑別力很低」；「營飆賣光後燈熄重新補滿，進場反而比原版多 64 筆；結果反映重新進場的時點，不只是賣出本身」。
