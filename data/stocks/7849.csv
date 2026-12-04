@@ -60,3 +60,4 @@ date,stock_id,name,market,open,high,low,close,volume,amount,change,limit,shares,
 2026-12-01,7849,旭誼,emerging,,,,,0,,,,,,無成交,,0
 2026-12-02,7849,旭誼,emerging,,,,,0,,,,,,無成交,,0
 2026-12-03,7849,旭誼,emerging,,,,,0,,,,,,無成交,,0
+2026-12-04,7849,旭誼,emerging,,158.5,153,153.19,3016,462021,0.69,,,,均價/額推算,158.5,1

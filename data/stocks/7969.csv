@@ -14,3 +14,4 @@ date,stock_id,name,market,open,high,low,close,volume,amount,change,limit,shares,
 2026-12-01,7969,聚達,emerging,,,,,0,,,,,,無成交,,0
 2026-12-02,7969,聚達,emerging,,,,,0,,,,,,無成交,,0
 2026-12-03,7969,聚達,emerging,,58,58,58,4,232,1.50,,,,均價/額推算,58,1
+2026-12-04,7969,聚達,emerging,,58,58,58,50,2900,0.00,,,,均價/額推算,58,1
