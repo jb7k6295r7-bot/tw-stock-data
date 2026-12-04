@@ -1,236 +1,527 @@
 {
-  "generated_at": "2026-12-04T18:32:30+08:00",
+  "generated_at": "2026-12-05T00:00:41+08:00",
   "target_trading_day": "2026-12-04",
   "stocks": {
     "7879": {
-      "extra": null,
-      "fs_types_seen": null,
-      "capital_source": null,
-      "price_date_max": null,
-      "inst_date_max": null,
+      "extra": {
+        "revenue": {
+          "total": 13,
+          "added": 0,
+          "changed": null,
+          "date_max": "2026-11-01"
+        },
+        "fs": {
+          "total": 40,
+          "added": 0,
+          "changed": null,
+          "date_max": "2026-09-30"
+        },
+        "bs": {
+          "total": 7,
+          "added": 0,
+          "changed": null,
+          "date_max": "2026-09-30"
+        }
+      },
+      "fs_types_seen": 13,
+      "capital_source": "OrdinaryShare",
+      "price_date_max": "2026-12-04",
+      "inst_date_max": "2026-12-04",
       "history": {
-        "price": null,
-        "inst": null,
-        "dividend_rows": null
+        "price": {
+          "total": 208,
+          "added": 1,
+          "changed": null
+        },
+        "inst": {
+          "total": 98,
+          "added": 1,
+          "changed": null
+        },
+        "dividend_rows": 1
       },
       "inst_unknown_names": null,
       "errors": {
-        "price": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "institutional": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "dividend": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "per": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "revenue": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "margin": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "fs": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "bs": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}"
+        "per": "回傳 0 筆",
+        "margin": "回傳 0 筆"
       }
     },
     "8289": {
-      "extra": null,
-      "fs_types_seen": null,
-      "capital_source": null,
-      "price_date_max": null,
-      "inst_date_max": null,
+      "extra": {
+        "per": {
+          "total": 466,
+          "added": 1,
+          "changed": null,
+          "date_max": "2026-12-04"
+        },
+        "revenue": {
+          "total": 35,
+          "added": 0,
+          "changed": null,
+          "date_max": "2026-11-01"
+        },
+        "margin": {
+          "total": 223,
+          "added": 1,
+          "changed": null,
+          "date_max": "2026-12-04"
+        },
+        "fs": {
+          "total": 88,
+          "added": 0,
+          "changed": null,
+          "date_max": "2026-09-30"
+        },
+        "bs": {
+          "total": 11,
+          "added": 0,
+          "changed": null,
+          "date_max": "2026-09-30"
+        }
+      },
+      "fs_types_seen": 17,
+      "capital_source": "OrdinaryShare",
+      "price_date_max": "2026-12-04",
+      "inst_date_max": "2026-12-04",
       "history": {
-        "price": null,
-        "inst": null,
-        "dividend_rows": null
+        "price": {
+          "total": 466,
+          "added": 1,
+          "changed": null
+        },
+        "inst": {
+          "total": 223,
+          "added": 1,
+          "changed": null
+        },
+        "dividend_rows": 2
       },
       "inst_unknown_names": null,
-      "errors": {
-        "price": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "institutional": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "dividend": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "per": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "revenue": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "margin": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "fs": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "bs": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}"
-      }
+      "errors": null
     },
     "2609": {
-      "extra": null,
-      "fs_types_seen": null,
-      "capital_source": null,
-      "price_date_max": null,
-      "inst_date_max": null,
+      "extra": {
+        "per": {
+          "total": 466,
+          "added": 1,
+          "changed": null,
+          "date_max": "2026-12-04"
+        },
+        "revenue": {
+          "total": 35,
+          "added": 0,
+          "changed": null,
+          "date_max": "2026-11-01"
+        },
+        "margin": {
+          "total": 223,
+          "added": 1,
+          "changed": null,
+          "date_max": "2026-12-04"
+        },
+        "fs": {
+          "total": 88,
+          "added": 0,
+          "changed": null,
+          "date_max": "2026-09-30"
+        },
+        "bs": {
+          "total": 11,
+          "added": 0,
+          "changed": null,
+          "date_max": "2026-09-30"
+        }
+      },
+      "fs_types_seen": 18,
+      "capital_source": "OrdinaryShare",
+      "price_date_max": "2026-12-04",
+      "inst_date_max": "2026-12-04",
       "history": {
-        "price": null,
-        "inst": null,
-        "dividend_rows": null
+        "price": {
+          "total": 466,
+          "added": 1,
+          "changed": null
+        },
+        "inst": {
+          "total": 223,
+          "added": 1,
+          "changed": null
+        },
+        "dividend_rows": 2
       },
       "inst_unknown_names": null,
-      "errors": {
-        "price": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "institutional": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "dividend": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "per": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "revenue": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "margin": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "fs": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "bs": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}"
-      }
+      "errors": null
     },
     "6209": {
-      "extra": null,
-      "fs_types_seen": null,
-      "capital_source": null,
-      "price_date_max": null,
-      "inst_date_max": null,
+      "extra": {
+        "per": {
+          "total": 466,
+          "added": 1,
+          "changed": null,
+          "date_max": "2026-12-04"
+        },
+        "revenue": {
+          "total": 35,
+          "added": 0,
+          "changed": null,
+          "date_max": "2026-11-01"
+        },
+        "margin": {
+          "total": 223,
+          "added": 1,
+          "changed": null,
+          "date_max": "2026-12-04"
+        },
+        "fs": {
+          "total": 88,
+          "added": 0,
+          "changed": null,
+          "date_max": "2026-09-30"
+        },
+        "bs": {
+          "total": 11,
+          "added": 0,
+          "changed": null,
+          "date_max": "2026-09-30"
+        }
+      },
+      "fs_types_seen": 17,
+      "capital_source": "OrdinaryShare",
+      "price_date_max": "2026-12-04",
+      "inst_date_max": "2026-12-04",
       "history": {
-        "price": null,
-        "inst": null,
-        "dividend_rows": null
+        "price": {
+          "total": 466,
+          "added": 1,
+          "changed": null
+        },
+        "inst": {
+          "total": 223,
+          "added": 1,
+          "changed": null
+        },
+        "dividend_rows": 1
       },
       "inst_unknown_names": null,
-      "errors": {
-        "price": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "institutional": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "dividend": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "per": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "revenue": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "margin": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "fs": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "bs": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}"
-      }
+      "errors": null
     },
     "3017": {
-      "extra": null,
-      "fs_types_seen": null,
-      "capital_source": null,
-      "price_date_max": null,
-      "inst_date_max": null,
+      "extra": {
+        "per": {
+          "total": 466,
+          "added": 1,
+          "changed": null,
+          "date_max": "2026-12-04"
+        },
+        "revenue": {
+          "total": 35,
+          "added": 0,
+          "changed": null,
+          "date_max": "2026-11-01"
+        },
+        "margin": {
+          "total": 223,
+          "added": 1,
+          "changed": null,
+          "date_max": "2026-12-04"
+        },
+        "fs": {
+          "total": 88,
+          "added": 0,
+          "changed": null,
+          "date_max": "2026-09-30"
+        },
+        "bs": {
+          "total": 11,
+          "added": 0,
+          "changed": null,
+          "date_max": "2026-09-30"
+        }
+      },
+      "fs_types_seen": 17,
+      "capital_source": "OrdinaryShare",
+      "price_date_max": "2026-12-04",
+      "inst_date_max": "2026-12-04",
       "history": {
-        "price": null,
-        "inst": null,
-        "dividend_rows": null
+        "price": {
+          "total": 466,
+          "added": 1,
+          "changed": null
+        },
+        "inst": {
+          "total": 223,
+          "added": 1,
+          "changed": null
+        },
+        "dividend_rows": 2
       },
       "inst_unknown_names": null,
-      "errors": {
-        "price": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "institutional": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "dividend": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "per": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "revenue": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "margin": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "fs": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "bs": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}"
-      }
+      "errors": null
     },
     "3406": {
-      "extra": null,
-      "fs_types_seen": null,
-      "capital_source": null,
-      "price_date_max": null,
-      "inst_date_max": null,
+      "extra": {
+        "per": {
+          "total": 466,
+          "added": 1,
+          "changed": null,
+          "date_max": "2026-12-04"
+        },
+        "revenue": {
+          "total": 35,
+          "added": 0,
+          "changed": null,
+          "date_max": "2026-11-01"
+        },
+        "margin": {
+          "total": 223,
+          "added": 1,
+          "changed": null,
+          "date_max": "2026-12-04"
+        },
+        "fs": {
+          "total": 88,
+          "added": 0,
+          "changed": null,
+          "date_max": "2026-09-30"
+        },
+        "bs": {
+          "total": 11,
+          "added": 0,
+          "changed": null,
+          "date_max": "2026-09-30"
+        }
+      },
+      "fs_types_seen": 17,
+      "capital_source": "OrdinaryShare",
+      "price_date_max": "2026-12-04",
+      "inst_date_max": "2026-12-04",
       "history": {
-        "price": null,
-        "inst": null,
-        "dividend_rows": null
+        "price": {
+          "total": 466,
+          "added": 1,
+          "changed": null
+        },
+        "inst": {
+          "total": 223,
+          "added": 1,
+          "changed": null
+        },
+        "dividend_rows": 2
       },
       "inst_unknown_names": null,
-      "errors": {
-        "price": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "institutional": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "dividend": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "per": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "revenue": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "margin": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "fs": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "bs": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}"
-      }
+      "errors": null
     },
     "3661": {
-      "extra": null,
-      "fs_types_seen": null,
-      "capital_source": null,
-      "price_date_max": null,
-      "inst_date_max": null,
+      "extra": {
+        "per": {
+          "total": 466,
+          "added": 1,
+          "changed": null,
+          "date_max": "2026-12-04"
+        },
+        "revenue": {
+          "total": 35,
+          "added": 0,
+          "changed": null,
+          "date_max": "2026-11-01"
+        },
+        "margin": {
+          "total": 223,
+          "added": 1,
+          "changed": null,
+          "date_max": "2026-12-04"
+        },
+        "fs": {
+          "total": 88,
+          "added": 0,
+          "changed": null,
+          "date_max": "2026-09-30"
+        },
+        "bs": {
+          "total": 11,
+          "added": 0,
+          "changed": null,
+          "date_max": "2026-09-30"
+        }
+      },
+      "fs_types_seen": 17,
+      "capital_source": "OrdinaryShare",
+      "price_date_max": "2026-12-04",
+      "inst_date_max": "2026-12-04",
       "history": {
-        "price": null,
-        "inst": null,
-        "dividend_rows": null
+        "price": {
+          "total": 466,
+          "added": 1,
+          "changed": null
+        },
+        "inst": {
+          "total": 223,
+          "added": 1,
+          "changed": null
+        },
+        "dividend_rows": 2
       },
       "inst_unknown_names": null,
-      "errors": {
-        "price": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "institutional": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "dividend": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "per": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "revenue": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "margin": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "fs": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "bs": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}"
-      }
+      "errors": null
     },
     "3234": {
-      "extra": null,
-      "fs_types_seen": null,
-      "capital_source": null,
-      "price_date_max": null,
-      "inst_date_max": null,
+      "extra": {
+        "per": {
+          "total": 466,
+          "added": 1,
+          "changed": null,
+          "date_max": "2026-12-04"
+        },
+        "revenue": {
+          "total": 35,
+          "added": 0,
+          "changed": null,
+          "date_max": "2026-11-01"
+        },
+        "margin": {
+          "total": 223,
+          "added": 1,
+          "changed": null,
+          "date_max": "2026-12-04"
+        },
+        "fs": {
+          "total": 88,
+          "added": 0,
+          "changed": null,
+          "date_max": "2026-09-30"
+        },
+        "bs": {
+          "total": 11,
+          "added": 0,
+          "changed": null,
+          "date_max": "2026-09-30"
+        }
+      },
+      "fs_types_seen": 19,
+      "capital_source": "OrdinaryShare",
+      "price_date_max": "2026-12-04",
+      "inst_date_max": "2026-12-04",
       "history": {
-        "price": null,
-        "inst": null,
-        "dividend_rows": null
+        "price": {
+          "total": 466,
+          "added": 1,
+          "changed": null
+        },
+        "inst": {
+          "total": 223,
+          "added": 1,
+          "changed": null
+        },
+        "dividend_rows": 1
       },
       "inst_unknown_names": null,
-      "errors": {
-        "price": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "institutional": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "dividend": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "per": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "revenue": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "margin": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "fs": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "bs": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}"
-      }
+      "errors": null
     },
     "3008": {
-      "extra": null,
-      "fs_types_seen": null,
-      "capital_source": null,
-      "price_date_max": null,
-      "inst_date_max": null,
+      "extra": {
+        "per": {
+          "total": 466,
+          "added": 1,
+          "changed": null,
+          "date_max": "2026-12-04"
+        },
+        "revenue": {
+          "total": 35,
+          "added": 0,
+          "changed": null,
+          "date_max": "2026-11-01"
+        },
+        "margin": {
+          "total": 223,
+          "added": 1,
+          "changed": null,
+          "date_max": "2026-12-04"
+        },
+        "fs": {
+          "total": 88,
+          "added": 0,
+          "changed": null,
+          "date_max": "2026-09-30"
+        },
+        "bs": {
+          "total": 11,
+          "added": 0,
+          "changed": null,
+          "date_max": "2026-09-30"
+        }
+      },
+      "fs_types_seen": 19,
+      "capital_source": "OrdinaryShare",
+      "price_date_max": "2026-12-04",
+      "inst_date_max": "2026-12-04",
       "history": {
-        "price": null,
-        "inst": null,
-        "dividend_rows": null
+        "price": {
+          "total": 466,
+          "added": 1,
+          "changed": null
+        },
+        "inst": {
+          "total": 223,
+          "added": 1,
+          "changed": null
+        },
+        "dividend_rows": 4
       },
       "inst_unknown_names": null,
-      "errors": {
-        "price": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "institutional": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "dividend": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "per": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "revenue": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "margin": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "fs": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "bs": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}"
-      }
+      "errors": null
     },
     "3443": {
-      "extra": null,
-      "fs_types_seen": null,
-      "capital_source": null,
-      "price_date_max": null,
-      "inst_date_max": null,
+      "extra": {
+        "per": {
+          "total": 466,
+          "added": 1,
+          "changed": null,
+          "date_max": "2026-12-04"
+        },
+        "revenue": {
+          "total": 35,
+          "added": 0,
+          "changed": null,
+          "date_max": "2026-11-01"
+        },
+        "margin": {
+          "total": 223,
+          "added": 1,
+          "changed": null,
+          "date_max": "2026-12-04"
+        },
+        "fs": {
+          "total": 88,
+          "added": 0,
+          "changed": null,
+          "date_max": "2026-09-30"
+        },
+        "bs": {
+          "total": 11,
+          "added": 0,
+          "changed": null,
+          "date_max": "2026-09-30"
+        }
+      },
+      "fs_types_seen": 15,
+      "capital_source": "OrdinaryShare",
+      "price_date_max": "2026-12-04",
+      "inst_date_max": "2026-12-04",
       "history": {
-        "price": null,
-        "inst": null,
-        "dividend_rows": null
+        "price": {
+          "total": 466,
+          "added": 1,
+          "changed": null
+        },
+        "inst": {
+          "total": 223,
+          "added": 1,
+          "changed": null
+        },
+        "dividend_rows": 2
       },
       "inst_unknown_names": null,
-      "errors": {
-        "price": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "institutional": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "dividend": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "per": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "revenue": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "margin": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "fs": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}",
-        "bs": "HTTP 402 Payment Required | body: {\"msg\":\"Requests reach the upper limit. https://finmindtrade.com/\",\"status\":402,\"token_tail\":\"\"}"
-      }
+      "errors": null
     }
   },
   "market": {
@@ -244,30 +535,30 @@
     "csv": {
       "index": {
         "total": 9475,
-        "added": 1,
+        "added": 0,
         "changed": null
       },
       "breadth": {
         "total": 64,
-        "added": 1,
+        "added": 0,
         "changed": null
       },
       "amount": {
         "total": 64,
-        "added": 1,
+        "added": 0,
         "changed": null
       },
       "inst": {
         "total": 64,
-        "added": 1,
-        "changed": null
+        "added": 0,
+        "changed": 1
       }
     },
     "parse_errors": null
   },
   "note": "date_max 才是真正的資料基準日；target_trading_day 只是查詢用的猜測值。下游一律讀 data/latest 底下的 CSV，不要讀 JSON——JSON 檔太大，經 WebFetch 會被截斷並被憑空補齊。可讀的檔：<代號>_price／_inst／_per／_revenue／_margin／_capital，以及 market_index／market_breadth／market_amount。",
   "version": "v8.0 2026-09-04",
-  "calendar_days": 0,
+  "calendar_days": 466,
   "universe": {
     "counts": {
       "twse": 1395,
@@ -293,5 +584,5 @@
       "purged_warrants": null
     }
   },
-  "history_rows_changed": null
+  "history_rows_changed": 1
 }

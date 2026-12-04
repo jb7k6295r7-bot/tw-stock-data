@@ -386,6 +386,7 @@ stock_id,name,market,prev_date,date,missing_trading_days,rows_in_hole,notrade_in
 3629,地心引力,tpex,2025-05-20,2025-05-29,6,6,6,0,notrade
 3629,地心引力,tpex,2025-11-25,2025-12-04,6,6,6,0,notrade
 3629,地心引力,tpex,2026-06-04,2026-06-15,6,6,6,0,notrade
+3629,地心引力,tpex,2026-11-26,2026-12-04,5,5,5,0,notrade
 3684,榮昌,tpex,2025-01-03,2025-01-13,5,5,5,0,notrade
 3701,大眾控,twse,2016-07-06,2016-12-23,116,0,0,0,uncovered
 4131,浩泰,tpex,2015-09-30,2015-10-12,6,6,6,0,notrade
