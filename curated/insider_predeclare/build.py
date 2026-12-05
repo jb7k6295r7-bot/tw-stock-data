@@ -238,7 +238,7 @@ def main():
     ap.add_argument("--ref", default="origin/main")
     ap.add_argument("--outdir", default=HERE, help="年檔寫到哪裡（月排程寫 data/meta/insider_predeclare）")
     ap.add_argument("--recent", action="store_true",
-                    help="月排程用：自動取「上個完整月所在那一年」的 1 月到上個月（年檔整檔覆寫，所以必須從 1 月起）")
+                    help="月排程用：自動取「上個完整月所在那一年」的 1 月到上個月；同一年就抓到本月（日排程已寫進本月的列）（年檔整檔覆寫，所以必須從 1 月起）")
     ap.add_argument("--today", action="store_true",
                     help="日排程用（情報 1202-1642、使用者「有缺的訊號資料請資料庫補」）：今年 1 月到【本月】（當月抓到當天為止）；"
                          "去年 12 月由 1 月 5 日的月排程補")
@@ -251,7 +251,12 @@ def main():
     elif a.recent:
         import datetime
         t = datetime.date.today().replace(day=1) - datetime.timedelta(days=1)
-        a.frm, a.to = "%d/01" % (t.year - 1911), "%d/%02d" % (t.year - 1911, t.month)
+        # ⭐ 2026-12-06：12-02 起日排程（--today）已把【本月】的列寫進年檔 ⇒ 月排程只抓到上個月 ⇒ 列數必然比年檔少
+        #   ⇒ 被「只准變多」擋下、整趟紅（12-05 月排程：既有 3552 > 這一趟 3516，差的 36 列就是 12/1～12/4）
+        #   ⇒ 上個月跟今天同一年 ⇒ 抓到本月（＝ --today 的窗）；1 月時上個月是去年 ⇒ 照舊抓去年 1～12 月
+        now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).date()
+        m_to = now.month if t.year == now.year else t.month
+        a.frm, a.to = "%d/01" % (t.year - 1911), "%d/%02d" % (t.year - 1911, m_to)
         print(f"--recent ⇒ {a.frm}～{a.to}", flush=True)
     if a.cache:
         os.makedirs(a.cache, exist_ok=True)
