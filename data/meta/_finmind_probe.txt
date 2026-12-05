@@ -1,6 +1,6 @@
-# ⏱ 這一趟：2026-12-02T18:36:33+08:00（台北）｜ref claude/financial-market-analysis-mmm5kf｜Actions｜run 46858857559
+# ⏱ 這一趟：2026-12-06T02:40:34+08:00（台北）｜ref claude/financial-market-analysis-mmm5kf｜Actions｜run 47553354469
 # finmind_probe.py 的輸出。⛔ 這是探針結果，不是資料。
-# 產生時間：2026-12-02T18:36:31+08:00（台北）
+# 產生時間：2026-12-06T02:40:31+08:00（台北）
 
 ⭐ 我方 `FINMIND_TOKEN`：**無**　⇒ ⛔ 下面的權限結論只代表**免費層**
 
