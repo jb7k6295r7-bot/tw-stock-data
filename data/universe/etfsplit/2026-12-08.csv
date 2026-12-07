@@ -1,0 +1,2 @@
+date,stock_id,pre_close,ref_price,reason,open_base,ex_ref_price,limit_up,limit_down,halt_date
+2026-12-08,0053,214.75,26.84,分割,26.84,,29.52,24.16,

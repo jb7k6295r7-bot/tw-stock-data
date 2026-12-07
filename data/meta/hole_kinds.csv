@@ -83,6 +83,7 @@ stock_id,name,market,prev_date,date,missing_trading_days,rows_in_hole,notrade_in
 2235,謚源,tpex,2025-09-25,2025-10-09,7,7,7,0,notrade
 2235,謚源,tpex,2025-11-17,2025-11-26,6,6,6,0,notrade
 2235,謚源,tpex,2026-03-23,2026-03-31,5,5,5,0,notrade
+2321,東訊,twse,2026-11-23,2026-12-07,9,9,9,0,notrade
 2348,海悅,twse,2015-01-07,2015-01-20,8,8,8,0,notrade
 2348,海悅,twse,2015-01-21,2015-02-26,19,19,19,0,notrade
 2348,海悅,twse,2015-02-26,2015-03-17,11,11,11,0,notrade

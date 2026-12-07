@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T18:32:17+08:00",
+  "generated_at": "2026-12-07T23:58:34+08:00",
   "target_trading_day": "2026-12-07",
   "stocks": {
     "7879": {
@@ -30,12 +30,12 @@
       "history": {
         "price": {
           "total": 209,
-          "added": 1,
+          "added": 0,
           "changed": null
         },
         "inst": {
           "total": 99,
-          "added": 1,
+          "added": 0,
           "changed": null
         },
         "dividend_rows": 1
@@ -50,7 +50,7 @@
       "extra": {
         "per": {
           "total": 467,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-07"
         },
@@ -61,10 +61,10 @@
           "date_max": "2026-11-01"
         },
         "margin": {
-          "total": 223,
-          "added": 0,
+          "total": 224,
+          "added": 1,
           "changed": null,
-          "date_max": "2026-12-04"
+          "date_max": "2026-12-07"
         },
         "fs": {
           "total": 88,
@@ -86,12 +86,12 @@
       "history": {
         "price": {
           "total": 467,
-          "added": 1,
+          "added": 0,
           "changed": null
         },
         "inst": {
           "total": 224,
-          "added": 1,
+          "added": 0,
           "changed": null
         },
         "dividend_rows": 2
@@ -103,7 +103,7 @@
       "extra": {
         "per": {
           "total": 467,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-07"
         },
@@ -114,10 +114,10 @@
           "date_max": "2026-11-01"
         },
         "margin": {
-          "total": 223,
-          "added": 0,
+          "total": 224,
+          "added": 1,
           "changed": null,
-          "date_max": "2026-12-04"
+          "date_max": "2026-12-07"
         },
         "fs": {
           "total": 88,
@@ -139,12 +139,12 @@
       "history": {
         "price": {
           "total": 467,
-          "added": 1,
+          "added": 0,
           "changed": null
         },
         "inst": {
           "total": 224,
-          "added": 1,
+          "added": 0,
           "changed": null
         },
         "dividend_rows": 2
@@ -156,7 +156,7 @@
       "extra": {
         "per": {
           "total": 467,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-07"
         },
@@ -167,10 +167,10 @@
           "date_max": "2026-11-01"
         },
         "margin": {
-          "total": 223,
-          "added": 0,
+          "total": 224,
+          "added": 1,
           "changed": null,
-          "date_max": "2026-12-04"
+          "date_max": "2026-12-07"
         },
         "fs": {
           "total": 88,
@@ -192,12 +192,12 @@
       "history": {
         "price": {
           "total": 467,
-          "added": 1,
+          "added": 0,
           "changed": null
         },
         "inst": {
           "total": 224,
-          "added": 1,
+          "added": 0,
           "changed": null
         },
         "dividend_rows": 1
@@ -209,7 +209,7 @@
       "extra": {
         "per": {
           "total": 467,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-07"
         },
@@ -220,10 +220,10 @@
           "date_max": "2026-11-01"
         },
         "margin": {
-          "total": 223,
-          "added": 0,
+          "total": 224,
+          "added": 1,
           "changed": null,
-          "date_max": "2026-12-04"
+          "date_max": "2026-12-07"
         },
         "fs": {
           "total": 88,
@@ -245,12 +245,12 @@
       "history": {
         "price": {
           "total": 467,
-          "added": 1,
+          "added": 0,
           "changed": null
         },
         "inst": {
           "total": 224,
-          "added": 1,
+          "added": 0,
           "changed": null
         },
         "dividend_rows": 2
@@ -262,7 +262,7 @@
       "extra": {
         "per": {
           "total": 467,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-07"
         },
@@ -273,10 +273,10 @@
           "date_max": "2026-11-01"
         },
         "margin": {
-          "total": 223,
-          "added": 0,
+          "total": 224,
+          "added": 1,
           "changed": null,
-          "date_max": "2026-12-04"
+          "date_max": "2026-12-07"
         },
         "fs": {
           "total": 88,
@@ -298,12 +298,12 @@
       "history": {
         "price": {
           "total": 467,
-          "added": 1,
+          "added": 0,
           "changed": null
         },
         "inst": {
           "total": 224,
-          "added": 1,
+          "added": 0,
           "changed": null
         },
         "dividend_rows": 2
@@ -315,7 +315,7 @@
       "extra": {
         "per": {
           "total": 467,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-07"
         },
@@ -326,10 +326,10 @@
           "date_max": "2026-11-01"
         },
         "margin": {
-          "total": 223,
-          "added": 0,
+          "total": 224,
+          "added": 1,
           "changed": null,
-          "date_max": "2026-12-04"
+          "date_max": "2026-12-07"
         },
         "fs": {
           "total": 88,
@@ -351,12 +351,12 @@
       "history": {
         "price": {
           "total": 467,
-          "added": 1,
+          "added": 0,
           "changed": null
         },
         "inst": {
           "total": 224,
-          "added": 1,
+          "added": 0,
           "changed": null
         },
         "dividend_rows": 2
@@ -368,7 +368,7 @@
       "extra": {
         "per": {
           "total": 467,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-07"
         },
@@ -379,10 +379,10 @@
           "date_max": "2026-11-01"
         },
         "margin": {
-          "total": 223,
-          "added": 0,
+          "total": 224,
+          "added": 1,
           "changed": null,
-          "date_max": "2026-12-04"
+          "date_max": "2026-12-07"
         },
         "fs": {
           "total": 88,
@@ -404,12 +404,12 @@
       "history": {
         "price": {
           "total": 467,
-          "added": 1,
+          "added": 0,
           "changed": null
         },
         "inst": {
           "total": 224,
-          "added": 1,
+          "added": 0,
           "changed": null
         },
         "dividend_rows": 1
@@ -421,21 +421,21 @@
       "extra": {
         "per": {
           "total": 467,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-07"
         },
         "revenue": {
           "total": 36,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-01"
         },
         "margin": {
-          "total": 223,
-          "added": 0,
+          "total": 224,
+          "added": 1,
           "changed": null,
-          "date_max": "2026-12-04"
+          "date_max": "2026-12-07"
         },
         "fs": {
           "total": 88,
@@ -457,12 +457,12 @@
       "history": {
         "price": {
           "total": 467,
-          "added": 1,
+          "added": 0,
           "changed": null
         },
         "inst": {
           "total": 224,
-          "added": 1,
+          "added": 0,
           "changed": null
         },
         "dividend_rows": 4
@@ -474,21 +474,21 @@
       "extra": {
         "per": {
           "total": 467,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-07"
         },
         "revenue": {
           "total": 36,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-01"
         },
         "margin": {
-          "total": 223,
-          "added": 0,
+          "total": 224,
+          "added": 1,
           "changed": null,
-          "date_max": "2026-12-04"
+          "date_max": "2026-12-07"
         },
         "fs": {
           "total": 88,
@@ -510,12 +510,12 @@
       "history": {
         "price": {
           "total": 467,
-          "added": 1,
+          "added": 0,
           "changed": null
         },
         "inst": {
           "total": 224,
-          "added": 1,
+          "added": 0,
           "changed": null
         },
         "dividend_rows": 2
@@ -535,23 +535,23 @@
     "csv": {
       "index": {
         "total": 9476,
-        "added": 1,
+        "added": 0,
         "changed": null
       },
       "breadth": {
         "total": 65,
-        "added": 1,
+        "added": 0,
         "changed": null
       },
       "amount": {
         "total": 65,
-        "added": 1,
+        "added": 0,
         "changed": null
       },
       "inst": {
         "total": 65,
-        "added": 1,
-        "changed": null
+        "added": 0,
+        "changed": 1
       }
     },
     "parse_errors": null
@@ -584,5 +584,5 @@
       "purged_warrants": null
     }
   },
-  "history_rows_changed": null
+  "history_rows_changed": 1
 }
