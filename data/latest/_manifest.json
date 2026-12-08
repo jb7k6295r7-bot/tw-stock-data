@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-08T23:56:59+08:00",
+  "generated_at": "2026-12-09T06:04:39+08:00",
   "target_trading_day": "2026-12-08",
   "stocks": {
     "7879": {
       "extra": {
         "revenue": {
-          "total": 13,
-          "added": 0,
+          "total": 14,
+          "added": 1,
           "changed": null,
-          "date_max": "2026-11-01"
+          "date_max": "2026-12-01"
         },
         "fs": {
           "total": 40,
@@ -55,14 +55,14 @@
           "date_max": "2026-12-08"
         },
         "revenue": {
-          "total": 35,
-          "added": 0,
+          "total": 36,
+          "added": 1,
           "changed": null,
-          "date_max": "2026-11-01"
+          "date_max": "2026-12-01"
         },
         "margin": {
           "total": 225,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-08"
         },
@@ -115,7 +115,7 @@
         },
         "margin": {
           "total": 225,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-08"
         },
@@ -168,7 +168,7 @@
         },
         "margin": {
           "total": 225,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-08"
         },
@@ -221,7 +221,7 @@
         },
         "margin": {
           "total": 225,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-08"
         },
@@ -251,7 +251,7 @@
         "inst": {
           "total": 225,
           "added": 0,
-          "changed": 1
+          "changed": null
         },
         "dividend_rows": 2
       },
@@ -274,7 +274,7 @@
         },
         "margin": {
           "total": 225,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-08"
         },
@@ -327,7 +327,7 @@
         },
         "margin": {
           "total": 225,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-08"
         },
@@ -380,7 +380,7 @@
         },
         "margin": {
           "total": 225,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-08"
         },
@@ -433,7 +433,7 @@
         },
         "margin": {
           "total": 225,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-08"
         },
@@ -486,7 +486,7 @@
         },
         "margin": {
           "total": 225,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-08"
         },
@@ -551,7 +551,7 @@
       "inst": {
         "total": 66,
         "added": 0,
-        "changed": 1
+        "changed": null
       }
     },
     "parse_errors": null
@@ -584,5 +584,5 @@
       "purged_warrants": null
     }
   },
-  "history_rows_changed": 2
+  "history_rows_changed": null
 }
