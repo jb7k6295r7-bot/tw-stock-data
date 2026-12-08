@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T23:58:34+08:00",
+  "generated_at": "2026-12-08T07:58:13+08:00",
   "target_trading_day": "2026-12-07",
   "stocks": {
     "7879": {
@@ -62,7 +62,7 @@
         },
         "margin": {
           "total": 224,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-07"
         },
@@ -115,7 +115,7 @@
         },
         "margin": {
           "total": 224,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-07"
         },
@@ -161,14 +161,14 @@
           "date_max": "2026-12-07"
         },
         "revenue": {
-          "total": 35,
-          "added": 0,
+          "total": 36,
+          "added": 1,
           "changed": null,
-          "date_max": "2026-11-01"
+          "date_max": "2026-12-01"
         },
         "margin": {
           "total": 224,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-07"
         },
@@ -214,14 +214,14 @@
           "date_max": "2026-12-07"
         },
         "revenue": {
-          "total": 35,
-          "added": 0,
+          "total": 36,
+          "added": 1,
           "changed": null,
-          "date_max": "2026-11-01"
+          "date_max": "2026-12-01"
         },
         "margin": {
           "total": 224,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-07"
         },
@@ -267,14 +267,14 @@
           "date_max": "2026-12-07"
         },
         "revenue": {
-          "total": 35,
-          "added": 0,
+          "total": 36,
+          "added": 1,
           "changed": null,
-          "date_max": "2026-11-01"
+          "date_max": "2026-12-01"
         },
         "margin": {
           "total": 224,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-07"
         },
@@ -327,7 +327,7 @@
         },
         "margin": {
           "total": 224,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-07"
         },
@@ -373,14 +373,14 @@
           "date_max": "2026-12-07"
         },
         "revenue": {
-          "total": 35,
-          "added": 0,
+          "total": 36,
+          "added": 1,
           "changed": null,
-          "date_max": "2026-11-01"
+          "date_max": "2026-12-01"
         },
         "margin": {
           "total": 224,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-07"
         },
@@ -433,7 +433,7 @@
         },
         "margin": {
           "total": 224,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-07"
         },
@@ -486,7 +486,7 @@
         },
         "margin": {
           "total": 224,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-07"
         },
@@ -551,7 +551,7 @@
       "inst": {
         "total": 65,
         "added": 0,
-        "changed": 1
+        "changed": null
       }
     },
     "parse_errors": null
@@ -584,5 +584,5 @@
       "purged_warrants": null
     }
   },
-  "history_rows_changed": 1
+  "history_rows_changed": null
 }
