@@ -62,3 +62,4 @@ date,stock_id,name,market,open,high,low,close,volume,amount,change,limit,shares,
 2026-12-03,6984,ACpay,emerging,,10.7,10.65,10.69,6500,69485,0.19,,,,均價/額推算,10.65,1
 2026-12-04,6984,ACpay,emerging,,,,,0,,,,,,無成交,,0
 2026-12-07,6984,ACpay,emerging,,,,,0,,,,,,無成交,,0
+2026-12-08,6984,ACpay,emerging,,10.65,10.65,10.65,1000,10650,-0.04,,,,均價/額推算,10.65,1
