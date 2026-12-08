@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T07:58:13+08:00",
+  "generated_at": "2026-12-08T12:45:13+08:00",
   "target_trading_day": "2026-12-07",
   "stocks": {
     "7879": {
@@ -162,7 +162,7 @@
         },
         "revenue": {
           "total": 36,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-01"
         },
@@ -215,7 +215,7 @@
         },
         "revenue": {
           "total": 36,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-01"
         },
@@ -268,7 +268,7 @@
         },
         "revenue": {
           "total": 36,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-01"
         },
@@ -374,7 +374,7 @@
         },
         "revenue": {
           "total": 36,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-01"
         },
