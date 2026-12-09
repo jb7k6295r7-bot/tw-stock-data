@@ -1,0 +1,4 @@
+date,stock_id,pre_close,ref_price,value,kind,open_base,source
+2026-12-10,6596,97.9,96.87,1.034884,除權,97.90,exDailyQ
+2026-12-10,7715,20,20,0.000000,除權,20.00,exDailyQ
+2026-12-10,8942,37.3,36.3,1.000000,除息,36.30,exDailyQ

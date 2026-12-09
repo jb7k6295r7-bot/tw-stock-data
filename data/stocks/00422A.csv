@@ -1,2 +1,2 @@
 date,stock_id,name,market,open,high,low,close,volume,amount,change,limit,shares,transactions,price_basis,last_price,valid_bar
-2026-12-09,00422A,主動摩根歐洲鑫收,twse,10.00,10.03,10.00,10.02,4559332,45655177,0.0,,,251,,,1
+2026-12-09,00422A,主動摩根歐洲鑫收,twse,10.00,10.03,10.00,10.02,4559332,45655177,0.0,,34229000,251,,,1
