@@ -63,3 +63,4 @@ date,stock_id,name,market,open,high,low,close,volume,amount,change,limit,shares,
 2026-12-04,7797,Q Burger,emerging,,51,51,51,97,4947,1.99,,,,均價/額推算,51,1
 2026-12-07,7797,Q Burger,emerging,,50,49,49.01,3102,152029,-1.99,,,,均價/額推算,50,1
 2026-12-08,7797,Q Burger,emerging,,50,47.05,48.31,5666,273724,-0.70,,,,均價/額推算,49,1
+2026-12-09,7797,Q Burger,emerging,,49,49,49,62,3038,0.69,,,,均價/額推算,49,1
