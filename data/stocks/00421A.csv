@@ -1,2 +1,3 @@
 date,stock_id,name,market,open,high,low,close,volume,amount,change,limit,shares,transactions,price_basis,last_price,valid_bar
 2026-12-09,00421A,主動摩根日本鑫收,twse,9.90,9.92,9.87,9.87,2735165,27043069,-0.1,,36834000,196,,,1
+2026-12-10,00421A,主動摩根日本鑫收,twse,9.97,9.97,9.86,9.91,1640659,16264230,0.04,,,101,,,1

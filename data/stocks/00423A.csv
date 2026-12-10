@@ -1,0 +1,2 @@
+date,stock_id,name,market,open,high,low,close,volume,amount,change,limit,shares,transactions,price_basis,last_price,valid_bar
+2026-12-10,00423A,主動聯博全球高息,twse,10.02,10.03,9.96,9.98,2820058,28209931,0.0,,,217,,,1
