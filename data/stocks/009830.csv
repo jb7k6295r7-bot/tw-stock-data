@@ -1,2 +1,2 @@
 date,stock_id,name,market,open,high,low,close,volume,amount,change,limit,shares,transactions,price_basis,last_price,valid_bar
-2026-12-10,009830,中信金屬及礦業,twse,10.06,10.08,10.02,10.04,30017633,301903670,0.05,,,2250,,,1
+2026-12-10,009830,中信金屬及礦業,twse,10.06,10.08,10.02,10.04,30017633,301903670,0.05,,58173000,2250,,,1
