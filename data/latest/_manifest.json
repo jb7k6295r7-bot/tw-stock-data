@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T09:04:54+08:00",
+  "generated_at": "2026-12-10T14:04:54+08:00",
   "target_trading_day": "2026-12-09",
   "stocks": {
     "7879": {
@@ -109,7 +109,7 @@
         },
         "revenue": {
           "total": 36,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-01"
         },
@@ -563,19 +563,20 @@
     "counts": {
       "twse": 1398,
       "tpex": 1023,
-      "emerging": 380,
       "warrants_excluded": 0,
-      "total": 2801,
+      "total": 2421,
       "by_kind": {
         "etf": 372,
         "other": 27,
-        "stock": 2365,
+        "stock": 1985,
         "special": 27,
         "dr": 10
       }
     },
-    "errors": null,
-    "rows_written": 2801,
+    "errors": {
+      "emerging": "回應是 20261210，不是 2026-12-09（不採用）"
+    },
+    "rows_written": 2421,
     "coverage_days": 69,
     "phantom_days_removed": null,
     "stocks_meta": {
