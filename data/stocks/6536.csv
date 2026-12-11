@@ -65,3 +65,4 @@ date,stock_id,name,market,open,high,low,close,volume,amount,change,limit,shares,
 2026-12-08,6536,碩豐,emerging,,,,,0,,,,,,無成交,,0
 2026-12-09,6536,碩豐,emerging,,,,,0,,,,,,無成交,,0
 2026-12-10,6536,碩豐,emerging,,,,,0,,,,,,無成交,,0
+2026-12-11,6536,碩豐,emerging,,29.65,28.5,28.51,471,13428,-0.66,,,,均價/額推算,29.65,1
