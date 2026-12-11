@@ -1,6 +1,6 @@
-# ⏱ 這一趟：2026-12-06T02:40:37+08:00（台北）｜ref claude/financial-market-analysis-mmm5kf｜Actions｜run 47553354469
+# ⏱ 這一趟：2026-12-11T16:23:08+08:00（台北）｜ref claude/financial-market-analysis-mmm5kf｜Actions｜run 48740529238
 # bsr_probe.py 的輸出。⛔ 這是探針結果，不是資料。
-# 產生時間：2026-12-06T02:40:34+08:00（台北）
+# 產生時間：2026-12-11T16:23:05+08:00（台北）
 # 端點來源：**使用者 2026-09-12 提供**，⛔ 非自行生成
 
 
@@ -19,14 +19,14 @@
 
 ==============================================================
 ── https://bsr.twse.com.tw/bshtm/bsMenu.aspx ──
-  回應：15,674B
+  回應：14,998B
   解碼：utf-8
   <title>：'未命名頁面'
   <form action>：['./bsMenu.aspx']
-  <input name>（12 個）：['Button_Reset', 'RadioButton_Excd', 'RadioButton_Normal', 'TextBox_Stkno', '__EVENTARGUMENT', '__EVENTTARGET', '__EVENTVALIDATION', '__LASTFOCUS', '__VIEWSTATE', '__VIEWSTATEENCRYPTED', '__VIEWSTATEGENERATOR', 'btnOK']
+  <input name>（11 個）：['Button_Reset', 'RadioButton_Excd', 'RadioButton_Normal', 'TextBox_Stkno', '__EVENTARGUMENT', '__EVENTTARGET', '__EVENTVALIDATION', '__LASTFOCUS', '__VIEWSTATE', '__VIEWSTATEGENERATOR', 'btnOK']
   <select name>：[]
     ⚠ ⛔ **選擇器不是涵蓋期間的結論**（`chtm` 的選擇器寫 20080409、實際下限差兩年）
-  <img>（2 個）｜⛔ 疑似驗證碼 1 個：['CaptchaImage.aspx?guid=342dbb39-adc5-43a6-a959-40e0775b77c3']
+  <img>（2 個）｜⛔ 疑似驗證碼 1 個：['CaptchaImage.aspx?guid=08350159-c037-4158-bcee-b1fc1e7873d3']
     ⛔⛔ **有驗證碼 ⇒ 這條路不能自動化**　⚠ 而那是「技術上取不到」，⛔ 不是「官方沒有」
     說明：!-- 買賣日報表查詢系統 table --
     說明：!-- 買賣日報表查詢系統 table --
