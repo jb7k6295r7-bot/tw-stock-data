@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T15:57:55+08:00",
+  "generated_at": "2026-12-11T18:37:30+08:00",
   "target_trading_day": "2026-12-11",
   "stocks": {
     "7879": {
@@ -25,12 +25,12 @@
       },
       "fs_types_seen": 13,
       "capital_source": "OrdinaryShare",
-      "price_date_max": "2026-12-10",
+      "price_date_max": "2026-12-11",
       "inst_date_max": "2026-12-07",
       "history": {
         "price": {
-          "total": 212,
-          "added": 0,
+          "total": 213,
+          "added": 1,
           "changed": null
         },
         "inst": {
@@ -49,10 +49,10 @@
     "8289": {
       "extra": {
         "per": {
-          "total": 470,
-          "added": 0,
+          "total": 471,
+          "added": 1,
           "changed": null,
-          "date_max": "2026-12-10"
+          "date_max": "2026-12-11"
         },
         "revenue": {
           "total": 36,
@@ -86,12 +86,12 @@
       "history": {
         "price": {
           "total": 471,
-          "added": 1,
+          "added": 0,
           "changed": null
         },
         "inst": {
           "total": 228,
-          "added": 1,
+          "added": 0,
           "changed": null
         },
         "dividend_rows": 2
@@ -102,10 +102,10 @@
     "2609": {
       "extra": {
         "per": {
-          "total": 470,
-          "added": 0,
+          "total": 471,
+          "added": 1,
           "changed": null,
-          "date_max": "2026-12-10"
+          "date_max": "2026-12-11"
         },
         "revenue": {
           "total": 36,
@@ -135,16 +135,16 @@
       "fs_types_seen": 18,
       "capital_source": "OrdinaryShare",
       "price_date_max": "2026-12-11",
-      "inst_date_max": "2026-12-10",
+      "inst_date_max": "2026-12-11",
       "history": {
         "price": {
           "total": 471,
-          "added": 1,
+          "added": 0,
           "changed": null
         },
         "inst": {
-          "total": 227,
-          "added": 0,
+          "total": 228,
+          "added": 1,
           "changed": null
         },
         "dividend_rows": 2
@@ -155,10 +155,10 @@
     "6209": {
       "extra": {
         "per": {
-          "total": 470,
-          "added": 0,
+          "total": 471,
+          "added": 1,
           "changed": null,
-          "date_max": "2026-12-10"
+          "date_max": "2026-12-11"
         },
         "revenue": {
           "total": 36,
@@ -188,16 +188,16 @@
       "fs_types_seen": 17,
       "capital_source": "OrdinaryShare",
       "price_date_max": "2026-12-11",
-      "inst_date_max": "2026-12-10",
+      "inst_date_max": "2026-12-11",
       "history": {
         "price": {
           "total": 471,
-          "added": 1,
+          "added": 0,
           "changed": null
         },
         "inst": {
-          "total": 227,
-          "added": 0,
+          "total": 228,
+          "added": 1,
           "changed": null
         },
         "dividend_rows": 1
@@ -208,10 +208,10 @@
     "3017": {
       "extra": {
         "per": {
-          "total": 470,
-          "added": 0,
+          "total": 471,
+          "added": 1,
           "changed": null,
-          "date_max": "2026-12-10"
+          "date_max": "2026-12-11"
         },
         "revenue": {
           "total": 36,
@@ -241,16 +241,16 @@
       "fs_types_seen": 17,
       "capital_source": "OrdinaryShare",
       "price_date_max": "2026-12-11",
-      "inst_date_max": "2026-12-10",
+      "inst_date_max": "2026-12-11",
       "history": {
         "price": {
           "total": 471,
-          "added": 1,
-          "changed": null
+          "added": 0,
+          "changed": 1
         },
         "inst": {
-          "total": 227,
-          "added": 0,
+          "total": 228,
+          "added": 1,
           "changed": null
         },
         "dividend_rows": 2
@@ -261,10 +261,10 @@
     "3406": {
       "extra": {
         "per": {
-          "total": 470,
-          "added": 0,
+          "total": 471,
+          "added": 1,
           "changed": null,
-          "date_max": "2026-12-10"
+          "date_max": "2026-12-11"
         },
         "revenue": {
           "total": 36,
@@ -294,16 +294,16 @@
       "fs_types_seen": 17,
       "capital_source": "OrdinaryShare",
       "price_date_max": "2026-12-11",
-      "inst_date_max": "2026-12-10",
+      "inst_date_max": "2026-12-11",
       "history": {
         "price": {
           "total": 471,
-          "added": 1,
+          "added": 0,
           "changed": null
         },
         "inst": {
-          "total": 227,
-          "added": 0,
+          "total": 228,
+          "added": 1,
           "changed": null
         },
         "dividend_rows": 2
@@ -314,10 +314,10 @@
     "3661": {
       "extra": {
         "per": {
-          "total": 470,
-          "added": 0,
+          "total": 471,
+          "added": 1,
           "changed": null,
-          "date_max": "2026-12-10"
+          "date_max": "2026-12-11"
         },
         "revenue": {
           "total": 36,
@@ -347,16 +347,16 @@
       "fs_types_seen": 17,
       "capital_source": "OrdinaryShare",
       "price_date_max": "2026-12-11",
-      "inst_date_max": "2026-12-10",
+      "inst_date_max": "2026-12-11",
       "history": {
         "price": {
           "total": 471,
-          "added": 1,
+          "added": 0,
           "changed": null
         },
         "inst": {
-          "total": 227,
-          "added": 0,
+          "total": 228,
+          "added": 1,
           "changed": null
         },
         "dividend_rows": 2
@@ -367,10 +367,10 @@
     "3234": {
       "extra": {
         "per": {
-          "total": 470,
-          "added": 0,
+          "total": 471,
+          "added": 1,
           "changed": null,
-          "date_max": "2026-12-10"
+          "date_max": "2026-12-11"
         },
         "revenue": {
           "total": 36,
@@ -404,12 +404,12 @@
       "history": {
         "price": {
           "total": 471,
-          "added": 1,
+          "added": 0,
           "changed": null
         },
         "inst": {
           "total": 228,
-          "added": 1,
+          "added": 0,
           "changed": null
         },
         "dividend_rows": 1
@@ -420,10 +420,10 @@
     "3008": {
       "extra": {
         "per": {
-          "total": 470,
-          "added": 0,
+          "total": 471,
+          "added": 1,
           "changed": null,
-          "date_max": "2026-12-10"
+          "date_max": "2026-12-11"
         },
         "revenue": {
           "total": 36,
@@ -453,16 +453,16 @@
       "fs_types_seen": 19,
       "capital_source": "OrdinaryShare",
       "price_date_max": "2026-12-11",
-      "inst_date_max": "2026-12-10",
+      "inst_date_max": "2026-12-11",
       "history": {
         "price": {
           "total": 471,
-          "added": 1,
+          "added": 0,
           "changed": null
         },
         "inst": {
-          "total": 227,
-          "added": 0,
+          "total": 228,
+          "added": 1,
           "changed": null
         },
         "dividend_rows": 4
@@ -473,10 +473,10 @@
     "3443": {
       "extra": {
         "per": {
-          "total": 470,
-          "added": 0,
+          "total": 471,
+          "added": 1,
           "changed": null,
-          "date_max": "2026-12-10"
+          "date_max": "2026-12-11"
         },
         "revenue": {
           "total": 36,
@@ -506,16 +506,16 @@
       "fs_types_seen": 15,
       "capital_source": "OrdinaryShare",
       "price_date_max": "2026-12-11",
-      "inst_date_max": "2026-12-10",
+      "inst_date_max": "2026-12-11",
       "history": {
         "price": {
           "total": 471,
-          "added": 1,
-          "changed": null
+          "added": 0,
+          "changed": 1
         },
         "inst": {
-          "total": 227,
-          "added": 0,
+          "total": 228,
+          "added": 1,
           "changed": null
         },
         "dividend_rows": 2
@@ -528,30 +528,29 @@
     "ok": [
       "index",
       "summary",
+      "t86",
       "bfi82u"
     ],
-    "errors": {
-      "t86": "stat=很抱歉，沒有符合條件的資料!"
-    },
+    "errors": null,
     "csv": {
       "index": {
         "total": 9480,
-        "added": 1,
+        "added": 0,
         "changed": null
       },
       "breadth": {
         "total": 69,
-        "added": 1,
+        "added": 0,
         "changed": null
       },
       "amount": {
         "total": 69,
-        "added": 1,
-        "changed": null
+        "added": 0,
+        "changed": 1
       },
       "inst": {
         "total": 69,
-        "added": 1,
+        "added": 0,
         "changed": null
       }
     },
@@ -585,5 +584,5 @@
       "purged_warrants": null
     }
   },
-  "history_rows_changed": null
+  "history_rows_changed": 3
 }

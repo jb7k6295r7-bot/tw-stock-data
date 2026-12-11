@@ -779,6 +779,7 @@ stock_id,name,market,prev_date,date,missing_trading_days,rows_in_hole,notrade_in
 5601,台聯櫃,tpex,2022-10-05,2022-10-17,6,6,6,0,notrade
 5601,台聯櫃,tpex,2025-05-02,2025-05-12,5,5,5,0,notrade
 5601,台聯櫃,tpex,2025-05-19,2025-05-28,6,6,6,0,notrade
+5601,台聯櫃,tpex,2026-12-03,2026-12-11,5,5,5,0,notrade
 5604,中連,tpex,2017-11-08,2017-11-16,5,5,5,0,notrade
 5703,亞都,tpex,2017-10-12,2017-10-20,5,5,5,0,notrade
 5703,亞都,tpex,2018-02-23,2018-03-06,5,5,5,0,notrade
