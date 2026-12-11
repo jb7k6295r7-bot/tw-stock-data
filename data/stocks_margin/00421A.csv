@@ -1,3 +1,4 @@
 date,stock_id,m_buy,m_sell,m_balance,m_limit,s_buy,s_sell,s_balance,m_prev,m_ret,s_prev,s_ret,note
 2026-12-09,00421A,0,0,0,9208,0,0,0,0,0,0,0,X
 2026-12-10,00421A,5,0,5,9208,0,0,0,0,0,0,0,
+2026-12-11,00421A,5,0,10,8833,0,0,0,5,0,0,0,
