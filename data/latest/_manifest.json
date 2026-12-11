@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T23:57:28+08:00",
+  "generated_at": "2026-12-11T11:45:21+08:00",
   "target_trading_day": "2026-12-10",
   "stocks": {
     "7879": {
@@ -62,7 +62,7 @@
         },
         "margin": {
           "total": 227,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-10"
         },
@@ -115,7 +115,7 @@
         },
         "margin": {
           "total": 227,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-10"
         },
@@ -168,7 +168,7 @@
         },
         "margin": {
           "total": 227,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-10"
         },
@@ -221,7 +221,7 @@
         },
         "margin": {
           "total": 227,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-10"
         },
@@ -274,7 +274,7 @@
         },
         "margin": {
           "total": 227,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-10"
         },
@@ -327,7 +327,7 @@
         },
         "margin": {
           "total": 227,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-10"
         },
@@ -380,7 +380,7 @@
         },
         "margin": {
           "total": 227,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-10"
         },
@@ -433,7 +433,7 @@
         },
         "margin": {
           "total": 227,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-10"
         },
@@ -486,7 +486,7 @@
         },
         "margin": {
           "total": 227,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-10"
         },
@@ -551,7 +551,7 @@
       "inst": {
         "total": 68,
         "added": 0,
-        "changed": 1
+        "changed": null
       }
     },
     "parse_errors": null
@@ -584,5 +584,5 @@
       "purged_warrants": null
     }
   },
-  "history_rows_changed": 1
+  "history_rows_changed": null
 }
