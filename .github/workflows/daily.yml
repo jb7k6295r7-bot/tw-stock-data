@@ -1560,8 +1560,13 @@ jobs:
           TODAY=$(python -c "import json;print(json.load(open('data/latest/_manifest.json'))['target_trading_day'])" 2>/dev/null || TZ=Asia/Taipei date '+%Y-%m-%d')  # ⛔ 不用牆上時鐘：排程常延到隔天凌晨才跑（2026-09-29 那趟 00:44 起跑 ⇒ 停止買賣中名單少一天）
           # ⛔⛔ RC-GUARD：當日抓取掛掉不可以賠掉回補（理由同上一步，逐字見那裡）
           RC=0
-          python feeds.py --run --feed instamt --start "$DAY" --end "$DAY" --sleep 0 || RC=1
-          python feeds.py --run --feed otcinstamt --start "$DAY" --end "$DAY" --sleep 0 || RC=1
+          # ⭐ 2026-12-11（情報 1211-0738）：BFI82U 的投信（與外資買、賣總額）傍晚 18 點那版之後【晚上會改】
+          #   （12-10：18:02 投信 +12.64 億 ⇒ 00:17 +18.43 億；12-04 差 24 億）。
+          #   舊寫法「已存在就略過」⇒ instamt 永遠停在傍晚初版，跟每趟重寫的 market_inst 對不起來。
+          #   ⇒ 最近 7 個日曆日每趟 --force 重抓（約 5 發），23:50 那趟會蓋成晚上更新後的版本。
+          WK=$(python -c "import datetime as d,sys;print((d.date.fromisoformat(sys.argv[1])-d.timedelta(days=7)).isoformat())" "$DAY")
+          python feeds.py --run --feed instamt --start "$WK" --end "$DAY" --force --sleep 1 || RC=1
+          python feeds.py --run --feed otcinstamt --start "$WK" --end "$DAY" --force --sleep 1 || RC=1
           python feeds.py --run --feed instamt --start 2015-01-01 --end "$TODAY"                           --limit 150 --sleep 1 || RC=1
           python feeds.py --run --feed otcinstamt --start 2017-01-03 --end "$TODAY"                           --limit 150 --sleep 1 || RC=1
           exit $RC
