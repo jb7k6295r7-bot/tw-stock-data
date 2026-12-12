@@ -24,9 +24,18 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import c3sm_common as CM  # noqa: E402
 
-# ⭐ 使用者目前的決定（美股 1129-0207、裁定 seq533 §二）。使用者改變決定時，由回測線改這兩行（⛔ 情報線不改）。
-USER_ACTUAL = "沒跟（使用者選擇等停用條件）"
-LINE_FOR_INTEL = "LINE 只推一行：C3s {m} 月換股單已出（你目前沒跟，等停用條件判完再決定）；⛔ 不推買進股數"
+# ⭐ 使用者的決定（使用者改變決定時，由回測線改這裡；⛔ 情報線不改）。
+#   月底 < FOLLOW_FROM：沒跟（美股 1129-0207、裁定 seq533 §二）
+#   月底 ≥ FOLLOW_FROM：跟，每檔約 1 萬台幣（美股 1211-1635：使用者 2026-12-11 選「12/31 那期起實際跟」；之前各期照舊「沒跟」）
+FOLLOW_FROM = "2026-12-01"
+FIRST_FOLLOW_MONTH = "2026-12"
+USER_ACTUAL_OLD = "沒跟（使用者選擇等停用條件）"
+LINE_OLD = "LINE 只推一行：C3s {m} 月換股單已出（你目前沒跟，等停用條件判完再決定）；⛔ 不推買進股數"
+USER_ACTUAL_FOLLOW = "跟（每檔約 1 萬台幣）"
+LINE_FOLLOW = ("LINE 推 C3s {m} 月換股單：{first}代號（IB 全名）＋股數＋執行時點（下一交易日美股開盤，台北 22:30；夏令 21:30）；"
+               "股數＝1 萬台幣 ÷ 月底收盤 ÷ 當日美元兌台幣，整股、無條件捨去；一股就超過 1 萬台幣的推 1 股並標「超過 1 萬」，不另外湊；"
+               "第一行警語照舊；停用條件級別升到 1 或 2 時照登錄減半或停買，LINE 寫清楚（美股 1211-1635）")
+FIRST_NOTE = "使用者目前 0 檔，照下面「換股後完整持股」8 檔從頭建倉（不是只做當期買賣）；"
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--stage", required=True)
@@ -34,6 +43,9 @@ ap.add_argument("--ts", required=True)
 a = ap.parse_args()
 S = json.load(open(os.path.join(a.stage, "summary.json"), encoding="utf-8"))
 M = S["月底"]; MD = M.replace("-", ""); C = S["資料commit"]
+FOLLOW = M >= FOLLOW_FROM
+USER_ACTUAL = USER_ACTUAL_FOLLOW if FOLLOW else USER_ACTUAL_OLD
+LINE_FOR_INTEL = LINE_FOLLOW.replace("{first}", FIRST_NOTE if M[:7] == FIRST_FOLLOW_MONTH else "賣、買各檔") if FOLLOW else LINE_OLD
 FIN = os.path.join(a.stage, "final")
 shutil.rmtree(FIN, ignore_errors=True); os.makedirs(FIN)
 TOL = 1e-12
