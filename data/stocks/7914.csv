@@ -66,3 +66,4 @@ date,stock_id,name,market,open,high,low,close,volume,amount,change,limit,shares,
 2026-12-09,7914,碩明綠能,emerging,,,,,0,,,,,,無成交,,0
 2026-12-10,7914,碩明綠能,emerging,,,,,0,,,,,,無成交,,0
 2026-12-11,7914,碩明綠能,emerging,,,,,0,,,,,,無成交,,0
+2026-12-14,7914,碩明綠能,emerging,,29.2,27.85,29,8,232,0.75,,,,均價/額推算,29.1,1

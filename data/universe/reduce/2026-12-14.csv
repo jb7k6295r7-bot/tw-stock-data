@@ -1,0 +1,2 @@
+date,stock_id,pre_close,ref_price,reason,open_base,ex_ref_price,limit_up,limit_down
+2026-12-14,2431,7.91,10.87,彌補虧損,10.85,,11.95,9.79
