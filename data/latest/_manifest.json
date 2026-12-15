@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T20:20:32+08:00",
+  "generated_at": "2026-12-15T23:58:38+08:00",
   "target_trading_day": "2026-12-15",
   "stocks": {
     "7879": {
@@ -61,10 +61,10 @@
           "date_max": "2026-12-01"
         },
         "margin": {
-          "total": 229,
-          "added": 0,
+          "total": 230,
+          "added": 1,
           "changed": null,
-          "date_max": "2026-12-14"
+          "date_max": "2026-12-15"
         },
         "fs": {
           "total": 88,
@@ -114,10 +114,10 @@
           "date_max": "2026-12-01"
         },
         "margin": {
-          "total": 229,
-          "added": 0,
+          "total": 230,
+          "added": 1,
           "changed": null,
-          "date_max": "2026-12-14"
+          "date_max": "2026-12-15"
         },
         "fs": {
           "total": 88,
@@ -167,10 +167,10 @@
           "date_max": "2026-12-01"
         },
         "margin": {
-          "total": 229,
-          "added": 0,
+          "total": 230,
+          "added": 1,
           "changed": null,
-          "date_max": "2026-12-14"
+          "date_max": "2026-12-15"
         },
         "fs": {
           "total": 88,
@@ -220,10 +220,10 @@
           "date_max": "2026-12-01"
         },
         "margin": {
-          "total": 229,
-          "added": 0,
+          "total": 230,
+          "added": 1,
           "changed": null,
-          "date_max": "2026-12-14"
+          "date_max": "2026-12-15"
         },
         "fs": {
           "total": 88,
@@ -251,7 +251,7 @@
         "inst": {
           "total": 230,
           "added": 0,
-          "changed": 1
+          "changed": null
         },
         "dividend_rows": 2
       },
@@ -273,10 +273,10 @@
           "date_max": "2026-12-01"
         },
         "margin": {
-          "total": 229,
-          "added": 0,
+          "total": 230,
+          "added": 1,
           "changed": null,
-          "date_max": "2026-12-14"
+          "date_max": "2026-12-15"
         },
         "fs": {
           "total": 88,
@@ -326,10 +326,10 @@
           "date_max": "2026-12-01"
         },
         "margin": {
-          "total": 229,
-          "added": 0,
+          "total": 230,
+          "added": 1,
           "changed": null,
-          "date_max": "2026-12-14"
+          "date_max": "2026-12-15"
         },
         "fs": {
           "total": 88,
@@ -357,7 +357,7 @@
         "inst": {
           "total": 230,
           "added": 0,
-          "changed": 1
+          "changed": null
         },
         "dividend_rows": 2
       },
@@ -379,10 +379,10 @@
           "date_max": "2026-12-01"
         },
         "margin": {
-          "total": 229,
-          "added": 0,
+          "total": 230,
+          "added": 1,
           "changed": null,
-          "date_max": "2026-12-14"
+          "date_max": "2026-12-15"
         },
         "fs": {
           "total": 88,
@@ -432,10 +432,10 @@
           "date_max": "2026-12-01"
         },
         "margin": {
-          "total": 229,
-          "added": 0,
+          "total": 230,
+          "added": 1,
           "changed": null,
-          "date_max": "2026-12-14"
+          "date_max": "2026-12-15"
         },
         "fs": {
           "total": 88,
@@ -485,10 +485,10 @@
           "date_max": "2026-12-01"
         },
         "margin": {
-          "total": 229,
-          "added": 0,
+          "total": 230,
+          "added": 1,
           "changed": null,
-          "date_max": "2026-12-14"
+          "date_max": "2026-12-15"
         },
         "fs": {
           "total": 88,
@@ -516,7 +516,7 @@
         "inst": {
           "total": 230,
           "added": 0,
-          "changed": 1
+          "changed": null
         },
         "dividend_rows": 2
       },
@@ -551,7 +551,7 @@
       "inst": {
         "total": 71,
         "added": 0,
-        "changed": 1
+        "changed": null
       }
     },
     "parse_errors": null
@@ -584,5 +584,5 @@
       "purged_warrants": null
     }
   },
-  "history_rows_changed": 4
+  "history_rows_changed": null
 }
