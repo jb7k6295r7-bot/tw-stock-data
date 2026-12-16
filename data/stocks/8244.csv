@@ -43,3 +43,4 @@ date,stock_id,name,market,open,high,low,close,volume,amount,change,limit,shares,
 2026-12-11,8244,DIGITIMES,emerging,,40,38.7,39.42,17001,670179,-1.02,,,,均價/額推算,39.5,1
 2026-12-14,8244,DIGITIMES,emerging,,40.5,38.9,40.03,2121,84904,0.61,,,,均價/額推算,40.5,1
 2026-12-15,8244,DIGITIMES,emerging,,40.5,40,40.25,6035,242909,0.22,,,,均價/額推算,40.5,1
+2026-12-16,8244,DIGITIMES,emerging,,41.9,38.9,40.76,9258,377356,0.51,,,,均價/額推算,41.9,1
