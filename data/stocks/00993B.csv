@@ -1,3 +1,3 @@
 date,stock_id,name,market,open,high,low,close,volume,amount,change,limit,shares,transactions,price_basis,last_price,valid_bar
 2026-12-15,00993B,匯理A級公司債,tpex,9.94,9.99,9.92,9.95,8904000,88687160,-0.02,,62822000,524,,,1
-2026-12-16,00993B,匯理A級公司債,tpex,9.90,9.97,9.89,9.95,3812530,37884282,0.00,,,,,,1
+2026-12-16,00993B,匯理A級公司債,tpex,9.90,9.97,9.89,9.95,3811000,37869060,0.00,,62322000,150,,,1
