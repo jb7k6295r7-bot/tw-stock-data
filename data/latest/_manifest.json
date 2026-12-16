@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T23:58:38+08:00",
+  "generated_at": "2026-12-16T12:54:17+08:00",
   "target_trading_day": "2026-12-15",
   "stocks": {
     "7879": {
@@ -62,7 +62,7 @@
         },
         "margin": {
           "total": 230,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-15"
         },
@@ -115,7 +115,7 @@
         },
         "margin": {
           "total": 230,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-15"
         },
@@ -168,7 +168,7 @@
         },
         "margin": {
           "total": 230,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-15"
         },
@@ -221,7 +221,7 @@
         },
         "margin": {
           "total": 230,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-15"
         },
@@ -274,7 +274,7 @@
         },
         "margin": {
           "total": 230,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-15"
         },
@@ -327,7 +327,7 @@
         },
         "margin": {
           "total": 230,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-15"
         },
@@ -380,7 +380,7 @@
         },
         "margin": {
           "total": 230,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-15"
         },
@@ -433,7 +433,7 @@
         },
         "margin": {
           "total": 230,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-15"
         },
@@ -486,7 +486,7 @@
         },
         "margin": {
           "total": 230,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-15"
         },
