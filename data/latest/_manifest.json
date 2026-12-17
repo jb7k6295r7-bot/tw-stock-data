@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T23:58:09+08:00",
+  "generated_at": "2026-12-18T00:49:38+08:00",
   "target_trading_day": "2026-12-17",
   "stocks": {
     "7879": {
@@ -62,7 +62,7 @@
         },
         "margin": {
           "total": 232,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-17"
         },
@@ -115,7 +115,7 @@
         },
         "margin": {
           "total": 232,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-17"
         },
@@ -168,7 +168,7 @@
         },
         "margin": {
           "total": 232,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-17"
         },
@@ -221,7 +221,7 @@
         },
         "margin": {
           "total": 232,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-17"
         },
@@ -274,7 +274,7 @@
         },
         "margin": {
           "total": 232,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-17"
         },
@@ -327,7 +327,7 @@
         },
         "margin": {
           "total": 232,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-17"
         },
@@ -357,7 +357,7 @@
         "inst": {
           "total": 232,
           "added": 0,
-          "changed": 1
+          "changed": null
         },
         "dividend_rows": 2
       },
@@ -380,7 +380,7 @@
         },
         "margin": {
           "total": 232,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-17"
         },
@@ -433,7 +433,7 @@
         },
         "margin": {
           "total": 232,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-17"
         },
@@ -486,7 +486,7 @@
         },
         "margin": {
           "total": 232,
-          "added": 1,
+          "added": 0,
           "changed": null,
           "date_max": "2026-12-17"
         },
@@ -516,7 +516,7 @@
         "inst": {
           "total": 232,
           "added": 0,
-          "changed": 1
+          "changed": null
         },
         "dividend_rows": 2
       },
@@ -551,7 +551,7 @@
       "inst": {
         "total": 73,
         "added": 0,
-        "changed": 1
+        "changed": null
       }
     },
     "parse_errors": null
@@ -584,5 +584,5 @@
       "purged_warrants": null
     }
   },
-  "history_rows_changed": 3
+  "history_rows_changed": null
 }
