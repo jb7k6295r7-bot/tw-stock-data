@@ -1,2 +1,3 @@
 date,stock_id,name,market,open,high,low,close,volume,amount,change,limit,shares,transactions,price_basis,last_price,valid_bar
 2026-12-17,7978,明昌國際,emerging,,55.4,45.2,51.46,266625,13720522,,,,,均價/額推算,55.2,1
+2026-12-18,7978,明昌國際,emerging,,101,52.8,72.69,712638,51801656,21.23,,,,均價/額推算,90.4,1
