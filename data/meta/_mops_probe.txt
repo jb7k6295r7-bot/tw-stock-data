@@ -1,17 +1,17 @@
-# ⏱ 這一趟：2026-12-17T14:32:35+08:00（台北）｜ref main｜Actions｜run 49990937052
+# ⏱ 這一趟：2026-12-18T13:57:14+08:00（台北）｜ref main｜Actions｜run 50234308062
 # MOPS／OpenAPI 探針（丁級 11 終點驗證）
 # ⛔ 在開發容器裡跑一定失敗（我方閘道對交易所 403）——要看 Actions 上的結果
 
 ── OpenAPI https://openapi.twse.com.tw/v1/opendata/t187ap05_L
-  ✓ 1,089 筆；第一筆的鍵 = ['備註', '公司代號', '公司名稱', '出表日期', '營業收入-上月比較增減(%)', '營業收入-上月營收', '營業收入-去年同月增減(%)', '營業收入-去年當月營收', '營業收入-當月營收', '產業別', '累計營業收入-前期比較增減(%)', '累計營業收入-去年累計營收', '累計營業收入-當月累計營收', '資料年月']
-  ── [快照時戳] `出表日期` 有 1 個相異值：['1151216']
+  ✓ 1,090 筆；第一筆的鍵 = ['備註', '公司代號', '公司名稱', '出表日期', '營業收入-上月比較增減(%)', '營業收入-上月營收', '營業收入-去年同月增減(%)', '營業收入-去年當月營收', '營業收入-當月營收', '產業別', '累計營業收入-前期比較增減(%)', '累計營業收入-去年累計營收', '累計營業收入-當月累計營收', '資料年月']
+  ── [快照時戳] `出表日期` 有 1 個相異值：['1151217']
   ── [⭐ 批次日] `資料年月` 有 1 個相異值：['11511']
   ⇒ ⛔ **批次日**只有一個值 ⇒ 只給最新一期，沒有歷史。
-      ⏱ openapi t187ap05_L：1.8 秒（此時累計 2／690 秒）
+      ⏱ openapi t187ap05_L：2.5 秒（此時累計 2／690 秒）
 
 ── OpenAPI https://openapi.twse.com.tw/v1/opendata/t187ap05_O
   ⛔ 不是 JSON（JSONDecodeError）；前 200 bytes：b'<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">\n<html xmlns="http://www.w3.org/1999/xhtml">\n<head>\n<meta http-equiv="Content-T'
-      ⏱ openapi t187ap05_O：1.1 秒（此時累計 3／690 秒）
+      ⏱ openapi t187ap05_O：1.3 秒（此時累計 4／690 秒）
 
 ── 清單 D2 候選：⭐ 上櫃每日重大訊息｜來源：我方 `_tpex_probe.txt` 第 67 行，⛔ 不是我拼的
 ── OpenAPI https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap04_O
@@ -20,23 +20,23 @@
   ── [事件日｜⛔ 不回答涵蓋期間] `事實發生日` 有 11 個相異值：['1141229', '1151103', '1151104', '1151111', '1151214', '1151215', '1151216', '1151217']…（最小 1141229｜最大 1151224）
   ── [⭐ 批次日] `發言日期` 有 1 個相異值：['1151216']
   ⇒ ⛔ **批次日**只有一個值 ⇒ 只給最新一期，沒有歷史。　⚠ 而事件日 ['事實發生日'] 散在好幾期是**正常的**（一批單日的公告在講過去甚至未來的事）⇒ ⛔ 那不是歷史
-      ⏱ openapi D2 https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap04_O：19.0 秒（此時累計 22／690 秒）
+      ⏱ openapi D2 https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap04_O：38.8 秒（此時累計 43／690 秒）
 
 ── 清單 D2 候選：⚠ 上市的對應那條｜**這條是我依 `_O`／`_L` 慣例拼的** ⇒ 量得到才算
 ── OpenAPI https://openapi.twse.com.tw/v1/opendata/t187ap04_L
-  ✓ 171 筆；第一筆的鍵 = ['主旨 ', '事實發生日', '公司代號', '公司名稱', '出表日期', '發言日期', '發言時間', '符合條款', '說明']
-  ── [快照時戳] `出表日期` 有 1 個相異值：['1151217']
-  ── [事件日｜⛔ 不回答涵蓋期間] `事實發生日` 有 10 個相異值：['1151117', '1151127', '1151208', '1151215', '1151216', '1151217', '1151218', '1151221']…（最小 1151117｜最大 1151228）
-  ── [⭐ 批次日] `發言日期` 有 1 個相異值：['1151216']
+  ✓ 142 筆；第一筆的鍵 = ['主旨 ', '事實發生日', '公司代號', '公司名稱', '出表日期', '發言日期', '發言時間', '符合條款', '說明']
+  ── [快照時戳] `出表日期` 有 1 個相異值：['1151218']
+  ── [事件日｜⛔ 不回答涵蓋期間] `事實發生日` 有 7 個相異值：['1151117', '1151216', '1151217', '1151218', '1151221', '1151223', '1151229']
+  ── [⭐ 批次日] `發言日期` 有 1 個相異值：['1151217']
   ⇒ ⛔ **批次日**只有一個值 ⇒ 只給最新一期，沒有歷史。　⚠ 而事件日 ['事實發生日'] 散在好幾期是**正常的**（一批單日的公告在講過去甚至未來的事）⇒ ⛔ 那不是歷史
-      ⏱ openapi D2 https://openapi.twse.com.tw/v1/opendata/t187ap04_L：1.2 秒（此時累計 23／690 秒）
+      ⏱ openapi D2 https://openapi.twse.com.tw/v1/opendata/t187ap04_L：1.6 秒（此時累計 44／690 秒）
 
 ── 橋接 ajax_t21sc03（{'month': '01'}）
   POST https://mops.twse.com.tw/mops/api/redirectToOld  apiName=ajax_t21sc03 year=114 {'month': '01'}
     頂層鍵 ['code', 'datetime', 'message', 'result']
     ⭐ 平常被丟掉的鍵：['code', 'datetime', 'message', 'result']
       ── code：200
-      ── datetime：115/12/17 14:26:15
+      ── datetime：115/12/18 13:48:34
       ── message：查詢成功
       ── result：{"url": "https://mopsov.twse.com.tw/mops/web/ajax_t21sc03?parameters=0eb65210d5bdc34ea16e295ccdbad1090e5f404b29521e58d27f3ed76f7b764a3373d7f8b74deb633a11ffb35e1212c93648ba42fc54058ca80acc1e084cb8bcadb1ccdb6fe13b3b07be3c419ae861cda1e02b4a2d667960a8a80c67e52016a
     → https://mopsov.twse.com.tw/mops/web/ajax_t21sc03?parameters=0eb65210d5bdc34ea16e295ccdbad1090e5f404b29521e58d27f3ed76f7b764a3373d7f8b74deb633a11ffb35e…（blob 長 316）
@@ -45,47 +45,47 @@
     頂層鍵 ['code', 'datetime', 'message', 'result']
     ⭐ 平常被丟掉的鍵：['code', 'datetime', 'message', 'result']
       ── code：200
-      ── datetime：115/12/17 14:26:28
+      ── datetime：115/12/18 13:48:46
       ── message：查詢成功
       ── result：{"url": "https://mopsov.twse.com.tw/mops/web/ajax_t21sc03?parameters=0eb65210d5bdc34ea16e295ccdbad1090e5f404b29521e58d27f3ed76f7b764a1c51c127866818b0542dd91018aff6a13648ba42fc54058ca80acc1e084cb8bcadb1ccdb6fe13b3b07be3c419ae861cda1e02b4a2d667960a8a80c67e52016a
     → https://mopsov.twse.com.tw/mops/web/ajax_t21sc03?parameters=0eb65210d5bdc34ea16e295ccdbad1090e5f404b29521e58d27f3ed76f7b764a1c51c127866818b0542dd91018…（blob 長 316）
     ⛔ 取舊站失敗：RemoteDisconnected: Remote end closed connection without response
   ⇒ **未驗**：至少一邊沒取回來 ⇒ ⛔ 不可以說這條路通了
-      ⏱ bridge ajax_t21sc03：25.6 秒（此時累計 49／690 秒）
+      ⏱ bridge ajax_t21sc03：24.0 秒（此時累計 68／690 秒）
 
 ── 橋接 ajax_t163sb04（{'season': '02'}）
   POST https://mops.twse.com.tw/mops/api/redirectToOld  apiName=ajax_t163sb04 year=114 {'season': '02'}
     頂層鍵 ['code', 'datetime', 'message', 'result']
     ⭐ 平常被丟掉的鍵：['code', 'datetime', 'message', 'result']
       ── code：200
-      ── datetime：115/12/17 14:26:40
+      ── datetime：115/12/18 13:48:58
       ── message：查詢成功
       ── result：{"url": "https://mopsov.twse.com.tw/mops/web/ajax_t163sb04?parameters=0eb65210d5bdc34ea16e295ccdbad1094fa31aee87661611d3f8c22bea3fb50dc5ecd9de464819424529fbfa893af75430219621a778d1a642cb69e1b4ab9ce3350a8f66cbaec2e131847643b25a9d3aac227a1154318f40f7d39b245c6669
     → https://mopsov.twse.com.tw/mops/web/ajax_t163sb04?parameters=0eb65210d5bdc34ea16e295ccdbad1094fa31aee87661611d3f8c22bea3fb50dc5ecd9de464819424529fbfa8…（blob 長 317）
-    ✓ 取回 1,635,439 bytes
+    ✓ 取回 1,639,894 bytes
   POST https://mops.twse.com.tw/mops/api/redirectToOld  apiName=ajax_t163sb04 year=110 {'season': '02'}
     頂層鍵 ['code', 'datetime', 'message', 'result']
     ⭐ 平常被丟掉的鍵：['code', 'datetime', 'message', 'result']
       ── code：200
-      ── datetime：115/12/17 14:26:42
+      ── datetime：115/12/18 13:49:02
       ── message：查詢成功
       ── result：{"url": "https://mopsov.twse.com.tw/mops/web/ajax_t163sb04?parameters=0eb65210d5bdc34ea16e295ccdbad109bd5646784ebab48efcde3be81b33a016c5ecd9de464819424529fbfa893af75430219621a778d1a642cb69e1b4ab9ce3350a8f66cbaec2e131847643b25a9d3aac227a1154318f40f7d39b245c6669
     → https://mopsov.twse.com.tw/mops/web/ajax_t163sb04?parameters=0eb65210d5bdc34ea16e295ccdbad109bd5646784ebab48efcde3be81b33a016c5ecd9de464819424529fbfa8…（blob 長 317）
-    ✓ 取回 1,505,437 bytes
-  ⇒ year=114 取回 1,635,439 bytes；year=110 取回 1,505,437 bytes
-    [114] 中文 4,214 字｜<tr> 1103 個｜js 1 支｜（沒有查無字樣）
+    ✓ 取回 1,505,443 bytes
+  ⇒ year=114 取回 1,639,894 bytes；year=110 取回 1,505,443 bytes
+    [114] 中文 4,225 字｜<tr> 1106 個｜js 1 支｜（沒有查無字樣）
       ⭐ 前 160 字：公開資訊觀測站 上市公司第二季資料 註1：依證券交易法第36條及證券期貨局相關函令規定，財務報告申報期限如下： 1.一般行業申報期限：第一季為5月15日，第二季為8月14日，第三季為11月14日，年度為3月31日。 2.金控業申報期限：第一季為5月30日，第二季為8月31日，第三季為11月29日，年度為3月31日。 3
     [110] 中文 3,941 字｜<tr> 1018 個｜js 1 支｜（沒有查無字樣）
       ⭐ 前 160 字：公開資訊觀測站 上市公司第二季資料 註1：依證券交易法第36條及證券期貨局相關函令規定，財務報告申報期限如下： 1.一般行業申報期限：第一季為5月15日，第二季為8月14日，第三季為11月14日，年度為3月31日。 2.金控業申報期限：第一季為5月30日，第二季為8月31日，第三季為11月29日，年度為3月31日。 3
   ⇒ ⭐ 兩期內容不同 ⇒ 期別參數**真的生效**。⚠ 範圍：只驗了這兩個期別、這一個 TYPEK。
-      ⏱ bridge ajax_t163sb04：5.7 秒（此時累計 54／690 秒）
+      ⏱ bridge ajax_t163sb04：10.4 秒（此時累計 79／690 秒）
 
 ── 橋接 t05st01（{'month': '09', 'day': '01'}）
   POST https://mops.twse.com.tw/mops/api/redirectToOld  apiName=t05st01 year=114 {'month': '09', 'day': '01'}
     頂層鍵 ['code', 'datetime', 'message', 'result']
     ⭐ 平常被丟掉的鍵：['code', 'datetime', 'message', 'result']
       ── code：200
-      ── datetime：115/12/17 14:26:45
+      ── datetime：115/12/18 13:49:09
       ── message：查詢成功
       ── result：{"url": "https://mopsov.twse.com.tw/mops/web/t05st01?parameters=0eb65210d5bdc34ea16e295ccdbad1093db75173a4b6ce95063ebecfc01cd4d63373d7f8b74deb633a11ffb35e1212c93648ba42fc54058ca80acc1e084cb8bcadb1ccdb6fe13b3b07be3c419ae861cda1e02b4a2d667960a8a80c67e52016a9fc4c
     → https://mopsov.twse.com.tw/mops/web/t05st01?parameters=0eb65210d5bdc34ea16e295ccdbad1093db75173a4b6ce95063ebecfc01cd4d63373d7f8b74deb633a11ffb35e1212c…（blob 長 311）
@@ -94,7 +94,7 @@
     頂層鍵 ['code', 'datetime', 'message', 'result']
     ⭐ 平常被丟掉的鍵：['code', 'datetime', 'message', 'result']
       ── code：200
-      ── datetime：115/12/17 14:26:47
+      ── datetime：115/12/18 13:49:15
       ── message：查詢成功
       ── result：{"url": "https://mopsov.twse.com.tw/mops/web/t05st01?parameters=0eb65210d5bdc34ea16e295ccdbad1093db75173a4b6ce95063ebecfc01cd4d61c51c127866818b0542dd91018aff6a13648ba42fc54058ca80acc1e084cb8bcadb1ccdb6fe13b3b07be3c419ae861cda1e02b4a2d667960a8a80c67e52016a9fc4c
     → https://mopsov.twse.com.tw/mops/web/t05st01?parameters=0eb65210d5bdc34ea16e295ccdbad1093db75173a4b6ce95063ebecfc01cd4d61c51c127866818b0542dd91018aff6a…（blob 長 311）
@@ -105,14 +105,14 @@
     [110] 中文 516 字｜<tr> 14 個｜js 5 支　⛔ **js 空殼**｜（沒有查無字樣）
       ⭐ 前 160 字：公開資訊觀測站 --> 全站搜尋 營收 除權息 電子書 法說會 庫藏股 董監持股 獨立董事 董監酬金 ETF TDR 常用報表 基本資料 彙總報表 股東會及股利 公司治理 財務報表 重大訊息與公告 營運概況 投資專區 認購（售）權證 債券 資產證券化 西元日期+版次+程式設計師) 2026040810thomas:(T
   ⇒ ⚠⚠ **兩期都是 js 空殼**（框架回來了、資料是載入後由 js 取的）　⇒ ⛔ **不可判定**它有沒有歷史——這是「**我方取不到**」，跟 TDCC `qryStockAjax` 回 2 bytes、櫃買那三頁同一族，⛔ **不是**「官方沒有」，⛔ 也不是「期別參數被忽略」。
-      ⏱ bridge t05st01：3.8 秒（此時累計 58／690 秒）
+      ⏱ bridge t05st01：7.5 秒（此時累計 86／690 秒）
 
 ── ⭐ `t05st01` 的 js 去打誰（只挖線索，⛔ 不下結論）
   POST https://mops.twse.com.tw/mops/api/redirectToOld  apiName=t05st01 year=114 {'month': '09', 'day': '01'}
     頂層鍵 ['code', 'datetime', 'message', 'result']
     ⭐ 平常被丟掉的鍵：['code', 'datetime', 'message', 'result']
       ── code：200
-      ── datetime：115/12/17 14:26:49
+      ── datetime：115/12/18 13:49:16
       ── message：查詢成功
       ── result：{"url": "https://mopsov.twse.com.tw/mops/web/t05st01?parameters=0eb65210d5bdc34ea16e295ccdbad1093db75173a4b6ce95063ebecfc01cd4d63373d7f8b74deb633a11ffb35e1212c93648ba42fc54058ca80acc1e084cb8bcadb1ccdb6fe13b3b07be3c419ae861cda1e02b4a2d667960a8a80c67e52016a9fc4c
     → https://mopsov.twse.com.tw/mops/web/t05st01?parameters=0eb65210d5bdc34ea16e295ccdbad1093db75173a4b6ce95063ebecfc01cd4d63373d7f8b74deb633a11ffb35e1212c…（blob 長 311）
@@ -183,14 +183,14 @@
       ⑤  外部載入的 `.js`：0 支
               ⚠ 這一份裡**找不到** `getMsg`（⛔ 不是「它不存在」，是不在這一支）
               ⚠ 這一份裡**找不到** `AjaxCheck`（⛔ 不是「它不存在」，是不在這一支）
-      ⏱ xhr_hunt t05st01：10.5 秒（此時累計 69／690 秒）
+      ⏱ xhr_hunt t05st01：108.4 秒（此時累計 194／690 秒）
 
 ── 橋接 ajax_t05st01（{'month': '09', 'day': '01'}）
   POST https://mops.twse.com.tw/mops/api/redirectToOld  apiName=ajax_t05st01 year=114 {'month': '09', 'day': '01'}
     頂層鍵 ['code', 'datetime', 'message', 'result']
     ⭐ 平常被丟掉的鍵：['code', 'datetime', 'message', 'result']
       ── code：200
-      ── datetime：115/12/17 14:27:00
+      ── datetime：115/12/18 13:51:05
       ── message：查詢成功
       ── result：{"url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?parameters=0eb65210d5bdc34ea16e295ccdbad1093db75173a4b6ce95063ebecfc01cd4d63373d7f8b74deb633a11ffb35e1212c93648ba42fc54058ca80acc1e084cb8bcadb1ccdb6fe13b3b07be3c419ae861cda1e02b4a2d667960a8a80c67e52016a
     → https://mopsov.twse.com.tw/mops/web/ajax_t05st01?parameters=0eb65210d5bdc34ea16e295ccdbad1093db75173a4b6ce95063ebecfc01cd4d63373d7f8b74deb633a11ffb35e…（blob 長 316）
@@ -199,7 +199,7 @@
     頂層鍵 ['code', 'datetime', 'message', 'result']
     ⭐ 平常被丟掉的鍵：['code', 'datetime', 'message', 'result']
       ── code：200
-      ── datetime：115/12/17 14:27:01
+      ── datetime：115/12/18 13:51:25
       ── message：查詢成功
       ── result：{"url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?parameters=0eb65210d5bdc34ea16e295ccdbad1093db75173a4b6ce95063ebecfc01cd4d61c51c127866818b0542dd91018aff6a13648ba42fc54058ca80acc1e084cb8bcadb1ccdb6fe13b3b07be3c419ae861cda1e02b4a2d667960a8a80c67e52016a
     → https://mopsov.twse.com.tw/mops/web/ajax_t05st01?parameters=0eb65210d5bdc34ea16e295ccdbad1093db75173a4b6ce95063ebecfc01cd4d61c51c127866818b0542dd91018…（blob 長 316）
@@ -210,14 +210,14 @@
     [110] 中文 25 字｜<tr> 0 個｜js 1 支｜（沒有查無字樣）
       ⭐ 前 160 字：公開資訊觀測站 未指定公司代號時，僅能查詢單日重大訊息
   ⇒ ⛔⛔ **兩期內容逐位元組完全相同，而且不是查無資料頁** ⇒ 期別參數被忽略，跟 `t164sb03` 同一種靜默失敗。**這條路不可用。**
-      ⏱ bridge ajax_t05st01（無代號）：3.1 秒（此時累計 72／690 秒）
+      ⏱ bridge ajax_t05st01（無代號）：22.4 秒（此時累計 217／690 秒）
 
 ── 橋接 ajax_t05st01（{'month': '09', 'day': '01', 'co_id': '2330'}）
   POST https://mops.twse.com.tw/mops/api/redirectToOld  apiName=ajax_t05st01 year=114 {'month': '09', 'day': '01', 'co_id': '2330'}
     頂層鍵 ['code', 'datetime', 'message', 'result']
     ⭐ 平常被丟掉的鍵：['code', 'datetime', 'message', 'result']
       ── code：200
-      ── datetime：115/12/17 14:27:03
+      ── datetime：115/12/18 13:51:27
       ── message：查詢成功
       ── result：{"url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?parameters=0eb65210d5bdc34ea16e295ccdbad1093db75173a4b6ce95063ebecfc01cd4d63373d7f8b74deb633a11ffb35e1212c93b88cefe844ab0e6f28e730962e78c2354a5cb05c8745ccaba27c38f21a9951a0ca051bcf3a87e1616802cd0e519685
     → https://mopsov.twse.com.tw/mops/web/ajax_t05st01?parameters=0eb65210d5bdc34ea16e295ccdbad1093db75173a4b6ce95063ebecfc01cd4d63373d7f8b74deb633a11ffb35e…（blob 長 348）
@@ -226,7 +226,7 @@
     頂層鍵 ['code', 'datetime', 'message', 'result']
     ⭐ 平常被丟掉的鍵：['code', 'datetime', 'message', 'result']
       ── code：200
-      ── datetime：115/12/17 14:27:05
+      ── datetime：115/12/18 13:51:29
       ── message：查詢成功
       ── result：{"url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?parameters=0eb65210d5bdc34ea16e295ccdbad1093db75173a4b6ce95063ebecfc01cd4d61c51c127866818b0542dd91018aff6a13b88cefe844ab0e6f28e730962e78c2354a5cb05c8745ccaba27c38f21a9951a0ca051bcf3a87e1616802cd0e519685
     → https://mopsov.twse.com.tw/mops/web/ajax_t05st01?parameters=0eb65210d5bdc34ea16e295ccdbad1093db75173a4b6ce95063ebecfc01cd4d61c51c127866818b0542dd91018…（blob 長 348）
@@ -237,7 +237,7 @@
     [110] 中文 396 字｜<tr> 16 個｜js 1 支｜（沒有查無字樣）
       ⭐ 前 160 字：公開資訊觀測站 本資料由 (上市公司) 2330 台積電 公司提供 請至財務及交易資訊重點專區參考公司相關 財務資訊 及 交易資訊 公司代號 公司名稱 發言日期 發言時間 主旨 &nbsp; &nbsp;2330 &nbsp;台積電 &nbsp;110/09/01 &nbsp;16:08:03 &nbsp;本公司將參加
   ⇒ ⭐ 兩期內容不同 ⇒ 期別參數**真的生效**。⚠ 範圍：只驗了這兩個期別、這一個 TYPEK。
-      ⏱ bridge ajax_t05st01（帶代號）：3.4 秒（此時累計 75／690 秒）
+      ⏱ bridge ajax_t05st01（帶代號）：4.1 秒（此時累計 221／690 秒）
 
       ── ⭐⭐ 只做這一發：ajax_t05st01 吃不吃 `sdate`／`edate` 區間
 ── 橋接 ajax_t05st01（{'sdate': '0901', 'edate': '0910', 'co_id': '2330'}）
@@ -245,7 +245,7 @@
     頂層鍵 ['code', 'datetime', 'message', 'result']
     ⭐ 平常被丟掉的鍵：['code', 'datetime', 'message', 'result']
       ── code：200
-      ── datetime：115/12/17 14:27:06
+      ── datetime：115/12/18 13:51:31
       ── message：查詢成功
       ── result：{"url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?parameters=0eb65210d5bdc34ea16e295ccdbad10964e4a3a1bc3a58f79e8bbbc9ee1db4e23d1b3e3b8ef03c71d9a039d80720cfd43bf1c65bd3c5eab7324a774f3c9db09762ada20dc068e1bca88947e765c37448b4afa81caedbae6ad2b2cc9fb052c05
     → https://mopsov.twse.com.tw/mops/web/ajax_t05st01?parameters=0eb65210d5bdc34ea16e295ccdbad10964e4a3a1bc3a58f79e8bbbc9ee1db4e23d1b3e3b8ef03c71d9a039d807…（blob 長 380）
@@ -254,7 +254,7 @@
     頂層鍵 ['code', 'datetime', 'message', 'result']
     ⭐ 平常被丟掉的鍵：['code', 'datetime', 'message', 'result']
       ── code：200
-      ── datetime：115/12/17 14:27:08
+      ── datetime：115/12/18 13:51:33
       ── message：查詢成功
       ── result：{"url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?parameters=0eb65210d5bdc34ea16e295ccdbad10964e4a3a1bc3a58f79e8bbbc9ee1db4e25b3cd17ae0c90a4b2c3f6667521169913bf1c65bd3c5eab7324a774f3c9db09762ada20dc068e1bca88947e765c37448b4afa81caedbae6ad2b2cc9fb052c05
     → https://mopsov.twse.com.tw/mops/web/ajax_t05st01?parameters=0eb65210d5bdc34ea16e295ccdbad10964e4a3a1bc3a58f79e8bbbc9ee1db4e25b3cd17ae0c90a4b2c3f666752…（blob 長 380）
@@ -265,7 +265,7 @@
     [110] 中文 5,935 字｜<tr> 235 個｜js 1 支｜（沒有查無字樣）
       ⭐ 前 160 字：公開資訊觀測站 本資料由 (上市公司) 2330 台積電 公司提供 請至財務及交易資訊重點專區參考公司相關 財務資訊 及 交易資訊 公司代號 公司名稱 發言日期 發言時間 主旨 &nbsp; &nbsp;2330 &nbsp;台積電 &nbsp;110/01/04 &nbsp;16:39:32 &nbsp;公告本公司1
   ⇒ ⭐ 兩期內容不同 ⇒ 期別參數**真的生效**。⚠ 範圍：只驗了這兩個期別、這一個 TYPEK。
-      ⏱ bridge ajax_t05st01（sdate/edate 區間）：4.1 秒（此時累計 79／690 秒）
+      ⏱ bridge ajax_t05st01（sdate/edate 區間）：4.4 秒（此時累計 225／690 秒）
 
 ── ⭐ 清單 D2 新入口：公開資訊觀測站**公告快易查** `ezsearch`
    https://mopsov.twse.com.tw/mops/web/ezsearch
@@ -352,16 +352,16 @@
            SUBJECT：282 種｜最小 (更正舉辦單位)受邀參加第一金證券舉辦之2026第三季投資論壇｜最大 玉山金控受邀參加Goldman Sachs舉辦Asia Leaders Conference｜例 ['(更正舉辦單位)受邀參加第一金證券舉辦之2026第三季投資論壇', '110年11月法人說明會簡報', '111年11月法人說明會簡報']
            TYPEK：1 種 上市×1000
       ── step=01｜CO_ID=2330｜PRO_ITEM=C00｜SDATE=20260101 EDATE=20260915
-         [形狀] 3,283 bytes｜中文 232 字｜<tr> 0 個｜js 0 支
-         ⭐ 前 300 字：﻿ {"system_time":"14:20","data":[{"COMPANY_NAME":"大立","CDATE":"115/12/17","CTIME":"14:19:14","HYPERLINK":"https://mopsov.twse.com.tw/mops/web/ajax_t05sr01_1?firstin=true&stp=1&step=1&SEQ_NO=1&SPOKE_TIME=141914&SPOKE_DATE=20261217&COMPANY_ID=4716","SUBJECT":"公告本公司董事會決議買回庫藏股(更正買回股份總金額上限及預定買回之期間)","COM
+         [形狀] 3,469 bytes｜中文 263 字｜<tr> 0 個｜js 0 支
+         ⭐ 前 300 字：﻿ {"system_time":"13:50","data":[{"COMPANY_NAME":"日月光投控","CDATE":"115/12/18","CTIME":"13:49:42","HYPERLINK":"https://mopsov.twse.com.tw/mops/web/ajax_t05sr01_1?firstin=true&stp=1&step=1&SEQ_NO=1&SPOKE_TIME=134942&SPOKE_DATE=20261218&COMPANY_ID=3711","SUBJECT":"代子公司日月光半導體製造(股)公司(以下簡稱日月光公司)公告第十四年經董事會決
          ⭐ `data` **10 列**｜欄名 ['CDATE', 'COMPANY_ID', 'COMPANY_NAME', 'CTIME', 'HYPERLINK', 'SUBJECT']
          ⭐ 每個鍵的相異值（⇒ 它自己講不講得出涵蓋期間；第二點）：
-           CDATE：1 種 115/12/17×10
-           COMPANY_ID：9 種 2615×2、4716×1、3017×1、6423×1、7823×1、6130×1、8240×1、3607×1、3530×1
-           COMPANY_NAME：9 種 萬海×2、大立×1、奇鋐×1、億而得×1、奧義賽博-KY創×1、上亞科技×1、華宏×1、谷崧×1、晶相光×1
-           CTIME：10 種 14:19:14×1、14:18:08×1、14:16:27×1、14:16:05×1、14:13:04×1、14:10:58×1、14:09:26×1、14:09:24×1、14:08:38×1、14:05:21×1
-           HYPERLINK：10 種 https://mopsov.twse.com.tw/mops/web/ajax_t05sr01_1?firstin=true&stp=1&step=1&SEQ_NO=1&SPOKE_TIME=141914&SPOKE_DATE=20261217&COMPANY_ID=4716×1、https://mopsov.twse.com.tw/mops/web/ajax_t05sr01_1?firstin=true&stp=1&step=1&SEQ_NO=1&SPOKE_TIME=141808&SPOKE_DATE=20261217&COMPANY_ID=3017×1、https://mopsov.twse.com.tw/mops/web/ajax_t05sr01_1?firstin=true&stp=1&step=1&SEQ_NO=2&SPOKE_TIME=141627&SPOKE_DATE=20261217&COMPANY_ID=2615×1、https://mopsov.twse.com.tw/mops/web/ajax_t05sr01_1?firstin=true&stp=1&step=1&SEQ_NO=1&SPOKE_TIME=141605&SPOKE_DATE=20261217&COMPANY_ID=2615×1、https://mopsov.twse.com.tw/mops/web/ajax_t05sr01_1?firstin=true&stp=1&step=1&SEQ_NO=1&SPOKE_TIME=141304&SPOKE_DATE=20261217&COMPANY_ID=6423×1、https://mopsov.twse.com.tw/mops/web/ajax_t05sr01_1?firstin=true&stp=1&step=1&SEQ_NO=1&SPOKE_TIME=141058&SPOKE_DATE=20261217&COMPANY_ID=7823×1、https://mopsov.twse.com.tw/mops/web/ajax_t05sr01_1?firstin=true&stp=1&step=1&SEQ_NO=1&SPOKE_TIME=140926&SPOKE_DATE=20261217&COMPANY_ID=6130×1、https://mopsov.twse.com.tw/mops/web/ajax_t05sr01_1?firstin=true&stp=1&step=1&SEQ_NO=1&SPOKE_TIME=140924&SPOKE_DATE=20261217&COMPANY_ID=8240×1、https://mopsov.twse.com.tw/mops/web/ajax_t05sr01_1?firstin=true&stp=1&step=1&SEQ_NO=1&SPOKE_TIME=140838&SPOKE_DATE=20261217&COMPANY_ID=3607×1、https://mopsov.twse.com.tw/mops/web/ajax_t05sr01_1?firstin=true&stp=1&step=1&SEQ_NO=1&SPOKE_TIME=140521&SPOKE_DATE=20261217&COMPANY_ID=3530×1
-           SUBJECT：10 種 公告本公司董事會決議買回庫藏股(更正買回股份總金額上限及預定買回之期間)×1、奇鋐科技提醒投資人慎防投資詐騙×1、本公司解租1艘全貨櫃輪×1、本公司租入3艘全貨櫃輪×1、本公司有價證券近期達公布注意交易資訊標準，故公告相關訊息，以利投資人區別暸解×1、本公司受邀參加證交所舉辦之創新板公司法人說明會×1、公告本公司董事會決議更換股務代理機構×1、本公司受邀參加元大證券舉辦之線上法人說明會×1、公告本公司董事會重要決議×1、本公司受邀參加永豐金證券舉辦之線上法人說明會×1
+           CDATE：1 種 115/12/18×10
+           COMPANY_ID：6 種 2897×4、2408×2、3711×1、9929×1、2382×1、8096×1
+           COMPANY_NAME：6 種 王道銀行×4、南亞科×2、日月光投控×1、秋雨×1、廣達×1、擎亞×1
+           CTIME：10 種 13:49:42×1、13:41:16×1、13:40:54×1、13:40:46×1、13:40:34×1、13:40:03×1、13:39:08×1、13:38:42×1、13:38:12×1、13:37:29×1
+           HYPERLINK：10 種 https://mopsov.twse.com.tw/mops/web/ajax_t05sr01_1?firstin=true&stp=1&step=1&SEQ_NO=1&SPOKE_TIME=134942&SPOKE_DATE=20261218&COMPANY_ID=3711×1、https://mopsov.twse.com.tw/mops/web/ajax_t05sr01_1?firstin=true&stp=1&step=1&SEQ_NO=1&SPOKE_TIME=134116&SPOKE_DATE=20261218&COMPANY_ID=9929×1、https://mopsov.twse.com.tw/mops/web/ajax_t05sr01_1?firstin=true&stp=1&step=1&SEQ_NO=2&SPOKE_TIME=134054&SPOKE_DATE=20261218&COMPANY_ID=2408×1、https://mopsov.twse.com.tw/mops/web/ajax_t05sr01_1?firstin=true&stp=1&step=1&SEQ_NO=4&SPOKE_TIME=134046&SPOKE_DATE=20261218&COMPANY_ID=2897×1、https://mopsov.twse.com.tw/mops/web/ajax_t05sr01_1?firstin=true&stp=1&step=1&SEQ_NO=1&SPOKE_TIME=134034&SPOKE_DATE=20261218&COMPANY_ID=2408×1、https://mopsov.twse.com.tw/mops/web/ajax_t05sr01_1?firstin=true&stp=1&step=1&SEQ_NO=3&SPOKE_TIME=134003&SPOKE_DATE=20261218&COMPANY_ID=2897×1、https://mopsov.twse.com.tw/mops/web/ajax_t05sr01_1?firstin=true&stp=1&step=1&SEQ_NO=2&SPOKE_TIME=133908&SPOKE_DATE=20261218&COMPANY_ID=2897×1、https://mopsov.twse.com.tw/mops/web/ajax_t05sr01_1?firstin=true&stp=1&step=1&SEQ_NO=1&SPOKE_TIME=133842&SPOKE_DATE=20261218&COMPANY_ID=2382×1、https://mopsov.twse.com.tw/mops/web/ajax_t05sr01_1?firstin=true&stp=1&step=1&SEQ_NO=1&SPOKE_TIME=133812&SPOKE_DATE=20261218&COMPANY_ID=2897×1、https://mopsov.twse.com.tw/mops/web/ajax_t05sr01_1?firstin=true&stp=1&step=1&SEQ_NO=1&SPOKE_TIME=133729&SPOKE_DATE=20261218&COMPANY_ID=8096×1
+           SUBJECT：10 種 代子公司日月光半導體製造(股)公司(以下簡稱日月光公司)公告第十四年經董事會決議捐贈新臺幣壹億元予財團法人日月光環保永續基金會執行環保相關公益活動×1、本公司受邀參加福邦證券舉辦之法人說明會×1、本公司董事會決議參與投標事宜×1、代美國子公司EverTrust Bank公告選任董事會成員×1、本公司董事會決議通過116年度資本支出預算案×1、代美國子公司EverTrust Bank公告股東常會重要決議事項×1、代美國子公司IBT Holdings Corp.公告選任董事會成員×1、本公司代子公司Quanta Manufacturing Nashville, LLC公告租賃改良發包案×1、代美國子公司IBT Holdings Corp.公告股東常會重要決議事項×1、公告本公司受邀參加統一證券舉辦之線上法人說明會×1
       ── step=02｜CO_ID=2330｜PRO_ITEM=C00｜SDATE=20260101 EDATE=20260915
          [形狀] 41,534 bytes｜中文 640 字｜<tr> 0 個｜js 0 支
          ⭐ 前 300 字：﻿ 公司現況及股權變動 E01 公開說明書 F01 公司基本資料 F02 募資計畫 F03 變更登記 F04 特別股 F07 員工認股權憑證 F08 員工認股權憑證執行情形 F09 限制員工權利新股 F10 僑外投資持股 F11 庫藏股基本資料 F12 庫藏股買回情形 F13 庫藏股執行結果 M11 發行有價證券、減資、併購或股份轉交換 M35 庫藏股 M36 減資或面額異動 M40 暫停/恢復交易 M42 終止上市 重大交易、合約及投資 F37 公開收購說明書 M10 重要契約或產品開發 M15 重大投資計畫 M20 重大取得或處分資產 M24 取得或處分私募證券 M38 公開收購 重大訊息
@@ -840,7 +840,7 @@
         ⚠ 這一份裡**找不到** `CO_MARKET`（⛔ 不是「它不存在」，是不在這一支）
      ⭐ `PRO_ITEM` 前後：
         ⚠ 這一份裡**找不到** `PRO_ITEM`（⛔ 不是「它不存在」，是不在這一支）
-      ⏱ ezsearch：122.3 秒（此時累計 202／690 秒）
+      ⏱ ezsearch：156.5 秒（此時累計 382／690 秒）
 ── ⭐⭐ 策略線 2155：`revenue_hist` 一檔 KY 都沒有，`_0` 尾碼是什麼
    ⛔ 離線已排除 (丙)（當期 feed 有 122 檔 KY）與 (乙)（解析 987 列 ＝ 我方存 987 列）⇒ 這一節只驗 (甲) 的**補法**
 
@@ -883,7 +883,7 @@
      ⚠ ⛔ **取不回來不等於那一頁不存在**（第二點）——這一格仍然是【未驗】
 
   ⇒ ⛔ 這一節**不下結論**：哪一個尾碼是外國企業，由上面「含 KY 幾檔」當場講出來；⚠ 而三個尾碼**都沒有 KY** 也是一種答案（⇒ 那就要去找別的路，⛔ 不是把 `_1` 硬接上去）
-      ⏱ ky_revenue：26.3 秒（此時累計 228／690 秒）
+      ⏱ ky_revenue：9.1 秒（此時累計 391／690 秒）
 ── ⭐⭐⭐ 策略線 2225：月營收歷史面板是不是**事後重繪**（倖存者偏誤）
    離線已量到：真的停止交易的 140 檔 ⇒ 面板 **0 檔**；仍在市 2,333 檔 ⇒ 1,844 檔（79.0%）
    ⇒ 這一節只問一件事：**那一期的頁裡有沒有它**
@@ -910,7 +910,7 @@
 
   ⇒ ⛔ 這一節**不下結論**：四發裡「否」幾發、「是」幾發，由上面那幾行當場講出來。
   ⚠ 而**全部取不回來**也是一種結果（⇒ 這一格未驗），⛔ 不可以讀成「證實了」。
-      ⏱ survivor：5.5 秒（此時累計 233／690 秒）
+      ⏱ survivor：12.2 秒（此時累計 403／690 秒）
 ── ⭐⭐ 財報三表的歷史頁有沒有同一個倖存者偏誤（⛔ 另一條路，要自己量）
    ⚠ 月營收那條已證實是事後重繪（四發全否）⇒ ⛔ 不可以套過來（三點②：每支端點都要自己實測）
 
@@ -930,7 +930,7 @@
 
   ── t163sb05（bs）｜sii｜民國 110 年第 1 季
      POST https://mopsov.twse.com.tw/mops/web/ajax_t163sb05
-     [形狀] 1,200,606 bytes｜編碼 utf-8｜6 張表｜⭐ 相異代號 946 個
+     [形狀] 1,200,610 bytes｜編碼 utf-8｜6 張表｜⭐ 相異代號 946 個
      ⭐ 那幾檔在裡面：（一檔都不在）
      ⛔ 不在裡面的：[('2456', '奇力新'), ('1507', '永大'), ('6251', '定穎')]
 
@@ -942,7 +942,7 @@
 
   ⇒ ⛔ 這一節**不下結論**：在／不在由上面那幾行當場講出來。
   ⚠ 而**全部取不回來**也是一種結果（這一格未驗），⛔ 不可以讀成「跟月營收一樣」，也不可以讀成「不一樣」。
-      ⏱ survivor_fs：9.5 秒（此時累計 243／690 秒）
+      ⏱ survivor_fs：33.4 秒（此時累計 437／690 秒）
 
 ── ⭐ `t21sc03`（revenue_hist 的來源）的欄名：有沒有公告日
    https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_114_1_0.html
@@ -959,7 +959,7 @@
       [ 9] 前期比較增減(%)
    ⛔ **一個像日期的欄都沒有** ⇒ 來源本身就沒有公告日　⇒ 前視只能靠規則擋（次月 10 日），⚠ 而規則擋不住提前／延後公告的
    （解析：編碼 cp950｜68 張表｜991 列｜跳過 33 列；⛔ 這裡只看欄名，不寫任何資料檔）
-      ⏱ revenue_hist_columns：1.4 秒（此時累計 244／690 秒）
+      ⏱ revenue_hist_columns：3.9 秒（此時累計 441／690 秒）
 
 ── ⭐ D2 第四條路：data.gov.tw dataset **18415**（⚠ 這個 id 是我自己筆記裡的，⛔ **我沒有驗過它存在**）
    ── 網頁：https://data.gov.tw/dataset/18415
@@ -976,7 +976,7 @@
          {"help":"","success":true,"result":{"categoryService":"800","categoryDataset":"A","datasetId":18415,"identifier":"A45020000D-000351","title":"上市公司每日重大訊息","description":"本國及第一上市公司每日重大訊息彙總報表 (證交所)","typ
          e":"rawData","license":"1","cost":"free","dataProvider":"sfb2026","publisherOID":"2.16.886.101.20003.20052.20004","publisherContactName":"開放資料管理者","publisherContactPhone":"0227928188","publisherContac
       ⭐ 含這幾個詞的：['發言日', '重大訊息']　⇒ ⛔ 一個都沒有 ⇒ 這個資料集**不是** D2 要的東西
-      ⏱ datagov_d2：1.9 秒（此時累計 246／690 秒）
+      ⏱ datagov_d2：3.5 秒（此時累計 444／690 秒）
 
 ── ⭐⭐ MOPS 條款原文（市場情報分析線 1508（乙）；⛔ 範圍＝整個 `mopsov`）
    ① 首頁 https://mopsov.twse.com.tw/mops/web/index
@@ -1003,11 +1003,11 @@
       ✓ https://mopsfin.twse.com.tw　母體 88 個 <a>　⇒ 新增 **0** 條
       ✓ https://mopsov.twse.com.tw/mops/web/t146sb08　母體 129 個 <a>　⇒ 新增 **0** 條
       ✓ https://mopsov.twse.com.tw/nas/MOPS_HandBook.doc　母體 0 個 <a>　⇒ 新增 **0** 條
-      ✗ http://Suggestionbox.twse.com.tw　URLError: <urlopen error [Errno -5] No address associated with hostname>　⇒ 這一頁是【未驗】
-      ✗ https://www.twse.com.tw/zh/products/vendors　URLError: <urlopen error [Errno -2] Name or service not known>　⇒ 這一頁是【未驗】
-      ✓ https://www.twse.com.tw/　母體 134 個 <a>　⇒ 新增 **0** 條
-      ✓ https://www.tpex.org.tw/　母體 91 個 <a>　⇒ 新增 **5** 條
-   ⇒ ⭐ 兩層合計 **19** 條候選（②真的走到 22／24 頁）
+      ✓ http://Suggestionbox.twse.com.tw　母體 0 個 <a>　⇒ 新增 **0** 條
+      ✓ https://www.twse.com.tw/zh/products/vendors　母體 53 個 <a>　⇒ 新增 **0** 條
+      ✓ https://www.twse.com.tw/　母體 137 個 <a>　⇒ 新增 **0** 條
+      ✗ https://www.tpex.org.tw/　URLError: <urlopen error [Errno 104] Connection reset by peer>　⇒ 這一頁是【未驗】
+   ⇒ ⭐ 兩層合計 **14** 條候選（②真的走到 23／24 頁）
       ── ●自民國101年起，開放外國企業來臺第一上市上櫃及登錄興櫃股票得為無面額或面額不限新臺幣十元，相關規範差異及簡稱辨別方式，請投資人詳加閱讀。　https://mopsov.twse.com.tw/denominations_2012.pdf　（命中：文字:規範）
       ── ●註冊地國(日本)股東權益保護重要事項和我國相關規範差異。　https://mopsov.twse.com.tw/nas/protect/t132/ShareholderRightsDifference.pdf　（命中：文字:規範）
       ── ●註冊地國(日本)股務作業和我國相關規範差異。　https://mopsov.twse.com.tw/nas/protect/t132/ShareholderServiceDifference.pdf　（命中：文字:規範）
@@ -1022,11 +1022,6 @@
       ── 性騷擾防治專區　https://www.twse.com.tw/zh/terms/anti-harassment.html　（命中：網址:terms）
       ── AI服務條款　https://www.twse.com.tw/zh/terms/aiuse.html　（命中：文字:條款／網址:terms）
       ── RSS　https://www.twse.com.tw/zh/terms/rss.html　（命中：網址:terms）
-      ── 使用條款　https://www.tpex.org.tw/zh-tw/gtsm_disclaimer.html　（命中：文字:條款／網址:disclaimer）
-      ── 隱私權保護說明　https://www.tpex.org.tw/zh-tw/privacy.html　（命中：文字:隱私／網址:privacy）
-      ── 個人資料管理政策聲明　https://www.tpex.org.tw/storage/publish/others/04000001個人資料管理政策聲明.pdf　（命中：文字:聲明／文字:政策）
-      ── 資訊安全政策　https://www.tpex.org.tw/storage/publish/others/資通安全政策及內涵.pdf　（命中：文字:政策）
-      ── 營運持續政策　https://www.tpex.org.tw/storage/publish/others/營運持續政策.pdf　（命中：文字:政策）
 
    ══ 原文：●自民國101年起，開放外國企業來臺第一上市上櫃及登錄興櫃股票得為無面額或面額不限新臺幣十元，相關規範差異及簡稱辨別方式，請投資人詳加閱讀。　（命中：文字:規範）
       ⛔ **這是二進位檔**（網址尾巴是二進位檔）⇒ 本節**不解析**，⚠ 要看內容請直接開上面那個網址。
@@ -1162,63 +1157,27 @@
       RSS 版權說明 臺灣證券交易所所提供之RSS格式，僅提供使用者閱讀。所有內容（包括著作、圖片、檔案、資訊、資料）版權相關權為新聞合法權利人所有。 臺灣證券交易所官網 RSS 訂閱： 訂閱&nbsp;證交所新聞&nbsp;rss ::: TWSE 聯絡我們 訂閱電子報 網站地圖 使用條款 隱私權保護說明 個人資料管理政策聲明 資訊安全政策 營運持續政策 永續採購政策 性騷擾防治專區 AI服務條款 
       地址：110615 台北市信義路五段7號 3樓、9至12樓、15樓 電話：(02)8101-3101 投資人服務中心專線：(02)2792-8188 本站限制直接存取主機IP，請使用網址連結瀏覽 本公司簽約資訊公司 亦提供相關資訊 Copyright &copy; 2023 Taiwan Stock Exchange Corporation. All rights reserved. Facebo
       ok Youtube RSS Top
-
-   ══ 原文：使用條款　（命中：文字:條款／網址:disclaimer）
-      （1,878 字，⭐ 逐字，⛔ 不是我的摘要）
-      網站使用條款 - 證券櫃檯買賣中心 跳至主要內容 ::: EN 日本語 網站導覽 搜尋 證券櫃檯買賣中心 EN 日本語 網站導覽 搜尋 網站使用條款 一、認知與接受條款 櫃檯買賣中心係依據本使用條款提供櫃檯買賣中心網站（ http://www.tpex.org.tw/ ） 服務（以下簡稱本網站）。當您使用櫃檯買賣中心網站時，即表示您已閱讀、瞭解並同意接受本約定書之所有內容。櫃檯買賣中心有權於任何時
-      間修改或變更本約定書之內容，修改後的使用條款內容將公布於本網站，櫃檯買賣中心將不會個別通知，建議您隨時注意該等修改或變更。您於任何修改或變更後繼續使用櫃檯買賣中心網站，視為您已閱讀、瞭解並同意接受該等修改或變更。 二、與第三人網站的連結 本網站提供相關機構與資訊連結之服務，旨在便利您迅速獲得相關投資與研究資訊。您可能會因此連結至其他機構單位經營的網站，其他機構單位經營的網站均由各該機構單位自行負責
-      ，不屬櫃檯買賣中心控制及負責範圍之內。 三、隱私權政策 關於您的個人資料以及其他特定資料依本網站「隱私權保護說明」受到保護與規範。 四、系統中斷或故障 本網站有時可能出現中斷或故障等現象，或許將造成您使用上的不便、資料喪失、錯誤或其他損失等情形。您於使用本網站時宜自行採取防護措施。櫃檯買賣中心對於您因使用（或無法使用）本網站而造成的損害，不負任何賠償責任。 五、下載軟體或資料 非依櫃檯買賣中心同意
-      之方式或經櫃檯買賣中心所同意者，禁止透過包括但不限於自動化裝置、指令碼、自動程式、蜘蛛程式、爬蟲程式或擷取程式等方式下載本網站之軟體或資料。櫃檯買賣中心對於您使用本網站或經由本網站連結之其他網站而下載的軟體或資料，不負任何擔保責任。您應於下載前自行斟酌與判斷前述軟體或資料之合適性、有 效性、正確性、完整性、及是否侵害他人權利，以免遭受損失（例如：造成您電腦系統受損、或儲存資料流失等）；櫃檯買賣中心
-      對於該等損失不負任何賠償責任。 六、資訊或建議 櫃檯買賣中心對於您使用本網站或經由本網站連結之其他網站而取得之資訊或建議，不擔保其為完全正確無誤。櫃檯買賣中心對於本網站所提供之資訊或建議有權隨時修改或刪除。您在做任何相關規劃與決定之前，仍應請教專業人員針對您的情況提供意見，以符合您的個別需求。 七、智慧財產權的保護 本網站所使用之軟體或程式、網站上所有內容，包括但不限於著作、圖片、檔案、資訊、資料
-      、網站架構、網站畫面的安排、網頁設計，均由櫃檯買賣中心或其他權利人依法擁有其智慧財產權。任何人除非事前取得櫃檯買賣中心或其他權利人之書面同意，不得逕自使用、修改、重製、公開播送、改作、散布、販售、發行、公開發表、進行還原工程、解編或反向組譯，但櫃檯買賣中心已授權「政府資料開放平臺」(http://data.gov.tw) 提供公眾使用之本網站資料，不在此限。您如要引用或轉載本網站內容，請以適當方式
-      清楚註明資料來源，並確保資料完整性，不得任意增刪。尊重智慧財產權是您應盡的義務。 八、免責聲明 本網站旨在為廣大投資人提供正確可靠之資訊及最好之服務，作為投資研究的參考依據，若因任何資料之不正確或疏漏所衍生之損害或損失，櫃檯買賣中心將不負法 律責任。是否經由本網站使用下載或取得任何資料，應由您自行考量且自負風險，因任何資料之下載而導致您電腦系統之任何損壞或資料流失，您應負完全責任。 九、準據法及管
-      轄 本使用條款之解釋，適用中華民國法律。因使用本網站或與本使用條款相關之爭議，以臺灣臺北地方法院為第一審管轄法院。 ::: 常用交易資訊 櫃買指數歷史資料 上櫃個股歷史行情 興櫃個股歷史行情 融資融券餘額表 融券借券賣出餘額 平盤下得融(借)券賣出之證券名單 三大法人買賣金額彙總表 投信買賣超彙總表 外資及陸資買賣超彙總表 當日可借券賣出股數 有價證券借貸 有價證券借貸交易查詢 統計資料 上櫃股票
-      統計 上櫃公司市值、本益比、殖利率、投資報酬率一覽表 個股本益比、殖利率、股價淨值比 獲利及股利分派情形 櫃買市場統計報表 常用資訊 資訊購買 開休市日期表 投資人個人資料查詢 向本中心申請上櫃公司 回首頁 常見問題 聯絡我們 相關網站 使用條款 隱私權保護說明 個人資料管理政策聲明 資訊安全政策 營運持續政策 FB粉絲頁 IG YouTube Linkedin 證券櫃檯買賣中心 版權所有©199
-      4- 2024 10084台北市中正區羅斯福路二段100號15樓 總機:(02)2369-9555 投資人服務及投資詐騙檢舉專線:(02)2796-3788
-
-   ══ 原文：隱私權保護說明　（命中：文字:隱私／網址:privacy）
-      （1,426 字，⭐ 逐字，⛔ 不是我的摘要）
-      隱私權保護說明 - 證券櫃檯買賣中心 跳至主要內容 ::: EN 日本語 網站導覽 搜尋 證券櫃檯買賣中心 EN 日本語 網站導覽 搜尋 隱私權保護說明 親愛的朋友，感謝您蒞臨「櫃檯買賣中心網站」，您個人的隱私權，本中心絕對尊重並予以保護。為了幫助您瞭解「櫃檯買賣中心網站」如何蒐集、應用及保護您的個人資訊，請務必詳細閱讀以下資訊： 適用範圍 以下的隱私權保護政策適用於您在「櫃檯買賣中心網站」活動時
-      ，所涉及的個人資料蒐集、運用與保護，但不適用於經由「櫃檯買賣中心網站」連結至其他網站。當您由「櫃檯買賣中心網站」連結至其他網站進行活動時，這些網站有其個別的隱私權保護政策，其資料處理措施不適用櫃檯買賣中心隱私權保護說明，本網站不負任何連帶責任。 關於個人資料之蒐集 「櫃檯買賣中心網站」並不會對於單純的瀏覽及檔案下載之行為，蒐集任何有關個人身份資料，而您瀏覽網站網頁或使用網站上查詢服務功能時，由伺服
-      器會自行產生的相關日誌(LOG)紀錄，如上網設備的IP位址、連結網站時間、瀏覽器版本、瀏覽或使用的網頁資料等；其目的在於確認您的身分，以便於提供服務、或進行統計分析，進而提昇網站的使用效能，作為日後網站改進的參考。惟在以下所述狀況，視需要請您提供相關資料： 聯絡我們 如果您使用網站上「聯絡我們」意見交流信箱，以電子郵件方式與我們聯繫時，我們需要您提供姓名及電子郵件地址，作為回覆依據。 訂閱電子報 
-      當您訂閱我們的電子報時，我們需要您登錄電子郵件信箱地址，以便定期發送電子報訊息。 線上報名 當您有意願參加本中心所舉辦的教育宣導說明會時，我們需要您提供姓名、電話、所屬單位、電子郵件，以作為受理報名的依據。 關於個人資料之運用 本中心所取得關於您的個人資料，除事先經您本人同意或依照相關法律規定，本中心不會將這些個人資料提供給任何第三人，或移作其他目的使用。 資料安全保護措施 本中心採嚴格措施保護資
-      料安全，除運用防火牆等技術防止非法入侵、破壞或竊取網站資料，並基於網際網路資料傳輸具有可能之風險，本中心網站之部分系統會使用身份確認及加密保護的標準保全機制，以保護該資料存取與傳輸之安全性。 隱私權保護及個人資料管理政策之修訂 由於科技發展的迅速，本中心將會視需要修改網站上所提供的隱私權保護及個人資料管理政策說明，以落實並保障您隱私權益及網路使用安全。如有任何意見或建議，歡迎聯絡我們，本中心將竭誠
-      為您服務。 ::: 常用交易資訊 櫃買指數歷史資料 上櫃個股歷史行情 興櫃個股歷史行情 融資融券餘額表 融券借券賣出餘額 平盤下得融(借)券賣出之證券名單 三大法人買賣金額彙總表 投信買賣超彙總表 外資及陸資買賣超彙總表 當日可借券賣出股數 有價證券借貸 有價證券借貸交易查詢 統計資料 上櫃股票統計 上櫃公司市值、本益比、殖利率、投資報酬率一覽表 個股本益比、殖利率、股價淨值比 獲利及股利分派情形
-       櫃買市場統計報表 常用資訊 資訊購買 開休市日期表 投資人個人資料查詢 向本中心申請上櫃公司 回首頁 常見問題 聯絡我們 相關網站 使用條款 隱私權保護說明 個人資料管理政策聲明 資訊安全政策 營運持續政策 FB粉絲頁 IG YouTube Linkedin 證券櫃檯買賣中心 版權所有©1994- 2024 10084台北市中正區羅斯福路二段100號15樓 總機:(02)2369-9555 投資
-      人服務及投資詐騙檢舉專線:(02)2796-3788
-
-   ══ 原文：個人資料管理政策聲明　（命中：文字:聲明／文字:政策）
-      ⛔ **這是二進位檔**（網址尾巴是二進位檔）⇒ 本節**不解析**，⚠ 要看內容請直接開上面那個網址。
-      （⭐ 這一行存在的理由：probe 136 把 4 份 PDF 的二進位當成「條款原文」寫進輸出檔）
-
-   ══ 原文：資訊安全政策　（命中：文字:政策）
-      ⛔ **這是二進位檔**（網址尾巴是二進位檔）⇒ 本節**不解析**，⚠ 要看內容請直接開上面那個網址。
-      （⭐ 這一行存在的理由：probe 136 把 4 份 PDF 的二進位當成「條款原文」寫進輸出檔）
-
-   ══ 原文：營運持續政策　（命中：文字:政策）
-      ⛔ **這是二進位檔**（網址尾巴是二進位檔）⇒ 本節**不解析**，⚠ 要看內容請直接開上面那個網址。
-      （⭐ 這一行存在的理由：probe 136 把 4 份 PDF 的二進位當成「條款原文」寫進輸出檔）
-      ⏱ terms：158.3 秒（此時累計 404／690 秒）
+      ⏱ terms：120.0 秒（此時累計 564／690 秒）
 
 ══ ⏱ 逐案例耗時（⭐ 這一段是為了決定「該加預算還是該拆」）══
-    158.3 秒  terms
-    122.3 秒  ezsearch
-     26.3 秒  ky_revenue
-     25.6 秒  bridge ajax_t21sc03
-     19.0 秒  openapi D2 https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap04_O
-     10.5 秒  xhr_hunt t05st01
-      9.5 秒  survivor_fs
-      5.7 秒  bridge ajax_t163sb04
-      5.5 秒  survivor
-      4.1 秒  bridge ajax_t05st01（sdate/edate 區間）
-      3.8 秒  bridge t05st01
-      3.4 秒  bridge ajax_t05st01（帶代號）
-      3.1 秒  bridge ajax_t05st01（無代號）
-      1.9 秒  datagov_d2
-      1.8 秒  openapi t187ap05_L
-      1.4 秒  revenue_hist_columns
-      1.2 秒  openapi D2 https://openapi.twse.com.tw/v1/opendata/t187ap04_L
-      1.1 秒  openapi t187ap05_O
-   ── 合計 404 秒／內層預算 690 秒
+    156.5 秒  ezsearch
+    120.0 秒  terms
+    108.4 秒  xhr_hunt t05st01
+     38.8 秒  openapi D2 https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap04_O
+     33.4 秒  survivor_fs
+     24.0 秒  bridge ajax_t21sc03
+     22.4 秒  bridge ajax_t05st01（無代號）
+     12.2 秒  survivor
+     10.4 秒  bridge ajax_t163sb04
+      9.1 秒  ky_revenue
+      7.5 秒  bridge t05st01
+      4.4 秒  bridge ajax_t05st01（sdate/edate 區間）
+      4.1 秒  bridge ajax_t05st01（帶代號）
+      3.9 秒  revenue_hist_columns
+      3.5 秒  datagov_d2
+      2.5 秒  openapi t187ap05_L
+      1.6 秒  openapi D2 https://openapi.twse.com.tw/v1/opendata/t187ap04_L
+      1.3 秒  openapi t187ap05_O
+   ── 合計 564 秒／內層預算 690 秒
 
 ✅ 所有案例都在內層預算內跑完（⇒ 預算目前夠用）
