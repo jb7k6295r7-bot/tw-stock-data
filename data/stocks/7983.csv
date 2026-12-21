@@ -1,2 +1,3 @@
 date,stock_id,name,market,open,high,low,close,volume,amount,change,limit,shares,transactions,price_basis,last_price,valid_bar
 2026-12-18,7983,欣亞,emerging,,96,59,67.98,417428,28376755,,,,,均價/額推算,80.8,1
+2026-12-21,7983,欣亞,emerging,,78.6,66,72.67,105912,7696625,4.69,,,,均價/額推算,73.1,1
