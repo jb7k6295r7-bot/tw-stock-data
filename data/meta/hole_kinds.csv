@@ -623,6 +623,7 @@ stock_id,name,market,prev_date,date,missing_trading_days,rows_in_hole,notrade_in
 5259,奕智博,twse,2019-04-03,2019-07-15,68,0,0,0,uncovered
 5276,達輝-KY,tpex,2018-12-13,2018-12-25,8,8,8,0,notrade
 5276,達輝-KY,tpex,2021-09-06,2021-09-22,9,9,9,0,notrade
+5345,馥鴻,tpex,2026-12-10,2026-12-21,6,6,6,0,notrade
 5348,正能量智能,tpex,2015-08-25,2015-09-03,6,6,6,0,notrade
 5348,正能量智能,tpex,2015-10-08,2015-10-20,6,6,6,0,notrade
 5348,正能量智能,tpex,2015-10-20,2015-10-29,6,6,6,0,notrade
