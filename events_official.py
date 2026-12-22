@@ -373,16 +373,11 @@ def divdetail(a, today):
 
 
 def probe(sleep):
-    for u in (TW + "dayTrading/TWTB4U?date=20261221&selectType=All&response=json",
-              TW + "dayTrading/TWTB4U?date=20150105&selectType=All&response=json",
-              TW + "dayTrading/TWTB4U?date=20140102&selectType=All&response=json",
-              TW + "afterTrading/TWTB4U?date=20261221&selectType=All&response=json",
-              "https://www.twse.com.tw/exchangeReport/TWTB4U?response=json&date=20261221&selectType=All",
-              TW + "marginTrading/BFI84U2?startDate=20250101&endDate=20250630&response=json",
-              TW + "marginTrading/BFI84U2?startDate=20101108&endDate=20261231&response=json",
-              TW + "exRight/TWT49UDetail?STK_NO=1229&T1=20250724&response=json",
-              TW + "exRight/TWT49UDetail?STK_NO=2311&T1=20160801&response=json",
-              TW + "exRight/TWT49U?startDate=20250724&endDate=20250724&response=json"):
+    # 2026-12-22：BFI84U2 自稱下限 2010-11-08，而整年問 2010～2014 全是 0 列、2015 從 03-12 才有 ⇒ 看原始回應
+    q = TW + "marginTrading/BFI84U2?startDate={}&endDate={}&response=json"
+    for u in (q.format("20101101", "20101130"), q.format("20101108", "20101231"), q.format("20120401", "20120430"),
+              q.format("20140401", "20140430"), q.format("20140101", "20141231"), q.format("20150101", "20150331"),
+              TW + "marginTrading/BFI84U2?startDate=20140401&endDate=20140430&stockNo=2330&response=json"):
         try:
             s = get(u, sleep=0)
         except Exception as ex:  # noqa: BLE001
