@@ -80,7 +80,8 @@ def scan_feed(d, floor=NF.FLOOR):
     #   （2026-09-14 誤報：fulldelivery 常態 ~20 列，兩天 21 列被判成塌掉）。
     _lv = [v for v in rows if v is not None]
     level = statistics.median(_lv) if _lv else 0
-    bad, stat = [], {"天數": len(days), "疑似殘缺": 0, "週六（另計）": 0, "沒判": 0}
+    bad, stat = [], {"天數": len(days), "疑似殘缺": 0, "週六（另計）": 0,
+                 "階梯上升前（另計）": 0, "沒判": 0}
     for i, day in enumerate(days):
         n = rows[i]
         if n is None:
@@ -95,6 +96,13 @@ def scan_feed(d, floor=NF.FLOOR):
             continue
         if is_saturday(day):
             stat["週六（另計）"] += 1
+            continue
+        # ⭐ 階梯上升的前一天：跟**它左邊**一樣多，是右邊制度放寬變多了，⛔ 不是它塌掉
+        #   （2026-12-23 誤報：當沖標的 2015-06-01 上櫃 49 ⇒ 153、2016-02-01 上市 261 ⇒ 836）。
+        #   ⚠ 只放「不比左邊少」的；連續塌掉的第一天左邊是高的 ⇒ 照樣抓得到。
+        left = [v for v in rows[max(0, i - 3):i] if v is not None]
+        if len(left) == 3 and not n < statistics.median(left) * floor:
+            stat["階梯上升前（另計）"] += 1
             continue
         stat["疑似殘缺"] += 1
         bad.append({"feed": os.path.basename(d), "date": day, "rows": str(n),
@@ -127,9 +135,10 @@ def main():
             continue
         checked.append(name)
         allbad += bad
-        if bad or st["週六（另計）"]:
+        if bad or st["週六（另計）"] or st["階梯上升前（另計）"]:
             rl.info(name, f"{st['天數']} 天｜⛔ 疑似殘缺 {st['疑似殘缺']}"
-                          f"｜週六另計 {st['週六（另計）']}")
+                          f"｜週六另計 {st['週六（另計）']}"
+                          f"｜階梯上升前另計 {st['階梯上升前（另計）']}")
 
     rl.info("有判的 feed", f"{len(checked)} 支：{'、'.join(checked)}")
     # ⛔ 這一行要寫成不會被讀成「驗過了」的樣子

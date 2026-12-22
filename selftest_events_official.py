@@ -94,6 +94,7 @@ ck("明細：別檔的 ⇒ 丟；無資料 ⇒ None", raises(E.parse_detail, DD,
 DP = {"stat": "ok", "fields": ["股票代號", "股票名稱", "(每股配發現金股利)除息", "(增資配股) 除權", "F. 按特別股股東持股比例每千股無償配股", "G. 按特別股股東持股比例每千股有償認股", "每股認購金額"],
       "data": [["2002A ", "中鋼特", "1.4 元／股", "", "43 股", "0 股", "0 元／股"]]}
 ck("明細：特別股版面（現增總股數官方沒有 ⇒ 空白，⛔ 不是 0）", E.parse_detail(DP, "2002A") == ("中鋼特", "1.4", "43", "", "0", "0"))
+ck("明細：換股權利證書（2352Y 的真實欄位）⇒ None，不算失敗", E.parse_detail({"stat": "OK", "fields": ["股票代號", "股票名稱", "債券換股權利證書增資除權", "H. 持有人每千股補發", "I. 持有人現金持股"], "data": [["2352Y", "x", "", "", ""]]}, "2352Y") is None)
 with tempfile.TemporaryDirectory() as T:
     E.META, E.ROOT = os.path.join(T, "data", "meta"), T
     os.makedirs(os.path.join(T, "data", "universe", "exright"))
