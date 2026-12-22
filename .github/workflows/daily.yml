@@ -503,6 +503,33 @@ jobs:
           done
           exit $RC
 
+      # ⭐ 現股當沖逐檔＋公司事件明細（2026-12-22 新增；回測線 1129-2017 的 S68／S69／S71／S86）
+      #   當沖：官方 T+1、T+2 會更正 ⇒ 最近 7 天每趟 --force 重抓；再 --limit 20 補洞（整段歷史由 feeds.yml 補）
+      #   事件：營收申報時點（只留最後一次申報 ⇒ 每天收才留得住第一次）、股利分項、停券最後回補日
+      - name: 現股當沖（上市＋上櫃）
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 10
+        run: |
+          python selftest_daytrade.py
+          DAY=$(python -c "import json;print(json.load(open('data/latest/_manifest.json'))['target_trading_day'])")
+          WK=$(python -c "import datetime as d,sys;print((d.date.fromisoformat(sys.argv[1])-d.timedelta(days=7)).isoformat())" "$DAY")
+          RC=0
+          for f in daytrade otcdaytrade; do
+            python feeds.py --run --feed "$f" --start "$WK" --end "$DAY" --force --sleep 2 || RC=1
+          done
+          for f in daytrade otcdaytrade; do
+            python feeds.py --run --feed "$f" --start 2015-01-01 --end "$DAY" --limit 20 --sleep 2 || RC=1
+          done
+          exit $RC
+
+      - name: 公司事件明細（營收申報時點／股利分項／停券）
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 10
+        run: |
+          python selftest_events_official.py && python events_official.py --sleep 2
+
       # ⭐⭐ 借券賣出（SBL）。K線線 2026-09-10 15:45 列**第一優先**：
       #   借券賣出是融券的 **77.5 倍**，而融券只佔空方的 **1.4%**
       #   ⇒ 「券資比低 ＝ 空方壓力小」是拿那 1.4% 對整體下結論，
