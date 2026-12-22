@@ -45,6 +45,7 @@ jobs:
 
       - name: 抓
         run: |
+          python selftest_events_official.py
           S="${{ inputs.start }}"
           if [ -n "$S" ]; then python events_official.py --what "${{ inputs.what }}" --start "$S" --sleep 3; else python events_official.py --what "${{ inputs.what }}" --sleep 3; fi
 

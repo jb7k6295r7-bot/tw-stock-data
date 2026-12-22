@@ -1677,6 +1677,44 @@ def parse_otcpricelimit(d, day, known=None):
     return out, note
 
 
+DT_FIELDS = ["證券代號", "暫停現股賣出後現款買進當沖註記", "當日沖銷交易成交股數",
+             "當日沖銷交易買進成交金額", "當日沖銷交易賣出成交金額"]
+
+
+def parse_daytrade(d, day, known=None):
+    """現股當沖逐檔統計（上市 TWTB4U、上櫃 intraday/stat 同一種表）⇒ date,stock_id,flag,shares,buy_amt,sell_amt。
+
+    ⭐ 官方同一個回應的第一張是全市場合計 ⇒ 逐檔加總必須等於它（股數、買進、賣出三個都比），不等就整天不收。
+    ⚠ 只列【當天可以當沖的標的】：不在表上＝不是標的（⛔ 不是 0）；在表上 0 股＝是標的、沒人當沖。
+    ⚠ flag 照存官方原字（全形 `＊`＝暫停先賣後買；`Ｙ` 之類也照存），空白＝沒有暫停。
+    ⚠ 官方在 T+1、T+2 會更正 ⇒ daily 每趟重抓最近 7 天。
+    """
+    tabs = B._tables(d)
+    t = next((x for x in tabs if all(_exact(_fieldmap(x), n) is not None for n in DT_FIELDS)), None)
+    if t is None:
+        return [], f"找不到逐檔表（共 {len(tabs)} 張：{[_fieldmap(x) for x in tabs]}）"
+    tday = _roc_date(t.get("date", "")) if t.get("date") else ""
+    if tday and tday != day:
+        return [], f"⛔ 表內日期 {t.get('date')} ≠ 要的 {day}"
+    rows = t.get("data") or []
+    tot = str(t.get("totalCount", "")).strip()
+    if tot.isdigit() and int(tot) != len(rows):
+        return [], f"⛔ 官方 totalCount={tot} 但 data 只有 {len(rows)} 列（截斷？）"
+    ix = [_exact(_fieldmap(t), n) for n in DT_FIELDS]
+    out = [[day, str(r[ix[0]]).strip(), str(r[ix[1]]).strip()] + [_blank_num(r[i]) for i in ix[2:]] for r in rows]
+    s = next((x for x in tabs if _exact(_fieldmap(x), "當日沖銷交易總成交股數") is not None and x.get("data")), None)
+    if s is None:
+        return [], "找不到全市場合計那張表"
+    sf = _fieldmap(s)
+    for k, n in enumerate(("當日沖銷交易總成交股數", "當日沖銷交易總買進成交金額", "當日沖銷交易總賣出成交金額")):
+        i = _exact(sf, n)
+        want = _blank_num(s["data"][0][i]) if i is not None else ""
+        got = sum(int(float(r[3 + k] or 0)) for r in out)
+        if want == "" or int(float(want)) != got:
+            return [], f"⛔ {n}：官方合計 {want}、逐檔加總 {got}"
+    return out, f"{len(out)} 列（合計三項相符）"
+
+
 def _twse(path, day, extra=""):
     return f"https://www.twse.com.tw/rwd/zh/{path}?date={day.replace('-', '')}{extra}&response=json"
 
@@ -2177,6 +2215,28 @@ FEEDS = {
                    "｜⭐ 除權息：d−1 那一列對官方 exDailyQ 除權息漲跌停 105／105 全同（含現增 3 筆）"
                    "｜停止買賣中的個股 d−1 沒有那一列 ⇒ 復牌首日查無（⛔ 不是錯值）"
                    "｜⭐ 歷史下限 2007-07-02（2007-06-29 回 stat=ok、0 列＝**靜默**）"),
+    },
+    # ⭐ 2026-12-22 現股當沖逐檔（回測線 1129-2017 的 S68「當沖比率」）
+    "daytrade": {
+        "dir": "daytrade",
+        "header": ["date", "stock_id", "flag", "shares", "buy_amt", "sell_amt"],
+        "parse": parse_daytrade,
+        "known": False,
+        "empty_is_fail": True,
+        "urls": lambda day: [_twse("dayTrading/TWTB4U", day, "&selectType=All")],
+        "status": ("本線 2026-12-22 雲端實測：20261221 ⇒ 1,257 檔、20150105 ⇒ 150 檔；兩張表（合計、逐檔）"
+                   "｜⭐ 回溯下限 103-01-06（端點自己講，越界大聲拒絕）"),
+    },
+    "otcdaytrade": {
+        "dir": "otcdaytrade",
+        "header": ["date", "stock_id", "flag", "shares", "buy_amt", "sell_amt"],
+        "parse": parse_daytrade,
+        "known": False,
+        "empty_is_fail": True,
+        "urls": lambda day: [_tpex("intraday/stat", day, "&type=Daily&id=")],
+        "status": ("本線 2026-12-22 實測：2015-01-05 ⇒ 50 檔、2018-05-10 ⇒ 579、2023-03-15 ⇒ 710、2026-12-22 ⇒ 858；"
+                   "逐檔加總＝官方合計（四天皆差 0）｜⚠ 2014 年欄位順序不同（買進金額在股數前）⇒ 一律用欄名取"
+                   "｜非交易日 ⇒ 0 列"),
     },
 }
 
