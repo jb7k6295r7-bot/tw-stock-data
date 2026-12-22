@@ -1,0 +1,54 @@
+name: 公司事件官方明細（營收申報時點／股利分項／停券）
+
+# 回測線 1129-2017。每日的更新在 daily.yml；這一支是探針與歷史回補。
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: "probe 只印形狀｜可逗號分隔：shorthalt,revfiled,dividend,divdetail"
+        default: "probe"
+      start:
+        description: "起點（空＝只更新最近；回補：revfiled 2013-01、dividend 2005-01、divdetail 2010-01、shorthalt 2010-11）"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: events-official
+  cancel-in-progress: false
+
+jobs:
+  events:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 驗 workflow 自己（每一段 shell 的語法，零相依）
+        run: python selftest_workflows.py
+
+      - name: 掃有沒有第二份實作（零相依）
+        run: python selftest_no_dup.py
+
+      - name: 掃有沒有程式會刪掉被追蹤的 data/ 檔（零相依）
+        run: python selftest_no_data_delete.py
+
+      - name: 把程式同步到 main（趁 checkout 還新）
+        run: bash sync_code.sh
+
+      - name: 抓
+        run: |
+          S="${{ inputs.start }}"
+          if [ -n "$S" ]; then python events_official.py --what "${{ inputs.what }}" --start "$S" --sleep 3; else python events_official.py --what "${{ inputs.what }}" --sleep 3; fi
+
+      - name: Commit 回 repo
+        if: always()
+        run: |
+          bash push_data.sh "events_official: ${{ inputs.what }} $(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M') 台北"
