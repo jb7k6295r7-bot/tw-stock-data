@@ -1,4 +1,4 @@
-# ⏱ 這一趟：2026-12-23T01:51:52+08:00（台北）｜ref claude/financial-market-analysis-mmm5kf｜Actions｜run 51125789943
+# ⏱ 這一趟：2026-12-23T06:00:00+08:00（台北）｜ref claude/financial-market-analysis-mmm5kf｜Actions｜run 51179020883
 # tpex_probe.py 的輸出。這是端點目錄，不是資料。
 # 來源：https://www.tpex.org.tw/openapi/swagger.json
 
@@ -340,7 +340,7 @@
        data-start='20190909'
      像「路徑＋查詢字串」的（2 個，逐字）：
        //fonts.googleapis.com/css2?family=Noto
-       /cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6e0f843cb39d3d7
+       /cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6e264a78a7a8bdc
      （抓不到 API 路徑——頁面可能是 JS 動態組的，下一輪要看它載入的 .js）
      載入的 js（下一輪要看的）：['/rsrc/asset/js/global.js', '/rsrc/asset/js/gsap.min.js', '/rsrc/asset/js/jquery-3.7.1.min.js', '/rsrc/asset/js/jquery.cookie.min.js', '/rsrc/asset/js/jquery.mousewheel.min.js', '/rsrc/asset/js/jquery.session.js', '/rsrc/asset/js/jquery.simplePagination.js', '/rsrc/js/ie.js']
        出現「恢復買賣」5 次
@@ -358,7 +358,7 @@
        data-format='print'
      像「路徑＋查詢字串」的（2 個，逐字）：
        //fonts.googleapis.com/css2?family=Noto
-       /cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6e0f844e97d2847
+       /cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6e264a959f13cdb
      （抓不到 API 路徑——頁面可能是 JS 動態組的，下一輪要看它載入的 .js）
      載入的 js（下一輪要看的）：['/rsrc/asset/js/global.js', '/rsrc/asset/js/gsap.min.js', '/rsrc/asset/js/jquery-3.7.1.min.js', '/rsrc/asset/js/jquery.cookie.min.js', '/rsrc/asset/js/jquery.mousewheel.min.js', '/rsrc/asset/js/jquery.session.js', '/rsrc/asset/js/jquery.simplePagination.js', '/rsrc/js/ie.js']
        出現「面額」8 次
@@ -371,7 +371,7 @@
      `data-*` 屬性 0 種：
      像「路徑＋查詢字串」的（2 個，逐字）：
        //fonts.googleapis.com/css2?family=Noto
-       /cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6e0f8465bfa6cd4
+       /cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6e264adeaf4ad08
      （抓不到 API 路徑——頁面可能是 JS 動態組的，下一輪要看它載入的 .js）
      載入的 js（下一輪要看的）：['/rsrc/asset/js/global.js', '/rsrc/asset/js/gsap.min.js', '/rsrc/asset/js/jquery-3.7.1.min.js', '/rsrc/asset/js/jquery.cookie.min.js', '/rsrc/asset/js/jquery.mousewheel.min.js', '/rsrc/asset/js/jquery.session.js', '/rsrc/asset/js/jquery.simplePagination.js', '/rsrc/js/ie.js']
        出現「面額」12 次
