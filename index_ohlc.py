@@ -8,6 +8,8 @@
   twse ⇒ data/history/market_index_ohlc.csv｜TWSE `rwd/zh/TAIEX/MI_5MINS_HIST?date=YYYYMM01`（一發一個月）
   tpex ⇒ data/history/otc_index_ohlc.csv  ｜TPEx `www/zh-tw/indexInfo/inx?date=YYYY/MM/01`（一發一個月）
 欄：date, open, high, low, close（指數點數，去千分位）。⛔ 另開檔，不改 market_index.csv／otc_index.csv 的欄（讀者多）。
+⭐ 回補可續跑：較早的月份（上個月之前）已經齊的就不再問（要重抓加 --force）；某個月三次都失敗 ⇒ 跳過、其他月照寫、結束碼 1，再派一次補洞。
+  （2026-12-22 第一次回補：櫃買 2018-12 連三次 HTTP 525 ⇒ 前面 140 個月全白抓）
 ⛔ 合併寫入：既有列只會被同日新值取代，⛔ 不刪列。
 ⛔ 驗收：抓到的月份，交易日要與同一市場的收盤檔（market_index／otc_index）相同 ⇒ 不同就結束碼 1、不寫檔。
   收盤不同、或高低不包住開收 ⇒ 只印出來（官方原值照存，⛔ 不自己改）。
@@ -95,14 +97,32 @@ def read(path):
         return list(csv.DictReader(f))
 
 
-def run(src, start, end, sleep, dry):
+def prev_month(today):
+    return (today.replace(day=1) - datetime.timedelta(days=1)).strftime("%Y-%m")
+
+
+def tpe_today():
+    return datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).date()
+
+
+def run(src, start, end, sleep, dry, force=False):
     s = SRC[src]
     out = os.path.join(H, s["out"])
     px = {r["date"]: r["close"] for r in read(os.path.join(H, s["px"])) if r["close"]}
     new = {r["date"]: tuple(r[k] for k in HEADER) for r in read(out)}
     n0, bad, cl, odd, chg, n = len(new), [], [], [], [], 0
+    miss, skip, recent = [], 0, prev_month(tpe_today())
     for ym in months(max(start, s["first"]), end):
-        rows = fetch_month(src, ym, sleep)
+        want = {d for d in px if d[:7] == ym}
+        if not force and ym < recent and want and want <= set(new):
+            skip += 1
+            continue
+        try:
+            rows = fetch_month(src, ym, sleep)
+        except Exception as ex:  # noqa: BLE001
+            print(f"  ⛔ {ex}", flush=True)
+            miss.append(ym)
+            continue
         n += 1
         a, b, c = check(rows, px, ym)
         if a:
@@ -113,7 +133,7 @@ def run(src, start, end, sleep, dry):
             if r[0] in new and new[r[0]] != r:
                 chg.append((new[r[0]], r))
             new[r[0]] = r
-    print(f"[{src}] 抓 {n} 個月；{n0} ⇒ {len(new)} 列；值有變 {len(chg)} {chg[:3]}｜"
+    print(f"[{src}] 抓 {n} 個月、已齊略過 {skip}、沒抓到 {len(miss)} {miss[:12]}；{n0} ⇒ {len(new)} 列；值有變 {len(chg)} {chg[:3]}｜"
           f"收盤與 {s['px']} 不同 {len(cl)} {cl[:5]}｜高低不包住開收 {len(odd)} {odd[:5]}", flush=True)
     if bad:
         print(f"⛔ [{src}] 交易日與 {s['px']} 不同，不寫檔：{len(bad)} 個月 {bad[:10]}")
@@ -127,23 +147,24 @@ def run(src, start, end, sleep, dry):
         w.writerow(HEADER)
         w.writerows(new[d] for d in sorted(new))
     print(f"⭐ 寫入 {s['out']}：{min(new)}～{max(new)}，{len(new)} 列")
-    return 0
+    return 1 if miss else 0
 
 
 def main():
-    today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).date()
-    prev = (today.replace(day=1) - datetime.timedelta(days=1)).strftime("%Y-%m")
+    today = tpe_today()
+    prev = prev_month(today)
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", choices=sorted(SRC))
     ap.add_argument("--start", default=prev)
     ap.add_argument("--end", default=today.strftime("%Y-%m"))
     ap.add_argument("--sleep", type=float, default=4)
     ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--force", action="store_true", help="較早的月份已齊也重抓")
     a = ap.parse_args()
     rc = 0
     for src in ([a.only] if a.only else ["twse", "tpex"]):
         try:
-            rc |= run(src, a.start, a.end, a.sleep, a.dry)
+            rc |= run(src, a.start, a.end, a.sleep, a.dry, a.force)
         except Exception as ex:  # noqa: BLE001  ⛔ 一邊掛掉不賠掉另一邊
             print(f"⛔ [{src}] {ex}")
             rc = 1
