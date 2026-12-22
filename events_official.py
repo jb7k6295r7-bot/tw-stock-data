@@ -24,6 +24,8 @@
 """
 import argparse, csv, datetime, glob, html, io, json, os, re, sys, time, urllib.parse, urllib.request
 
+import backfill as B
+
 ROOT = os.path.dirname(os.path.abspath(__file__))
 META = os.path.join(ROOT, "data", "meta")
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"}
@@ -224,7 +226,7 @@ DATES = {"record_date", "ex_right_date", "ex_div_date", "pay_date", "ann_date"}
 
 
 def parse_mops_div(m, s, y):
-    txt = lambda x: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", x))).strip()
+    txt = lambda x: re.sub(r"\s+", " ", html.unescape(B.visible_text(x, ""))).strip()
     td, th = [], []
     for r in re.findall(r"(?is)<tr[^>]*>(.*?)</tr>", s):
         c = [txt(x) for x in re.findall(r"(?is)<td[^>]*>(.*?)</td>", r)]
@@ -342,8 +344,8 @@ def divdetail(a, today):
     n0, have = len(rows), {r[:2] for r in rows}
     lo = a.start or (today - datetime.timedelta(days=60)).isoformat()
     ev = {(d, s): (k, v) for d, s, k, v in exright_events() if (d, s) not in have and d <= today.isoformat()}
-    rows += [(d, s, "", k, v, "", "", "", "", v, "TWT49U") for (d, s), (k, v) in ev.items() if k == "息"]
-    ask = sorted(x for x, (k, _) in ev.items() if k in ("權", "權息") and x[0] >= lo)
+    rows += [(d, s, "", k, v, "", "", "", "", v, "TWT49U") for (d, s), (k, v) in ev.items() if "權" not in k]  # ⚠ kind 一律用包含比對（全庫規矩）
+    ask = sorted(x for x, (k, _) in ev.items() if "權" in k and x[0] >= lo)
     print(f"[除權明細] 已有 {n0} 列；「息」直接帶 {len(rows) - n0} 列；要問 {len(ask)} 筆", flush=True)
     bad, none = 0, []
     for i, (d, s) in enumerate(ask, 1):
