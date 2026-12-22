@@ -48,5 +48,19 @@ with tempfile.TemporaryDirectory() as d:
     X.fetch_month = lambda s, ym, sl: R[:1]
     b = open(p).read()
     ck("交易日不符 ⇒ 結束碼 1、檔案不動", X.run("twse", "2026-12", "2026-12", 0, False) == 1 and open(p).read() == b)
+    # 續跑：已齊的舊月不問、失敗的月跳過而其他月照寫、結束碼 1
+    open(os.path.join(d, "market_index.csv"), "w").write("date,close\n2020-01-02,2\n2020-02-03,2\n2020-03-02,2\n")
+    open(p, "w").write("date,open,high,low,close\n2020-01-02,1,2,1,2\n")
+    asked = []
+
+    def fake(s, ym, sl):
+        asked.append(ym)
+        if ym == "2020-02":
+            raise RuntimeError("525")
+        return [(ym + "-02", "1", "2", "1", "2")]
+    X.fetch_month = fake
+    ck("某月失敗 ⇒ 其他月照寫、結束碼 1", X.run("twse", "2020-01", "2020-03", 0, False) == 1 and [r["date"] for r in X.read(p)] == ["2020-01-02", "2020-03-02"])
+    ck("已齊的舊月不再問", asked == ["2020-02", "2020-03"])
+    ck("--force 全部重問", X.run("twse", "2020-01", "2020-03", 0, False, True) == 1 and asked[2:] == ["2020-01", "2020-02", "2020-03"])
 print("❌ %d 項沒過：%s" % (len(BAD), BAD) if BAD else "全部通過")
 sys.exit(1 if BAD else 0)
