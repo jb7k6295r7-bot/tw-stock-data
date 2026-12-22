@@ -1,4 +1,4 @@
-# ⏱ 這一趟：2026-12-11T16:20:23+08:00（台北）｜ref claude/financial-market-analysis-mmm5kf｜Actions｜run 48740529238
+# ⏱ 這一趟：2026-12-22T12:55:03+08:00（台北）｜ref claude/financial-market-analysis-mmm5kf｜Actions｜run 50971981050
 # 下市清單／變更交易 端點探針
 # ⛔ 只測不寫資料。開發容器對交易所一律 403（我方閘道）——看 Actions 的結果
 # ⚠ 這兩支的頂層形狀可能是**第三種**（`status`+頂層 `data`，沒有 `fields`）
@@ -12,19 +12,19 @@
      ── maxYear：2026
      ── minYear：2001
      ── status：ok
-     ── total：266
-   ⭐ total=266｜解析出的列數=266　✓ 一致
+     ── total：267
+   ⭐ total=267｜解析出的列數=267　✓ 一致
    頂層 `fields`：['終止上市日期', '公司名稱', '上市編號']
-   ⭐ 頂層 `data`：266 列（第一列的型別 list）
+   ⭐ 頂層 `data`：267 列（第一列的型別 list）
+     樣本：["115/12/21", "台揚", "2314"]
      樣本：["115/11/18", "永冠-KY", "1589"]
      樣本：["115/09/01", "三商壽", "2867"]
-     樣本：["115/06/23", "森崴能源", "6806"]
    `_tables()` 認出 1 張表
      欄位（3）：['終止上市日期', '公司名稱', '上市編號']
-     列數：266
+     列數：267
+       樣本：["115/12/21", "台揚", "2314"]
        樣本：["115/11/18", "永冠-KY", "1589"]
        樣本：["115/09/01", "三商壽", "2867"]
-       樣本：["115/06/23", "森崴能源", "6806"]
 
 ── ⚠ 同上，帶 yy=115（情報分析線說這個參數被無視 ⇒ 驗它）
    https://www.twse.com.tw/rwd/zh/company/suspendListing?yy=115&response=json
@@ -34,19 +34,19 @@
      ── maxYear：2026
      ── minYear：2001
      ── status：ok
-     ── total：266
-   ⭐ total=266｜解析出的列數=266　✓ 一致
+     ── total：267
+   ⭐ total=267｜解析出的列數=267　✓ 一致
    頂層 `fields`：['終止上市日期', '公司名稱', '上市編號']
-   ⭐ 頂層 `data`：266 列（第一列的型別 list）
+   ⭐ 頂層 `data`：267 列（第一列的型別 list）
+     樣本：["115/12/21", "台揚", "2314"]
      樣本：["115/11/18", "永冠-KY", "1589"]
      樣本：["115/09/01", "三商壽", "2867"]
-     樣本：["115/06/23", "森崴能源", "6806"]
    `_tables()` 認出 1 張表
      欄位（3）：['終止上市日期', '公司名稱', '上市編號']
-     列數：266
+     列數：267
+       樣本：["115/12/21", "台揚", "2314"]
        樣本：["115/11/18", "永冠-KY", "1589"]
        樣本：["115/09/01", "三商壽", "2867"]
-       樣本：["115/06/23", "森崴能源", "6806"]
 
 ── 變更交易 fullDelivery/TWT85U（20150105）
    https://www.twse.com.tw/rwd/zh/fullDelivery/TWT85U?date=20150105&response=json
@@ -139,19 +139,19 @@
    https://www.twse.com.tw/rwd/zh/violation/change?response=json
    頂層鍵 ['data', 'fields', 'groups', 'stat', 'title', 'total']
    ⭐ 平常被丟掉的鍵：['groups', 'stat', 'total']
-     ── title：115年12月11日 變更交易及併採行分盤集合競價交易
+     ── title：115年12月22日 變更交易及併採行分盤集合競價交易
      ── groups：[{"span": 2, "title": ""}, {"span": 3, "title": "變更交易"}, {"span": 3, "title": "併採行分盤"}]
      ── stat：ok
-     ── total：15
-   ⭐ total=15｜解析出的列數=15　✓ 一致
+     ── total：13
+   ⭐ total=13｜解析出的列數=13　✓ 一致
    頂層 `fields`：['證券代號', '證券名稱', '違反營業細則條款', '變更交易原因', '變更交易開始日', '違反營業細則條款', '併採行分盤交易原因', '併採行分盤交易開始日']
-   ⭐ 頂層 `data`：15 列（第一列的型別 list）
+   ⭐ 頂層 `data`：13 列（第一列的型別 list）
      樣本：["1213", "大飲", "第49條第1項第19款<span class=\"hide\">1213</span>", "該公司未依規定時限檢送相關資料，核有本公司營業細則第49條第1 項第19款規定之情事，爰將其上市有價證券列為變更交易方法。<span class=\"hide\">1213</span>", "108年06月17日<span class=\"hide\">1213</span>", "無<span class=\
      樣本：["1213", "大飲", "第49條第1項第14款<span class=\"hide\">1213</span>", "該公司於109年12月10日發布重大訊息，揭示其與旭順公司之和解契\r\n約相關內容，惟就該公司商標權之歸屬等相關疑義，於嗣後召開之\r\n記者會，均未能充分釐清<span class=\"hide\">1213</span>", "109年12月14日<span class=\"hide\">1213</spa
      樣本：["1538", "正峰", "第49條第1項第1款<span class=\"hide\">1538</span>", "淨值低於財務報告所列示股本二分之一者<span class=\"hide\">1538</span>", "108年08月19日<span class=\"hide\">1538</span>", "無<span class=\"hide\">1538</span>", "無<span class=\"hide\"
    `_tables()` 認出 1 張表
      欄位（8）：['證券代號', '證券名稱', '違反營業細則條款', '變更交易原因', '變更交易開始日', '違反營業細則條款', '併採行分盤交易原因', '併採行分盤交易開始日']
-     列數：15
+     列數：13
        樣本：["1213", "大飲", "第49條第1項第19款<span class=\"hide\">1213</span>", "該公司未依規定時限檢送相關資料，核有本公司營業細則第49條第1 項第19款規定之情事，爰將其上市有價證券列為變更交易方法。<span class=\"hide\">1213</span>", "108年06月17日<span class=\"hide\">1213</span>", "無<span class=\
        樣本：["1213", "大飲", "第49條第1項第14款<span class=\"hide\">1213</span>", "該公司於109年12月10日發布重大訊息，揭示其與旭順公司之和解契\r\n約相關內容，惟就該公司商標權之歸屬等相關疑義，於嗣後召開之\r\n記者會，均未能充分釐清<span class=\"hide\">1213</span>", "109年12月14日<span class=\"hide\">1213</spa
        樣本：["1538", "正峰", "第49條第1項第1款<span class=\"hide\">1538</span>", "淨值低於財務報告所列示股本二分之一者<span class=\"hide\">1538</span>", "108年08月19日<span class=\"hide\">1538</span>", "無<span class=\"hide\">1538</span>", "無<span class=\"hide\"
@@ -185,24 +185,24 @@
 ── ⭐ 上櫃歷史暫停/恢復交易 openapi tpex_spendi_history
    https://www.tpex.org.tw/openapi/v1/tpex_spendi_history
    ⚠ 頂層不是 dict，是 list
-   ⭐ 頂層就是**陣列**：372 列（第一列型別 dict）
+   ⭐ 頂層就是**陣列**：378 列（第一列型別 dict）
    ⭐ 鍵名（照真回應，⛔ 不是轉述）：['CompanyName', 'Date', 'DateOfResumedTrading', 'DateOfSuspendedTrading', 'SecuritiesCompanyCode', 'Serial', 'TimeOfResumedTrading', 'TimeOfSuspendedTrading']
    ⚠ 不同鍵組合的種類：1
    ⭐ 每個鍵的相異值（⇒ 它自己講不講得出涵蓋期間；第二點）：
-     CompanyName：185 種｜最小 世紀*｜最大 龍鋒｜例 ['世紀*', '世紀*元大57購01', '世紀*元大57購02']
-     Date：1 種 115×372
-     DateOfResumedTrading：15 種｜最小 1150112｜最大 1151202｜例 ['1150112', '1150122', '1150210']｜⚠ 空的 186
-     DateOfSuspendedTrading：15 種｜最小 1150109｜最大 1151201｜例 ['1150109', '1150121', '1150209']｜⚠ 空的 186
-     SecuritiesCompanyCode：185 種｜最小 1788｜最大 9960｜例 ['1788', '1799', '19094']
-     Serial：372 種｜最小 1｜最大 99｜例 ['1', '10', '100']
-     TimeOfResumedTrading：1 種 080000×186｜⚠ 空的 186
-     TimeOfSuspendedTrading：1 種 080000×186｜⚠ 空的 186
+     CompanyName：190 種｜最小 世紀*｜最大 龍鋒｜例 ['世紀*', '世紀*元大57購01', '世紀*元大57購02']
+     Date：1 種 115×378
+     DateOfResumedTrading：16 種｜最小 1150112｜最大 1151217｜例 ['1150112', '1150122', '1150210']｜⚠ 空的 191
+     DateOfSuspendedTrading：17 種｜最小 1150109｜最大 1151221｜例 ['1150109', '1150121', '1150209']｜⚠ 空的 187
+     SecuritiesCompanyCode：190 種｜最小 1788｜最大 9960｜例 ['1788', '1799', '19094']
+     Serial：378 種｜最小 1｜最大 99｜例 ['1', '10', '100']
+     TimeOfResumedTrading：1 種 080000×187｜⚠ 空的 191
+     TimeOfSuspendedTrading：1 種 080000×191｜⚠ 空的 187
      樣本：{"Date": "115", "Serial": "1", "SecuritiesCompanyCode": "1788", "CompanyName": "杏昌", "DateOfSuspendedTrading": "1150618", "TimeOfSuspendedTrading": "080000", "DateOfResumedTrading": "", "TimeOfResumedTrading": ""}
      樣本：{"Date": "115", "Serial": "2", "SecuritiesCompanyCode": "1788", "CompanyName": "杏昌", "DateOfSuspendedTrading": "", "TimeOfSuspendedTrading": "", "DateOfResumedTrading": "1150622", "TimeOfResumedTrading": "080000"}
      樣本：{"Date": "115", "Serial": "3", "SecuritiesCompanyCode": "1799", "CompanyName": "易威", "DateOfSuspendedTrading": "1150312", "TimeOfSuspendedTrading": "080000", "DateOfResumedTrading": "", "TimeOfResumedTrading": ""}
 
    ══ 與我方 data/meta/delisted.csv 雙向比對 ══
-   鍵的形狀：⛔ 認不出（日期候選 []、代號候選 ['SecuritiesCompanyCode']）｜CompanyName: 像日期 0/372、像代號 0/372｜Date: 像日期 0/372、像代號 0/372｜DateOfResumedTrading: 像日期 0/372、像代號 0/372｜DateOfSuspendedTrading: 像日期 0/372、像代號 0/372｜SecuritiesCompanyCode: 像日期 0/372、像代號 372/372｜Serial: 像日期 0/372、像代號 0/372｜TimeOfResumedTrading: 像日期 0/372、像代號 186/372｜TimeOfSuspendedTrading: 像日期 0/372、像代號 186/372
+   鍵的形狀：⛔ 認不出（日期候選 []、代號候選 ['SecuritiesCompanyCode']）｜CompanyName: 像日期 0/378、像代號 0/378｜Date: 像日期 0/378、像代號 0/378｜DateOfResumedTrading: 像日期 0/378、像代號 0/378｜DateOfSuspendedTrading: 像日期 0/378、像代號 0/378｜SecuritiesCompanyCode: 像日期 0/378、像代號 378/378｜Serial: 像日期 0/378、像代號 0/378｜TimeOfResumedTrading: 像日期 0/378、像代號 187/378｜TimeOfSuspendedTrading: 像日期 0/378、像代號 191/378
    ⛔ 認不出日期／代號欄 ⇒ **不比**（⚠ 硬挑一欄會整批錯位）
 
 ── 上櫃當日暫停/恢復交易 openapi tpex_spendi_today
@@ -212,46 +212,46 @@
    ⭐ 鍵名（照真回應，⛔ 不是轉述）：['CompanyName', 'Date', 'SecuritiesCompanyCode', '恢復交易', '暫停交易']
    ⚠ 不同鍵組合的種類：1
    ⭐ 每個鍵的相異值（⇒ 它自己講不講得出涵蓋期間；第二點）：
-     CompanyName：0 種 ｜⚠ 空的 1
-     Date：1 種 20261211×1
-     SecuritiesCompanyCode：0 種 ｜⚠ 空的 1
-     恢復交易：0 種 ｜⚠ 空的 1
-     暫停交易：0 種 ｜⚠ 空的 1
-     樣本：{"Date": "20261211", "SecuritiesCompanyCode": "", "CompanyName": "", "暫停交易": "", "恢復交易": ""}
+     CompanyName：1 種 東典光電×1
+     Date：1 種 20261221×1
+     SecuritiesCompanyCode：1 種 6588×1
+     恢復交易：1 種 N×1
+     暫停交易：1 種 Y×1
+     樣本：{"Date": "20261221", "SecuritiesCompanyCode": "6588", "CompanyName": "東典光電", "暫停交易": "Y", "恢復交易": "N"}
 
    ══ 與我方 data/meta/delisted.csv 雙向比對 ══
-   鍵的形狀：⛔ 認不出（日期候選 []、代號候選 []）｜CompanyName: 像日期 0/1、像代號 0/1｜Date: 像日期 0/1、像代號 0/1｜SecuritiesCompanyCode: 像日期 0/1、像代號 0/1｜恢復交易: 像日期 0/1、像代號 0/1｜暫停交易: 像日期 0/1、像代號 0/1
+   鍵的形狀：⛔ 認不出（日期候選 []、代號候選 ['SecuritiesCompanyCode']）｜CompanyName: 像日期 0/1、像代號 0/1｜Date: 像日期 0/1、像代號 0/1｜SecuritiesCompanyCode: 像日期 0/1、像代號 1/1｜恢復交易: 像日期 0/1、像代號 0/1｜暫停交易: 像日期 0/1、像代號 0/1
    ⛔ 認不出日期／代號欄 ⇒ **不比**（⚠ 硬挑一欄會整批錯位）
 
 ── 終止上櫃？ www/zh-tw/bulletin/delist（⛔ 推的）
    https://www.tpex.org.tw/www/zh-tw/bulletin/delist?response=json
-   ✗ 不是 JSON（JSONDecodeError）；bytes=11068；前 200：b'<!DOCTYPE html><html lang="zh-Hant-tw"><head><title>404 - \xe8\xad\x89\xe5\x88\xb8\xe6\xab\x83\xe6\xaa\xaf\xe8\xb2\xb7\xe8\xb3\xa3\xe4\xb8\xad\xe5\xbf\x83</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, u'
+   ✗ 不是 JSON（JSONDecodeError）；bytes=11504；前 200：b'<!DOCTYPE html><html lang="zh-Hant-tw"><head><title>404 - \xe8\xad\x89\xe5\x88\xb8\xe6\xab\x83\xe6\xaa\xaf\xe8\xb2\xb7\xe8\xb3\xa3\xe4\xb8\xad\xe5\xbf\x83</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, u'
 
 ── 終止上櫃？ www/zh-tw/company/suspendListing（⛔ 推的）
    https://www.tpex.org.tw/www/zh-tw/company/suspendListing?response=json
-   ✗ 不是 JSON（JSONDecodeError）；bytes=11068；前 200：b'<!DOCTYPE html><html lang="zh-Hant-tw"><head><title>404 - \xe8\xad\x89\xe5\x88\xb8\xe6\xab\x83\xe6\xaa\xaf\xe8\xb2\xb7\xe8\xb3\xa3\xe4\xb8\xad\xe5\xbf\x83</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, u'
+   ✗ 不是 JSON（JSONDecodeError）；bytes=11504；前 200：b'<!DOCTYPE html><html lang="zh-Hant-tw"><head><title>404 - \xe8\xad\x89\xe5\x88\xb8\xe6\xab\x83\xe6\xaa\xaf\xe8\xb2\xb7\xe8\xb3\xa3\xe4\xb8\xad\xe5\xbf\x83</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, u'
 
 ── ⭐⭐ 終止上市（第二來源）openapi/v1/company/suspendListingCsvAndHtml
    https://openapi.twse.com.tw/v1/company/suspendListingCsvAndHtml
    ⚠ 頂層不是 dict，是 list
-   ⭐ 頂層就是**陣列**：266 列（第一列型別 dict）
+   ⭐ 頂層就是**陣列**：267 列（第一列型別 dict）
    ⭐ 鍵名（照真回應，⛔ 不是轉述）：['Code', 'Company', 'DelistingDate']
    ⚠ 不同鍵組合的種類：1
    ⭐ 每個鍵的相異值（⇒ 它自己講不講得出涵蓋期間；第二點）：
-     Code：266 種｜最小 1107｜最大 9936｜例 ['1107', '1204', '1207']
-     Company：266 種｜最小 F-IML｜最大 龍燈-KY｜例 ['F-IML', 'F-敦泰', 'F-晨星']
-     DelistingDate：226 種｜最小 090/01/20｜最大 115/11/18｜例 ['090/01/20', '090/02/20', '090/04/10']
+     Code：267 種｜最小 1107｜最大 9936｜例 ['1107', '1204', '1207']
+     Company：267 種｜最小 F-IML｜最大 龍燈-KY｜例 ['F-IML', 'F-敦泰', 'F-晨星']
+     DelistingDate：227 種｜最小 090/01/20｜最大 115/12/21｜例 ['090/01/20', '090/02/20', '090/04/10']
+     樣本：{"DelistingDate": "115/12/21", "Company": "台揚", "Code": "2314"}
      樣本：{"DelistingDate": "115/11/18", "Company": "永冠-KY", "Code": "1589"}
      樣本：{"DelistingDate": "115/09/01", "Company": "三商壽", "Code": "2867"}
-     樣本：{"DelistingDate": "115/06/23", "Company": "森崴能源", "Code": "6806"}
 
    ══ 與我方 data/meta/delisted.csv 雙向比對 ══
-   鍵的形狀：Code: 像日期 0/266、像代號 266/266｜Company: 像日期 0/266、像代號 0/266｜DelistingDate: 像日期 266/266、像代號 0/266
+   鍵的形狀：Code: 像日期 0/267、像代號 267/267｜Company: 像日期 0/267、像代號 0/267｜DelistingDate: 像日期 267/267、像代號 0/267
    ⇒ 日期欄＝'DelistingDate'、代號欄＝'Code'（⭐ 照值認出來的，不是照鍵名）
-   我方 480 筆｜openapi 266 筆｜重疊 265
+   我方 481 筆｜openapi 267 筆｜重疊 266
    A 官方 openapi 有、我方**沒有**：1 檔　['6423']
    B 我方有、openapi **沒有**：215 檔　['1258', '1333', '1566', '1787', '2628', '2921', '2928', '3068', '3069', '3079', '3087', '3089', '3099', '3126', '3144', '3202', '3291', '3298', '3299', '3369']
-   ⭐ 重疊處日期**不一致**的：0 檔（正例 265 檔重疊）　[]
+   ⭐ 重疊處日期**不一致**的：0 檔（正例 266 檔重疊）　[]
    ⇒ 判讀：A、B 兩邊都不是 0 ⇒ **這是兩張不同母體的表**，⛔ 不是誰漏了誰；只有一邊不是 0 才是「那一邊比較完整」
 
 ── ⭐⭐ 終止上櫃 company/deListed｜date=ALL（⛔ 這個是陷阱，要跟逐年加總比）

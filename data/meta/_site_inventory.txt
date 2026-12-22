@@ -1,4 +1,4 @@
-# ⏱ 這一趟：2026-12-11T16:19:49+08:00（台北）｜ref claude/financial-market-analysis-mmm5kf｜Actions｜run 48740529238
+# ⏱ 這一趟：2026-12-22T12:54:22+08:00（台北）｜ref claude/financial-market-analysis-mmm5kf｜Actions｜run 50971981050
 # site_inventory.py 的輸出。**只讀不寫資料。**
 # 問的是：「這個站到底有沒有我要的東西」——一次問完。
 # ⛔ 它只回答「選單上有沒有這個名字」，不回答「那條端點能不能用」。
@@ -12,7 +12,7 @@
    ✓ 36,153 bytes｜攤平出 **280 條**選單項目
 
 ── TPEx｜https://www.tpex.org.tw/data/menu/zh-tw/menu.json
-   ✓ 72,853 bytes｜攤平出 **797 條**選單項目
+   ✓ 73,539 bytes｜攤平出 **803 條**選單項目
 
 ── TWSE-OpenAPI｜https://openapi.twse.com.tw/v1/swagger.json
    ✓ 309,984 bytes｜攤平出 **143 條**選單項目
@@ -244,14 +244,14 @@
         → ${root}/zh/trading/historical/mi-stock-tib.html
       臺灣創新板(TIB)專區
         → https://www.twse.com.tw/TIB/zh/index.html
-   TPEx：⛔ 選單上**沒有**這個名字（⚠ 這不代表站上沒有，只代表選單沒列｜這份目錄 794/797 條含中文）
+   TPEx：⛔ 選單上**沒有**這個名字（⚠ 這不代表站上沒有，只代表選單沒列｜這份目錄 800/803 條含中文）
    TWSE-OpenAPI：⛔ 選單上**沒有**這個名字（⚠ 這不代表站上沒有，只代表選單沒列｜這份目錄 143/143 條含中文）
    TPEx-OpenAPI：⛔ 選單上**沒有**這個名字（⚠ 這不代表站上沒有，只代表選單沒列｜這份目錄 225/225 條含中文）
    TWSE-sitemap：⛔⛔ 這份目錄 3109 條**一條中文都沒有**，而這一列沒有路徑詞 ⇒ 這個 0 是結構造成的，**不是「站上沒有」**
 
 ★ 集保／股權分散（歷史）
    TWSE：⛔ 選單上**沒有**這個名字（⚠ 這不代表站上沒有，只代表選單沒列｜這份目錄 275/280 條含中文）
-   TPEx：⛔ 選單上**沒有**這個名字（⚠ 這不代表站上沒有，只代表選單沒列｜這份目錄 794/797 條含中文）
+   TPEx：⛔ 選單上**沒有**這個名字（⚠ 這不代表站上沒有，只代表選單沒列｜這份目錄 800/803 條含中文）
    TWSE-OpenAPI：⛔ 選單上**沒有**這個名字（⚠ 這不代表站上沒有，只代表選單沒列｜這份目錄 143/143 條含中文）
    TPEx-OpenAPI：⛔ 選單上**沒有**這個名字（⚠ 這不代表站上沒有，只代表選單沒列｜這份目錄 225/225 條含中文）
    TWSE-sitemap：⛔⛔ 這份目錄 3109 條**一條中文都沒有**，而這一列沒有路徑詞 ⇒ 這個 0 是結構造成的，**不是「站上沒有」**
@@ -441,7 +441,7 @@
         → ${root}/zh/announcement/punish.html
       公布注意累計次數可能達處置標準之有價證券
         → ${root}/zh/announcement/notetrans.html
-   TPEx：⭐ **15 條**
+   TPEx：⭐ **21 條**
       注意及處置
       注意及處置 / 注意及處置
       注意及處置 / 注意及處置 / 上櫃有價證券
@@ -459,14 +459,23 @@
       注意及處置 / 注意及處置 / 興櫃股票 / 興櫃公布注意累計次數可能達處置標準之股票
         → /zh-tw/announcement/esb/esb-warning.html
       注意及處置 / 公告及法規
-      注意及處置 / 公告及法規 / 財團法人中華民國證券櫃檯買賣中心櫃檯買賣公布或通知注意交易資訊暨處置作業要點
+      注意及處置 / 公告及法規 / 法規
+      注意及處置 / 公告及法規 / 法規 / 財團法人中華民國證券櫃檯買賣中心櫃檯買賣公布或通知注意交易資訊暨處置作業要點
         → https://www.selaw.com.tw/Chinese/RegulatoryInformationResult/Article?sysNumber=LW10814118
-      注意及處置 / 公告及法規 / 財團法人中華民國證券櫃檯買賣中心櫃檯買賣公布或通知注意交易資訊暨處置作業要點第四條第一項各款異常標準之詳細數據及除外情形
+      注意及處置 / 公告及法規 / 法規 / 財團法人中華民國證券櫃檯買賣中心櫃檯買賣公布或通知注意交易資訊暨處置作業要點第四條第一項各款異常標準之詳細數據及除外情形
         → https://www.selaw.com.tw/Chinese/RegulatoryInformationResult/Article?sysNumber=LW10819047
-      注意及處置 / 公告及法規 / 興櫃股票公布或通知注意交易資訊暨處置作業要點
+      注意及處置 / 公告及法規 / 法規 / 興櫃股票公布或通知注意交易資訊暨處置作業要點
         → https://www.selaw.com.tw/Chinese/RegulatoryInformationResult/Article?sysNumber=LW10856371
-      注意及處置 / 公告及法規 / 115年8月3日公告修正處置相關規定及公布注意第11款標準，並自115年8月10日起實施
+      注意及處置 / 公告及法規 / 公告
+      注意及處置 / 公告及法規 / 公告 / 115年12月17日公告修正公布注意標準及處置相關規定，並自115年12月18日起實施
+        → https://www.tpex.org.tw/zh-tw/announce/market/announce/detail.html?content_file=MTE1MTIwNjY1NTEuaHRtbA%3D%3D&docId=MTE1MTIwNjY1NTE%3D
+      注意及處置 / 公告及法規 / 公告 / 115年8月3日公告修正處置相關規定及公布注意第11款標準，並自115年8月10日起實施
         → https://www.tpex.org.tw/zh-tw/announce/market/announce/detail.html?content_file=MTE1MDAwNTEzNTEuaHRtbA%3D%3D&docId=MTE1MDAwNTEzNTE%3D
+      注意及處置 / 宣導資料
+      注意及處置 / 宣導資料 / 115年12月18日實施公布注意處置新規定修正重點
+        → /storage/about_otc_news/2026/12/公布注意處置新規定修正重點.pdf?t=20261217
+      注意及處置 / 宣導資料 / 115年8月10日實施公布注意處置新規定修正重點
+        → /storage/about_otc_news/2026/08/公布注意處置新規定修正重點.pdf?t=20260803
    TWSE-OpenAPI：⭐ **3 條**
       集中市場公布處置股票
         → /announcement/punish
@@ -781,7 +790,7 @@
       證券商機動提撥機制
         → ${root}/zh/clearing/securities/mechanism.html
       市場會測公告
-        → ${root}/staticFiles/product/broker/Market Testing Schedule20261021(zh).doc
+        → ${root}/staticFiles/product/broker/Market Testing Schedule20261210(zh).doc
    TPEx：⭐ **34 條**
       上櫃 / 交易資訊 / 盤中指數及熱門資料 / 熱門股證券商進出排行(依成交量)
         → /zh-tw/mainboard/trading/realtime/broker-vol.html
@@ -943,7 +952,7 @@
 
 ★ 八大行庫／官股買賣
    TWSE：⛔ 選單上**沒有**這個名字（⚠ 這不代表站上沒有，只代表選單沒列｜這份目錄 275/280 條含中文）
-   TPEx：⛔ 選單上**沒有**這個名字（⚠ 這不代表站上沒有，只代表選單沒列｜這份目錄 794/797 條含中文）
+   TPEx：⛔ 選單上**沒有**這個名字（⚠ 這不代表站上沒有，只代表選單沒列｜這份目錄 800/803 條含中文）
    TWSE-OpenAPI：⛔ 選單上**沒有**這個名字（⚠ 這不代表站上沒有，只代表選單沒列｜這份目錄 143/143 條含中文）
    TPEx-OpenAPI：⛔ 選單上**沒有**這個名字（⚠ 這不代表站上沒有，只代表選單沒列｜這份目錄 225/225 條含中文）
    TWSE-sitemap：⛔⛔ 這份目錄 3109 條**一條中文都沒有**，而這一列沒有路徑詞 ⇒ 這個 0 是結構造成的，**不是「站上沒有」**
@@ -1389,11 +1398,11 @@
 
 ── ⭐ 掃描範圍表（⛔ 只要有一列失敗，這一趟就不可以寫出「官方沒有」）──
   ✅ TWSE｜280 條（含中文 275）｜https://www.twse.com.tw/res/data/zh/menu-mega.html
-  ✅ TPEx｜797 條（含中文 794）｜https://www.tpex.org.tw/data/menu/zh-tw/menu.json
+  ✅ TPEx｜803 條（含中文 800）｜https://www.tpex.org.tw/data/menu/zh-tw/menu.json
   ✅ TWSE-OpenAPI｜143 條（含中文 143）｜https://openapi.twse.com.tw/v1/swagger.json
   ✅ TPEx-OpenAPI｜225 條（含中文 225）｜https://www.tpex.org.tw/openapi/swagger.json
   ✅ TWSE-sitemap｜3109 條（含中文 0）｜https://www.twse.com.tw/sitemap.xml
-  ⇒ 成功 5 / 5 份目錄｜合計 4,554 條
+  ⇒ 成功 5 / 5 份目錄｜合計 4,560 條
 
 ── ⇒ 這份輸出的用法 ──
   ① 有命中的：拿連結照 `docs/NEW_ENDPOINT.md` 走一次，⛔ 不要直接當成可用
