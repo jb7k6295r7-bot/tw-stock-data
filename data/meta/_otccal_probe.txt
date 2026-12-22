@@ -1,4 +1,4 @@
-# ⏱ 這一趟：2026-12-22T13:39:36+08:00（台北）｜ref claude/financial-market-analysis-mmm5kf｜Actions｜run 50979211727
+# ⏱ 這一趟：2026-12-22T22:45:13+08:00（台北）｜ref claude/financial-market-analysis-mmm5kf｜Actions｜run 51080618529
 # otccal_probe.py 的輸出。這是探針結果，不是資料。
 # 要答的問題：**上櫃交易日曆有沒有第二來源**（目前唯一一列 C 級：只有自我一致）。
 # 判準四項見 otccal_probe.py 檔頭，⛔ 其中第 2 項（日期 min/max）是分水嶺。
@@ -17,67 +17,71 @@
 
   ── /tpex_daily_trading_index｜上櫃日成交量值指數  ★ 最像 FMTQIK 的那一個
      https://www.tpex.org.tw/openapi/v1/tpex_daily_trading_index
-     ✓ 2,175 bytes｜list[dict]｜列數 15
+     ✓ 2,320 bytes｜list[dict]｜列數 16
      欄位：['Date', 'TradeVolume', 'TradeAmount', 'NumberOfTransactions', 'TPExIndex', 'Change']
      首列：{"Date": "1151201", "TradeVolume": "848673272", "TradeAmount": "186850043125", "NumberOfTransactions": "785490", "TPExIndex": "317.46", "Change": "14.37"}
-     日期欄「Date」：解得出 15/15｜唯一 15 天｜2026-12-01 ~ 2026-12-21｜最大相鄰間隔 3 天
-     ⚠ 與我方日曆**沒有重疊區間**（對方 2026-12-01~2026-12-21／我方 2015-01-05~2026-09-15）⇒ 驗不了
+     日期欄「Date」：解得出 16/16｜唯一 16 天｜2026-12-01 ~ 2026-12-22｜最大相鄰間隔 3 天
+     ⚠ 與我方日曆**沒有重疊區間**（對方 2026-12-01~2026-12-22／我方 2015-01-05~2026-09-15）⇒ 驗不了
 
   ── /tpex_index｜櫃買指數歷史資料  ★ 櫃買指數＝上櫃大盤，名字就寫著歷史
      https://www.tpex.org.tw/openapi/v1/tpex_index
-     ✓ 1,531 bytes｜list[dict]｜列數 15
+     ✓ 1,633 bytes｜list[dict]｜列數 16
      欄位：['Date', 'Open', 'High', 'Low', 'Close', 'Change']
      首列：{"Date": "20261201", "Open": "305.59", "High": "321.41", "Low": "305.59", "Close": "317.46", "Change": "14.37"}
-     日期欄「Date」：解得出 15/15｜唯一 15 天｜2026-12-01 ~ 2026-12-21｜最大相鄰間隔 3 天
-     ⚠ 與我方日曆**沒有重疊區間**（對方 2026-12-01~2026-12-21／我方 2015-01-05~2026-09-15）⇒ 驗不了
+     日期欄「Date」：解得出 16/16｜唯一 16 天｜2026-12-01 ~ 2026-12-22｜最大相鄰間隔 3 天
+     ⚠ 與我方日曆**沒有重疊區間**（對方 2026-12-01~2026-12-22／我方 2015-01-05~2026-09-15）⇒ 驗不了
 
   ── /tpex_reward_index｜櫃買指數與報酬指數之收市指數
      https://www.tpex.org.tw/openapi/v1/tpex_reward_index
-     ✓ 1,097 bytes｜list[dict]｜列數 15
+     ✓ 1,170 bytes｜list[dict]｜列數 16
      欄位：['Date', 'TPExIndex', 'TPExTotalReturnIndex']
      首列：{"Date": "1151201", "TPExIndex": "317.46", "TPExTotalReturnIndex": "590.59"}
-     日期欄「Date」：解得出 15/15｜唯一 15 天｜2026-12-01 ~ 2026-12-21｜最大相鄰間隔 3 天
-     ⚠ 與我方日曆**沒有重疊區間**（對方 2026-12-01~2026-12-21／我方 2015-01-05~2026-09-15）⇒ 驗不了
+     日期欄「Date」：解得出 16/16｜唯一 16 天｜2026-12-01 ~ 2026-12-22｜最大相鄰間隔 3 天
+     ⚠ 與我方日曆**沒有重疊區間**（對方 2026-12-01~2026-12-22／我方 2015-01-05~2026-09-15）⇒ 驗不了
 
   ── /tpex50_index｜富櫃50指數歷史收盤指數
      https://www.tpex.org.tw/openapi/v1/tpex50_index
-     ✓ 1,157 bytes｜list[dict]｜列數 15
+     ✓ 1,234 bytes｜list[dict]｜列數 16
      欄位：['Date', 'TPEx50Index', 'TPEx50TotalReturnIndex']
      首列：{"Date": "1151201", "TPEx50Index": "450.89", "TPEx50TotalReturnIndex": "777.79"}
-     日期欄「Date」：解得出 15/15｜唯一 15 天｜2026-12-01 ~ 2026-12-21｜最大相鄰間隔 3 天
-     ⚠ 與我方日曆**沒有重疊區間**（對方 2026-12-01~2026-12-21／我方 2015-01-05~2026-09-15）⇒ 驗不了
+     日期欄「Date」：解得出 16/16｜唯一 16 天｜2026-12-01 ~ 2026-12-22｜最大相鄰間隔 3 天
+     ⚠ 與我方日曆**沒有重疊區間**（對方 2026-12-01~2026-12-22／我方 2015-01-05~2026-09-15）⇒ 驗不了
 
   ── /tpcgi_reward_index｜上櫃公司治理指數歷史收盤指數
      https://www.tpex.org.tw/openapi/v1/tpcgi_reward_index
-     ✗ 抓不到：HTTP 520 <none> | {"type":"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-520/","title":"Error 520: Web
+     ✓ 1,698 bytes｜list[dict]｜列數 16
+     欄位：['Date', 'TPExCorporateGovernanceIndex', 'TPExCorporateGovernanceReturnIndex']
+     首列：{"Date": "1151201", "TPExCorporateGovernanceIndex": "316.51", "TPExCorporateGovernanceReturnIndex": "482.11"}
+     日期欄「Date」：解得出 16/16｜唯一 16 天｜2026-12-01 ~ 2026-12-22｜最大相鄰間隔 3 天
+     ⚠ 與我方日曆**沒有重疊區間**（對方 2026-12-01~2026-12-22／我方 2015-01-05~2026-09-15）⇒ 驗不了
 
   ── /tpci_reward_index｜櫃買「薪酬指數」歷史收盤指數
      https://www.tpex.org.tw/openapi/v1/tpci_reward_index
-     ✓ 1,457 bytes｜list[dict]｜列數 15
+     ✓ 1,554 bytes｜list[dict]｜列數 16
      欄位：['Date', 'GTSMCompensationIndex', 'GTSMCompensationTotalReturnIndex']
      首列：{"Date": "1151201", "GTSMCompensationIndex": "175.62", "GTSMCompensationTotalReturnIndex": "258.30"}
-     日期欄「Date」：解得出 15/15｜唯一 15 天｜2026-12-01 ~ 2026-12-21｜最大相鄰間隔 3 天
-     ⚠ 與我方日曆**沒有重疊區間**（對方 2026-12-01~2026-12-21／我方 2015-01-05~2026-09-15）⇒ 驗不了
+     日期欄「Date」：解得出 16/16｜唯一 16 天｜2026-12-01 ~ 2026-12-22｜最大相鄰間隔 3 天
+     ⚠ 與我方日曆**沒有重疊區間**（對方 2026-12-01~2026-12-22／我方 2015-01-05~2026-09-15）⇒ 驗不了
 
   ── /tphd_index｜高殖利率指數歷史收盤指數
      https://www.tpex.org.tw/openapi/v1/tphd_index
-     ✓ 1,607 bytes｜list[dict]｜列數 15
+     ✓ 1,714 bytes｜list[dict]｜列數 16
      欄位：['Date', 'TPExHighDividendYieldIndex', 'TPExHighDividendYieldTotalReturnIndex']
      首列：{"Date": "1151201", "TPExHighDividendYieldIndex": "327.10", "TPExHighDividendYieldTotalReturnIndex": "589.19"}
-     日期欄「Date」：解得出 15/15｜唯一 15 天｜2026-12-01 ~ 2026-12-21｜最大相鄰間隔 3 天
-     ⚠ 與我方日曆**沒有重疊區間**（對方 2026-12-01~2026-12-21／我方 2015-01-05~2026-09-15）⇒ 驗不了
+     日期欄「Date」：解得出 16/16｜唯一 16 天｜2026-12-01 ~ 2026-12-22｜最大相鄰間隔 3 天
+     ⚠ 與我方日曆**沒有重疊區間**（對方 2026-12-01~2026-12-22／我方 2015-01-05~2026-09-15）⇒ 驗不了
 
   ── /tpex_emp88_reward_index｜櫃買「勞工就業88指數」歷史收盤指數
      https://www.tpex.org.tw/openapi/v1/tpex_emp88_reward_index
-     ✓ 1,667 bytes｜list[dict]｜列數 15
+     ✓ 1,778 bytes｜list[dict]｜列數 16
      欄位：['Date', 'GretaiLaborEmployment88Index', 'GretaiLaborEmployment88TotalReturnIndex']
      首列：{"Date": "1151201", "GretaiLaborEmployment88Index": "283.49", "GretaiLaborEmployment88TotalReturnIndex": "462.31"}
-     日期欄「Date」：解得出 15/15｜唯一 15 天｜2026-12-01 ~ 2026-12-21｜最大相鄰間隔 3 天
-     ⚠ 與我方日曆**沒有重疊區間**（對方 2026-12-01~2026-12-21／我方 2015-01-05~2026-09-15）⇒ 驗不了
+     日期欄「Date」：解得出 16/16｜唯一 16 天｜2026-12-01 ~ 2026-12-22｜最大相鄰間隔 3 天
+     ⚠ 與我方日曆**沒有重疊區間**（對方 2026-12-01~2026-12-22／我方 2015-01-05~2026-09-15）⇒ 驗不了
 
 [3] 候選 B：櫃買新站「休市日」那一頁，以及它自己呼叫的端點
      ⚠ 已知（`_tpex_probe.txt` [9]）：那一頁是 **js 空殼**，HTML 裡「休市」只出現 5 次、沒有表格。這一節是去看它載入的 js。
-     ✓ 11,507 bytes｜中文 744 字｜<tr> 2 個
+     ✓ 12,621 bytes｜中文 744 字｜<tr> 2 個
      載入的 js 11 支：['/rsrc/asset/js/jquery-3.7.1.min.js', '/rsrc/asset/js/jquery.mousewheel.min.js', '/rsrc/asset/js/jquery.cookie.min.js', '/rsrc/asset/js/gsap.min.js', '/rsrc/asset/js/jquery.session.js', '/rsrc/asset/js/jquery.simplePagination.js', '/rsrc/js/ie.js', '/rsrc/js/main.js', '/rsrc/asset/js/global.js', 'https://www.googletagmanager.com/gtag/js?id=G-35HCQ5YL5Z']
      頁面字串裡的 /www/ 路徑 0 個：[]
      ★ 這一頁**看得見的字**（506 字，全部印出來）：
@@ -86,7 +90,7 @@
        心申請上櫃公司 回首頁 常見問題 聯絡我們 相關網站 使用條款 隱私權保護說明 個人資料管理政策聲明 資訊安全政策 營運持續政策 FB粉絲頁 IG YouTube Linkedin 證券櫃檯買賣中心 版權所有©1994- 2024 10084台北市中正區羅斯福路二段100號15樓 總機:(02)2369-9555 投資
        人服務及投資詐騙檢舉專線:(02)2796-3788
      頁面裡的連結 42 個：['//fonts.googleapis.com', '//fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@900&family=Noto+Serif+TC:wght@600;700&display=swap', '//fonts.gstatic.com', '/ja-jp/about/publication/overview.html', '/rsrc/', '/storage/publish/others/04000001個人資料管理政策聲明.pdf', '/storage/publish/others/營運持續政策.pdf', '/storage/publish/others/資通安全政策及內涵.pdf', '/zh-tw/', '/zh-tw/about/company/contact/contact.html', '/zh-tw/about/company/faq.html', '/zh-tw/announce/market/holiday.html', '/zh-tw/esb/trading/info/stock-pricing.html', '/zh-tw/gtsm_disclaimer.html', '/zh-tw/index.html', '/zh-tw/indices/stock-index/industrial/inxh.html', '/zh-tw/mainboard/applying/status/company.html', '/zh-tw/mainboard/listed/month/fundamentals.html', '/zh-tw/mainboard/trading/info/daily-pe.html', '/zh-tw/mainboard/trading/info/stock-pricing.html']
-     ⑥ 頁面自己的 inline <script>：**2 段**（共 1,315 字）
+     ⑥ 頁面自己的 inline <script>：**3 段**（共 2,412 字）
         ── 第 1 段（130 字）
            function gtag(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],gtag("js",new Date),gtag("config","G-35HCQ5YL5Z");
         ── 第 2 段（1,185 字）
@@ -98,6 +102,14 @@
            [^>]*>/gs,"").replace(/ class="[^"]+"/gs,"").replace(/ nowrap/gs,"").replace(/^ +/gm,""),delete e.data.html,e.tables=[{title:a,fields:l,data:t}]}tables.init({pa
            ttern:API_PATTERN,action:"bulletin/tradingDate",autoLoad:!0,autoChange:!0,beforeRender:convertHtmlTableToJson,afterRender:(e,t,a)=>{$("#tables-content .rwd-tabl
            e tbody").addColRowIndex()},tables:[{align:"F0",class:"grid"}]});
+        ── 第 3 段（1,097 字）
+           (function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$
+           params={r:'a6dfe72c6ede0fcb',t:'MTc5Nzk1MDY1MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).
+           origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6dfe72c6ede0fcb',a=document.createElement('script');a.src=o?new URL(u,o).href:
+           u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('if
+           rame');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild
+           (a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechang
+           e||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();
      ⑦ `data-*` 屬性：**3 種**
         data-format = 'Y'
         data-initial = ''
@@ -106,12 +118,12 @@
        ・/rsrc/asset/js/jquery-3.7.1.min.js｜87,533 bytes｜路徑 0 個｜（沒有關鍵字）
        ・/rsrc/asset/js/jquery.mousewheel.min.js｜2,771 bytes｜路徑 0 個｜（沒有關鍵字）
        ・/rsrc/asset/js/jquery.cookie.min.js｜1,300 bytes｜路徑 0 個｜（沒有關鍵字）
-       ✗ /rsrc/asset/js/gsap.min.js｜URLError: <urlopen error timed out>
+       ・/rsrc/asset/js/gsap.min.js｜72,214 bytes｜路徑 0 個｜（沒有關鍵字）
        ・/rsrc/asset/js/jquery.session.js｜3,702 bytes｜路徑 0 個｜（沒有關鍵字）
-       ✗ /rsrc/asset/js/jquery.simplePagination.js｜URLError: <urlopen error [Errno 104] Connection reset by peer>
+       ・/rsrc/asset/js/jquery.simplePagination.js｜15,354 bytes｜路徑 0 個｜（沒有關鍵字）
        ・/rsrc/js/ie.js｜727 bytes｜路徑 0 個｜（沒有關鍵字）
        ・/rsrc/js/main.js｜45,227 bytes｜路徑 0 個｜（沒有關鍵字）
-       ✗ /rsrc/asset/js/global.js｜URLError: <urlopen error _ssl.c:994: The handshake operation timed out
+       ・/rsrc/asset/js/global.js｜106,874 bytes｜路徑 0 個｜（沒有關鍵字）
        ・https://www.googletagmanager.com/gtag/js?id=G-35HCQ5YL5Z｜（外部網域，跳過）
        ・/rsrc/js/tables.js｜126,660 bytes｜路徑 0 個｜關鍵字 {'calendar': 57, 'Calendar': 86}
          ★★ 這一支有關鍵字，印出附近的原文（最多 12 段）：
@@ -131,10 +143,10 @@
 
      ⚠⚠ 下面這一組**是我猜的路徑**（依據：櫃買新站端點的命名慣例）。
        ⛔ 只有「回了真的資料」才算數；404／空殼一律當不存在，⛔ 而且不論結果如何，猜的網址**不會**被寫成結論。
-     ✗ announce/holiday?response=json：URLError: <urlopen error _ssl.c:994: The handshake operation timed out>
-     ✗ announce/market/holiday?response=json：URLError: <urlopen error [Errno 104] Connection reset by peer>
-     ✗ bulletin/holiday?response=json：URLError: <urlopen error [Errno 104] Connection reset by peer>
-     ✗ market/holiday?response=json：URLError: <urlopen error [Errno 104] Connection reset by peer>
+     ? announce/holiday?response=json：11,504 bytes｜不是 JSON（JSONDecodeError）｜列數 0
+     ? announce/market/holiday?response=json：11,504 bytes｜不是 JSON（JSONDecodeError）｜列數 0
+     ✗ bulletin/holiday?response=json：HTTP 520 <none> | {"type":"https://developers.cloudflare.com/support/troubleshooting/http-
+     ? market/holiday?response=json：11,504 bytes｜不是 JSON（JSONDecodeError）｜列數 0
 
 [4] 候選 C：TWSE 開休市行事曆——**它說的「市場」包不包含上櫃？**
      ⛔ 這一節不是去拿日曆（那支已經通了），是去問一句話：
@@ -153,14 +165,15 @@
      ⇒ ⛔ 若「櫃買／上櫃／證券商營業處所」全是 0 次，這一支就只證明上市，**不可以拿來當上櫃日曆的判準**。
 
 [5] 這一輪的結論
-     ✓ 有 7 個候選端點回了帶日期序列的資料：
-       /tpex_daily_trading_index：15 天｜2026-12-01 ~ 2026-12-21
-       /tpex_index：15 天｜2026-12-01 ~ 2026-12-21
-       /tpex_reward_index：15 天｜2026-12-01 ~ 2026-12-21
-       /tpex50_index：15 天｜2026-12-01 ~ 2026-12-21
-       /tpci_reward_index：15 天｜2026-12-01 ~ 2026-12-21
-       /tphd_index：15 天｜2026-12-01 ~ 2026-12-21
-       /tpex_emp88_reward_index：15 天｜2026-12-01 ~ 2026-12-21
+     ✓ 有 8 個候選端點回了帶日期序列的資料：
+       /tpex_daily_trading_index：16 天｜2026-12-01 ~ 2026-12-22
+       /tpex_index：16 天｜2026-12-01 ~ 2026-12-22
+       /tpex_reward_index：16 天｜2026-12-01 ~ 2026-12-22
+       /tpex50_index：16 天｜2026-12-01 ~ 2026-12-22
+       /tpcgi_reward_index：16 天｜2026-12-01 ~ 2026-12-22
+       /tpci_reward_index：16 天｜2026-12-01 ~ 2026-12-22
+       /tphd_index：16 天｜2026-12-01 ~ 2026-12-22
+       /tpex_emp88_reward_index：16 天｜2026-12-01 ~ 2026-12-22
      ⇒ 下一步：把**唯一一個涵蓋期間最長、且與我方 0 差異**的接進`calendar_audit.py`，寫成有 rl.check 的比對。
      ⛔ 但先看清楚涵蓋期間：只蓋得到近一年的，就只能把那一年升級成 B，**2015~2025 仍然是 C**——⛔ 不可以整列寫成「已升 B」。
 

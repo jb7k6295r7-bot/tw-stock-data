@@ -1,4 +1,4 @@
-# ⏱ 這一趟：2026-12-22T12:55:03+08:00（台北）｜ref claude/financial-market-analysis-mmm5kf｜Actions｜run 50971981050
+# ⏱ 這一趟：2026-12-22T22:56:18+08:00（台北）｜ref claude/financial-market-analysis-mmm5kf｜Actions｜run 51080618529
 # 下市清單／變更交易 端點探針
 # ⛔ 只測不寫資料。開發容器對交易所一律 403（我方閘道）——看 Actions 的結果
 # ⚠ 這兩支的頂層形狀可能是**第三種**（`status`+頂層 `data`，沒有 `fields`）
@@ -185,24 +185,24 @@
 ── ⭐ 上櫃歷史暫停/恢復交易 openapi tpex_spendi_history
    https://www.tpex.org.tw/openapi/v1/tpex_spendi_history
    ⚠ 頂層不是 dict，是 list
-   ⭐ 頂層就是**陣列**：378 列（第一列型別 dict）
+   ⭐ 頂層就是**陣列**：382 列（第一列型別 dict）
    ⭐ 鍵名（照真回應，⛔ 不是轉述）：['CompanyName', 'Date', 'DateOfResumedTrading', 'DateOfSuspendedTrading', 'SecuritiesCompanyCode', 'Serial', 'TimeOfResumedTrading', 'TimeOfSuspendedTrading']
    ⚠ 不同鍵組合的種類：1
    ⭐ 每個鍵的相異值（⇒ 它自己講不講得出涵蓋期間；第二點）：
      CompanyName：190 種｜最小 世紀*｜最大 龍鋒｜例 ['世紀*', '世紀*元大57購01', '世紀*元大57購02']
-     Date：1 種 115×378
-     DateOfResumedTrading：16 種｜最小 1150112｜最大 1151217｜例 ['1150112', '1150122', '1150210']｜⚠ 空的 191
-     DateOfSuspendedTrading：17 種｜最小 1150109｜最大 1151221｜例 ['1150109', '1150121', '1150209']｜⚠ 空的 187
+     Date：1 種 115×382
+     DateOfResumedTrading：17 種｜最小 1150112｜最大 1151222｜例 ['1150112', '1150122', '1150210']｜⚠ 空的 191
+     DateOfSuspendedTrading：17 種｜最小 1150109｜最大 1151221｜例 ['1150109', '1150121', '1150209']｜⚠ 空的 191
      SecuritiesCompanyCode：190 種｜最小 1788｜最大 9960｜例 ['1788', '1799', '19094']
-     Serial：378 種｜最小 1｜最大 99｜例 ['1', '10', '100']
-     TimeOfResumedTrading：1 種 080000×187｜⚠ 空的 191
-     TimeOfSuspendedTrading：1 種 080000×191｜⚠ 空的 187
+     Serial：382 種｜最小 1｜最大 99｜例 ['1', '10', '100']
+     TimeOfResumedTrading：1 種 080000×191｜⚠ 空的 191
+     TimeOfSuspendedTrading：1 種 080000×191｜⚠ 空的 191
      樣本：{"Date": "115", "Serial": "1", "SecuritiesCompanyCode": "1788", "CompanyName": "杏昌", "DateOfSuspendedTrading": "1150618", "TimeOfSuspendedTrading": "080000", "DateOfResumedTrading": "", "TimeOfResumedTrading": ""}
      樣本：{"Date": "115", "Serial": "2", "SecuritiesCompanyCode": "1788", "CompanyName": "杏昌", "DateOfSuspendedTrading": "", "TimeOfSuspendedTrading": "", "DateOfResumedTrading": "1150622", "TimeOfResumedTrading": "080000"}
      樣本：{"Date": "115", "Serial": "3", "SecuritiesCompanyCode": "1799", "CompanyName": "易威", "DateOfSuspendedTrading": "1150312", "TimeOfSuspendedTrading": "080000", "DateOfResumedTrading": "", "TimeOfResumedTrading": ""}
 
    ══ 與我方 data/meta/delisted.csv 雙向比對 ══
-   鍵的形狀：⛔ 認不出（日期候選 []、代號候選 ['SecuritiesCompanyCode']）｜CompanyName: 像日期 0/378、像代號 0/378｜Date: 像日期 0/378、像代號 0/378｜DateOfResumedTrading: 像日期 0/378、像代號 0/378｜DateOfSuspendedTrading: 像日期 0/378、像代號 0/378｜SecuritiesCompanyCode: 像日期 0/378、像代號 378/378｜Serial: 像日期 0/378、像代號 0/378｜TimeOfResumedTrading: 像日期 0/378、像代號 187/378｜TimeOfSuspendedTrading: 像日期 0/378、像代號 191/378
+   鍵的形狀：⛔ 認不出（日期候選 []、代號候選 ['SecuritiesCompanyCode']）｜CompanyName: 像日期 0/382、像代號 0/382｜Date: 像日期 0/382、像代號 0/382｜DateOfResumedTrading: 像日期 0/382、像代號 0/382｜DateOfSuspendedTrading: 像日期 0/382、像代號 0/382｜SecuritiesCompanyCode: 像日期 0/382、像代號 382/382｜Serial: 像日期 0/382、像代號 0/382｜TimeOfResumedTrading: 像日期 0/382、像代號 191/382｜TimeOfSuspendedTrading: 像日期 0/382、像代號 191/382
    ⛔ 認不出日期／代號欄 ⇒ **不比**（⚠ 硬挑一欄會整批錯位）
 
 ── 上櫃當日暫停/恢復交易 openapi tpex_spendi_today
@@ -213,11 +213,11 @@
    ⚠ 不同鍵組合的種類：1
    ⭐ 每個鍵的相異值（⇒ 它自己講不講得出涵蓋期間；第二點）：
      CompanyName：1 種 東典光電×1
-     Date：1 種 20261221×1
+     Date：1 種 20261222×1
      SecuritiesCompanyCode：1 種 6588×1
-     恢復交易：1 種 N×1
-     暫停交易：1 種 Y×1
-     樣本：{"Date": "20261221", "SecuritiesCompanyCode": "6588", "CompanyName": "東典光電", "暫停交易": "Y", "恢復交易": "N"}
+     恢復交易：1 種 Y×1
+     暫停交易：1 種 N×1
+     樣本：{"Date": "20261222", "SecuritiesCompanyCode": "6588", "CompanyName": "東典光電", "暫停交易": "N", "恢復交易": "Y"}
 
    ══ 與我方 data/meta/delisted.csv 雙向比對 ══
    鍵的形狀：⛔ 認不出（日期候選 []、代號候選 ['SecuritiesCompanyCode']）｜CompanyName: 像日期 0/1、像代號 0/1｜Date: 像日期 0/1、像代號 0/1｜SecuritiesCompanyCode: 像日期 0/1、像代號 1/1｜恢復交易: 像日期 0/1、像代號 0/1｜暫停交易: 像日期 0/1、像代號 0/1

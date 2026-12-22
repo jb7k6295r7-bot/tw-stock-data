@@ -384,6 +384,6 @@ certifi：**有**（/opt/hostedtoolcache/Python/3.12.14/x64/lib/python3.12/site-
 
 ⛔⛔ 不論結果是哪一格，**都不可以用 `verify=False`／`CERT_NONE` 當修法**。
 
-✗ 2026-12-22T04:57:18Z **這一趟沒有跑到 tls_probe.py**
+✗ 2026-12-22T14:56:18Z **這一趟沒有跑到 tls_probe.py**
   （迴圈的時間預算 1440 秒用完了）
   ⛔ 這一份是上一趟的內容 ⇒ ⚠ 不要當成「這一趟結果沒變」。

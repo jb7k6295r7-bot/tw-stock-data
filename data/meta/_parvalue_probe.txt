@@ -1,4 +1,4 @@
-# ⏱ 這一趟：2026-12-22T13:33:01+08:00（台北）｜ref claude/financial-market-analysis-mmm5kf｜Actions｜run 50979211727
+# ⏱ 這一趟：2026-12-22T22:43:32+08:00（台北）｜ref claude/financial-market-analysis-mmm5kf｜Actions｜run 51080618529
 # parvalue_probe.py 的輸出。這是探針結果，不是資料。
 # 端點：https://www.twse.com.tw/rwd/zh/change/TWTB8U
 
@@ -161,8 +161,8 @@
          toLoad:!0,autoChange:!1,beforeInit:e=>{},beforeRender:modifyJson,afterRender:()=>{},tables:[{align:"auto C8",sortable:!0,pagin:10}]});
       ── 第 3 段（1,097 字）
          (function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$
-         params={r:'a6dcbc9d0a233478',t:'MTc5NzkxNzQ0OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).
-         origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6dcbc9d0a233478',a=document.createElement('script');a.src=o?new URL(u,o).href:
+         params={r:'a6dfe4f40ef2991f',t:'MTc5Nzk1MDU1OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).
+         origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6dfe4f40ef2991f',a=document.createElement('script');a.src=o?new URL(u,o).href:
          u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('if
          rame');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild
          (a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechang
@@ -171,7 +171,9 @@
       data-format = 'csv'
       data-format = 'print'
      ── ⭐ 照它自己寫的形狀打一發（`API_PATTERN="/www/{LANG}/{ACTION}"` ⇒ `/www/<lang>/<action>`）
-        https://www.tpex.org.tw/www/zh-tw/bulletin/pvChgAnn　⛔ TimeoutError: The read operation timed out　⇒ ⚠ 取不回來**不等於**它不存在
+        https://www.tpex.org.tw/www/zh-tw/bulletin/pvChgAnn
+           [形狀] 430 bytes｜中文 68 字｜<tr> 0 個｜js 0 支｜開頭 '{"tables":[{"title":"","subtitle":"115年12月22日 上櫃股票變更股票面額預告表","totalCount":1,"fields":["�'
+           ⚠ 沒有列 ⇒ ⛔ 不可以讀成「這條路不通」（可能要 POST／要參數／是 js 空殼）
         https://www.tpex.org.tw/www/en-us/bulletin/pvChgAnn
            [形狀] 345 bytes｜中文 0 字｜<tr> 0 個｜js 0 支｜開頭 '{"tables":[{"title":"","subtitle":"2026/12/22 Change of Par Value Announcement","totalCount":0,"fields":["Code","Name","'
            ⚠ 沒有列 ⇒ ⛔ 不可以讀成「這條路不通」（可能要 POST／要參數／是 js 空殼）
@@ -318,8 +320,8 @@
          t>.hide");popupWindow.open(e.html())}));
       ── 第 3 段（1,097 字）
          (function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$
-         params={r:'a6dcbe735c7a490e',t:'MTc5NzkxNzUyNQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).
-         origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6dcbe735c7a490e',a=document.createElement('script');a.src=o?new URL(u,o).href:
+         params={r:'a6dfe5227d6d02f9',t:'MTc5Nzk1MDU2Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).
+         origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6dfe5227d6d02f9',a=document.createElement('script');a.src=o?new URL(u,o).href:
          u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('if
          rame');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild
          (a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechang
@@ -330,10 +332,10 @@
       data-format = 'print'
       data-start = '20190909'
      ── ⭐ 照它自己寫的形狀打一發（`API_PATTERN="/www/{LANG}/{ACTION}"` ⇒ `/www/<lang>/<action>`）
-        https://www.tpex.org.tw/www/zh-tw/bulletin/pvChgRslt　⛔ HTTP 525 <none> | {"type":"https://developers.cloudflare.com/support/troublesh...tle":"Error 525: SSL handshake failed","status":525,"detail":"The SSL/TLS hand　⇒ ⚠ 取不回來**不等於**它不存在
-        https://www.tpex.org.tw/www/en-us/bulletin/pvChgRslt
-           [形狀] 1,115 bytes｜中文 0 字｜<tr> 6 個｜js 0 支｜開頭 '{"date":"20261222~20261228","tables":[{"title":"","totalCount":1,"fields":["Resume Trading Date","Code","Name","Closing '
+        https://www.tpex.org.tw/www/zh-tw/bulletin/pvChgRslt
+           [形狀] 849 bytes｜中文 99 字｜<tr> 6 個｜js 0 支｜開頭 '{"date":"20261222~20261228","tables":[{"title":"","totalCount":1,"fields":["恢復買賣日期","證券代號","證券�'
            ⭐ 有列 ⇒ 下一步是問它吃不吃期間參數
+        https://www.tpex.org.tw/www/en-us/bulletin/pvChgRslt　⛔ HTTP 525 <none> | {"type":"https://developers.cloudflare.com/support/troublesh...tle":"Error 525: SSL handshake failed","status":525,"detail":"The SSL/TLS hand　⇒ ⚠ 取不回來**不等於**它不存在
         https://www.tpex.org.tw/www/zh_hant/bulletin/pvChgRslt
            [形狀] 11,504 bytes｜中文 754 字｜<tr> 0 個｜js 10 支　⛔ **js 空殼**｜開頭 '<!DOCTYPE html><html lang="zh-Hant-tw"><head><title>404 - 證券櫃檯買賣中心</title><meta charset="utf-8"><meta na'
            ⚠ 沒有列 ⇒ ⛔ 不可以讀成「這條路不通」（可能要 POST／要參數／是 js 空殼）

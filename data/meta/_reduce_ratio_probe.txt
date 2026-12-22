@@ -478,6 +478,6 @@ https://www.twse.com.tw/rwd/zh/exRight/TWT48U
 ⇒ 而 TWTAUU 若真的有 `漲停價格／跌停價格` ⇒ `factor_limit_check` 可以
    從『拿歷史推論有沒有 ±10% 上限』換成**直接比官方給的漲跌停**
 
-✗ 2026-12-22T04:57:18Z **這一趟沒有跑到 reduce_ratio_probe.py**
+✗ 2026-12-22T14:56:18Z **這一趟沒有跑到 reduce_ratio_probe.py**
   （迴圈的時間預算 1440 秒用完了）
   ⛔ 這一份是上一趟的內容 ⇒ ⚠ 不要當成「這一趟結果沒變」。
