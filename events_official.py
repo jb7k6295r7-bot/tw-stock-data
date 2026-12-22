@@ -310,6 +310,9 @@ TD_HEAD = ["date", "stock_id", "name", "kind", "cash_div", "free_shares_per_1000
            "cap_increase_per_1000", "value", "src"]
 TD_WANT = {"cash": "(每股配發現金股利)除息", "free": "A. 按普通股股東持股比例每千股無償配股", "shares": "C. (有償) 現金增資",
            "price": "每股認購金額", "per": "按股東持股比例每千股認購"}
+# 特別股（2002A…）是另一種版面：沒有現增總股數那一欄，配股／認股都是「按特別股股東持股比例」
+TD_PREF = {"cash": TD_WANT["cash"], "free": "F. 按特別股股東持股比例每千股無償配股", "shares": None,
+           "price": "每股認購金額", "per": "G. 按特別股股東持股比例每千股有償認股"}
 
 
 def unit(s):
@@ -325,10 +328,11 @@ def parse_detail(d, sid):
     """→ (名稱, 現金, 每千股無償配股, 現增股數, 認購價, 每千股認購)；官方說無資料 ⇒ None。"""
     if "無相關" in str(d.get("stat")):
         return None
-    f, data = table(d, ["股票代號"] + list(TD_WANT.values()))
+    w = TD_PREF if TD_PREF["free"] in [str(x).strip() for x in d.get("fields") or []] else TD_WANT
+    f, data = table(d, ["股票代號"] + [x for x in w.values() if x])
     if len(data) != 1 or data[0][f.index("股票代號")].strip() != sid:
         raise RuntimeError(f"不是 {sid} 的明細：{data[:1]}")
-    return (data[0][f.index("股票名稱")].strip(), *(unit(data[0][f.index(w)]) for w in TD_WANT.values()))
+    return (data[0][f.index("股票名稱")].strip(), *(unit(data[0][f.index(x)]) if x else "" for x in w.values()))
 
 
 def exright_events():
