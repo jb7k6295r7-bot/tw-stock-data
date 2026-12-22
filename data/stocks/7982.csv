@@ -1,3 +1,4 @@
 date,stock_id,name,market,open,high,low,close,volume,amount,change,limit,shares,transactions,price_basis,last_price,valid_bar
 2026-12-18,7982,森森燒肉,emerging,,56.8,52.3,54.07,32136,1737594,,,,,均價/額推算,53,1
 2026-12-21,7982,森森燒肉,emerging,,53,48.75,50.37,31986,1611135,-3.70,,,,均價/額推算,50.9,1
+2026-12-22,7982,森森燒肉,emerging,,52.6,49.3,50.26,23478,1180004,-0.11,,,,均價/額推算,49.3,1
