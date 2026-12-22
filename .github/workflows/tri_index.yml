@@ -14,6 +14,9 @@ on:
       start:
         description: "起月 YYYY-MM（空＝上個月；回補全部填 2003-01，約 286 發、20 分鐘）"
         default: ""
+      ohlc_start:
+        description: "開高低收的起月 YYYY-MM（空＝上個月；全部回補填 1999-01，約 25 分鐘）"
+        default: ""
 
 permissions:
   contents: write
@@ -52,6 +55,20 @@ jobs:
         run: |
           S="${{ inputs.start }}"
           if [ -n "$S" ]; then python tri_index.py --start "$S" --sleep 4; else python tri_index.py --sleep 4; fi
+
+      # ⭐ 2026-12-22（情報 1222-0302）：加權、櫃買開高低收；平常由 daily.yml 抓，這裡是第二次機會＋回補入口
+      #   兩個來源是不同主機 ⇒ 同時跑（各自的間隔照舊 4 秒）
+      - name: 抓大盤開高低收
+        if: always()
+        run: |
+          python selftest_index_ohlc.py
+          S="${{ inputs.ohlc_start }}"; A=""; [ -n "$S" ] && A="--start $S"
+          RC=0
+          ( python index_ohlc.py --only tpex --sleep 4 $A > /tmp/tpex.log 2>&1 || exit 1 ) & P=$!
+          python index_ohlc.py --only twse --sleep 4 $A || RC=1
+          wait $P || RC=1
+          cat /tmp/tpex.log
+          exit $RC
 
       - name: Commit 回 repo
         if: always()
