@@ -325,9 +325,11 @@ def unit(s):
 
 
 def parse_detail(d, sid):
-    """→ (名稱, 現金, 每千股無償配股, 現增股數, 認購價, 每千股認購)；官方說無資料 ⇒ None。"""
+    """→ (名稱, 現金, 每千股無償配股, 現增股數, 認購價, 每千股認購)；官方說無資料、或換股權利證書 ⇒ None。"""
     if "無相關" in str(d.get("stat")):
         return None
+    if "債券換股權利證書增資除權" in [str(x).strip() for x in d.get("fields") or []]:
+        return None  # 換股權利證書（2352Y、3037W、2418U）：只有「每千股補發／現金持股」，沒有股利欄
     w = TD_PREF if TD_PREF["free"] in [str(x).strip() for x in d.get("fields") or []] else TD_WANT
     f, data = table(d, ["股票代號"] + [x for x in w.values() if x])
     if len(data) != 1 or data[0][f.index("股票代號")].strip() != sid:

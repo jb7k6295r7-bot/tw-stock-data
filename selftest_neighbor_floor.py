@@ -104,6 +104,25 @@ def main():
     finally:
         shutil.rmtree(d, ignore_errors=True)
 
+    print("\n── ⑥之二 階梯上升的前一天不算塌；而連續塌掉照樣抓得到 ──")
+
+    def scan(ns):
+        t = tempfile.mkdtemp(prefix="nf3_")
+        try:
+            for i, n in enumerate(ns):          # 2016-06-06 起只放平日
+                day = f"2016-06-{(6, 7, 8, 9, 10, 13, 14, 15, 16, 17, 20, 21)[i]:02d}"
+                io.open(os.path.join(t, f"{day}.csv"), "w", encoding="utf-8").write("a\n" + "1\n" * n)
+            return FC.scan_feed(t)
+        finally:
+            shutil.rmtree(t, ignore_errors=True)
+    bad, st = scan([260] * 6 + [836] * 6)
+    ck("標的放寬（260 ⇒ 836）⇒ 前一天進「階梯上升前」，不算殘缺",
+       not bad and st["階梯上升前（另計）"] == 1, str(st))
+    bad, st = scan([836] * 5 + [100, 100] + [836] * 5)
+    ck("連兩天塌掉 ⇒ 兩天都抓到", len(bad) == 2, str(st))
+    bad, st = scan([836] * 6 + [100] * 6)
+    ck("一路塌下去 ⇒ 第一天一定抓到", bool(bad) and bad[0]["date"] == "2016-06-14", str(st))
+
     print("\n── ⑦ `day_rows`：扣表頭、讀不到不爆 ──")
     d = tempfile.mkdtemp(prefix="nf2_")
     try:
