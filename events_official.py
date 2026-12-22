@@ -8,7 +8,7 @@
   shorthalt ⇒ data/meta/short_halt/{twse,tpex}.csv      停券起日（＝最後回補日）、迄日、原因
       TWSE rwd/zh/marginTrading/BFI84U2｜TPEx www/zh-tw/margin/term（一發一年）
   revfiled  ⇒ data/meta/revenue_filed/<申報年月>.csv     月營收逐家申報日期＋時間（到秒）
-      MOPS 公告快易查 ezsearch_query，PRO_ITEM=F22（月營業收入）｜每發上限 1,000 列、超過會安靜截斷 ⇒ 撞頂就切半
+      MOPS 公告快易查 ezsearch_query，PRO_ITEM=F22（月營業收入）｜每發上限 1,000 列、超過會安靜截斷 ⇒ 撞頂就切半｜2012 以前官方查無
       ⛔ 查不到已下市公司（2311、2325、5305、3697 實測 0 列）⇒ 有存活者偏差
       ⛔ 公司更正申報後，官方只留【最後一次】的時間（9 月期在 11 月更正的 19 家，10 月那筆全都不見）
         ⇒ 回補的歷史＝最後一次申報；2026-12-22 起每天收、只增不刪 ⇒ 第一次也留得住（同家同期取最早那列）
@@ -190,7 +190,7 @@ def months(s, e):
 
 def revfiled(a, today):
     rc, prev = 0, today.replace(day=1) - datetime.timedelta(days=1)
-    for ym in months(a.start or prev.isoformat()[:7], today):
+    for ym in months(max(a.start or prev.isoformat()[:7], "2013-01"), today):
         path = os.path.join(META, "revenue_filed", ym + ".csv")
         if os.path.exists(path) and ym < prev.isoformat()[:7] and not a.force:
             continue
