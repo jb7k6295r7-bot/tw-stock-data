@@ -91,6 +91,9 @@ DF = ["股票代號", "股票名稱", "(每股配發現金股利)除息", "(增�
 DD = {"stat": "ok", "fields": DF, "data": [["1229  ", "聯華   ", "1.3 元／股", "", "50 股", "0 股", "0 股", "0 元／股", "0 股", "0 股", "0 股", "0.00000000 股"]]}
 ck("明細", E.parse_detail(DD, "1229") == ("聯華", "1.3", "50", "0", "0", "0.00000000"))
 ck("明細：別檔的 ⇒ 丟；無資料 ⇒ None", raises(E.parse_detail, DD, "1230") and E.parse_detail({"stat": "無相關資料"}, "2311") is None)
+DP = {"stat": "ok", "fields": ["股票代號", "股票名稱", "(每股配發現金股利)除息", "(增資配股) 除權", "F. 按特別股股東持股比例每千股無償配股", "G. 按特別股股東持股比例每千股有償認股", "每股認購金額"],
+      "data": [["2002A ", "中鋼特", "1.4 元／股", "", "43 股", "0 股", "0 元／股"]]}
+ck("明細：特別股版面（現增總股數官方沒有 ⇒ 空白，⛔ 不是 0）", E.parse_detail(DP, "2002A") == ("中鋼特", "1.4", "43", "", "0", "0"))
 with tempfile.TemporaryDirectory() as T:
     E.META, E.ROOT = os.path.join(T, "data", "meta"), T
     os.makedirs(os.path.join(T, "data", "universe", "exright"))
