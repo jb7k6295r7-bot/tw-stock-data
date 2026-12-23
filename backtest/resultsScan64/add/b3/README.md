@@ -12,3 +12,8 @@
 3. S68：成交股數用 stocks 日檔；在當沖檔裡、當天沒有成交量的日子（當沖也都是 0）不算進那 15 日。官方當沖大於成交量的 3 筆已排除（2 筆落在本窗）。
 
 結果見 `freq_b3.csv`、`degen_b3_summary.csv`、`freqmonthly/`。
+
+## 報酬（seq546 核可後，2026-12-23）
+- 程式 `../code/returns_b3.py`（由 returns_add.py 改：÷76、S69 對有值者），先用它重現已入庫的 result_b2（6 列 30 欄 0 不符）；獨立核對 `returns_b3_check.py` 0 不符。
+- `result_b3.csv`、`returns_monthly/`。確認段 0.05÷76 四格都「分不出」；95% 標籤也都「分不出」。
+- S71a 後組（Q5）沒有股票：六成的值是 0、同分取平均名次 ⇒ Q1−Q5 算不出來，照實留空。
