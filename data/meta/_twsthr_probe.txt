@@ -1,4 +1,4 @@
-# ⏱ 這一趟：2026-12-23T06:00:53+08:00（台北）｜ref claude/financial-market-analysis-mmm5kf｜Actions｜run 51179020883
+# ⏱ 這一趟：2026-12-23T11:17:26+08:00（台北）｜ref claude/financial-market-analysis-mmm5kf｜Actions｜run 51234331022
 # twsthr_probe.py 的輸出。這是探針結果，不是資料。
 # 網址（使用者提供）：https://norway.twsthr.info/StockHolders.aspx
 # ⛔ 第三方彙整站，不是官方——級距文字只是線索，歷史要跟官方交叉核對過才算數。
