@@ -18,6 +18,7 @@ for a in (.1, .5, .8, .9): T1[f"改了多少_{int(a * 100)}分位"] = q.quantile
 print(T1.round(4).to_string()); T1.round(5).to_csv(OUT + "/B17_filings.csv", encoding="utf-8-sig")
 by = {c: d.sort_values("av") for c, d in X.groupby("chain")}
 es = [int(e) for e in R["ms"] if "2016-01" <= ds[e][:7] <= "2026-08"]; S = C3.mom_scores(); BUY, KEEP, _ = K.rank_tables(S, M5); rows, G5, prev, ind = [], {}, set(), []
+VV = {}
 for e in es:
     d = e - 1; mem = np.flatnonzero(M5[d] if ds[d] >= "2016-01-01" else M5[e]); lo = np.searchsorted(ds, str((cal[d] - pd.DateOffset(years=1)).date())); v, st = {}, dict(無對照公司=0, 十二個月內沒有年報=0, 最近一份不可比=0)
     for j in mem:
@@ -29,6 +30,7 @@ for e in es:
         v[j] = (z.chg.iloc[-1], z.jac.iloc[-1])
     o = sorted(v, key=lambda j: (v[j][0], tick[j])); n = len(o); grp = {j: 1 + k * 5 // n for k, j in enumerate(o)}; o2 = sorted(v, key=lambda j: (-v[j][1], tick[j])); g2 = {j: 1 + k * 5 // n for k, j in enumerate(o2)}; top = {j for j in o if grp[j] == 5}; G5[e] = top
     sec = pd.Series([K_ for K_ in (A4.sector_at(R["sec"], tick[j], int(np.datetime64(ds[d], "D").astype(np.int64)))[0] for j in top)]).fillna("不明").astype(str); ind.append(sec.value_counts()); bn = BUY.get(e, [])
+    VV[e] = v                                             # 供報酬程式讀同一份分組
     rows.append(dict(持有月=ds[e][:7], 指數內=len(mem), 可排=n, **st, 最少組=sum(x == 1 for x in grp.values()), 最多組=len(top), 最多組下限=v[o[(4 * n + 4) // 5]][0] if n else np.nan, 最多組與上月相同=len(top & prev) / max(len(top), 1) if prev else np.nan, Jaccard最多組相同=len(top & {j for j in o if g2[j] == 5}) / max(len(top), 1), C3s前10檔數=len(bn), 前10落在最多組=len(set(bn) & top), 前10不可排=len([j for j in bn if j not in grp]))); prev = top
 T = pd.DataFrame(rows); T.round(5).to_csv(OUT + "/B17_monthly.csv", index=False, encoding="utf-8-sig"); print(T.describe().loc[["count", "mean", "min", "max"]].T.round(4).to_string()); s = pd.concat(ind, axis=1).fillna(0).mean(axis=1).sort_values(ascending=False); print("最多組平均產業檔數", s.round(1).to_dict()); s.round(2).rename("平均檔數").to_csv(OUT + "/B17_top_sector.csv", encoding="utf-8-sig")
 # 乙：只看名單，不看淨值

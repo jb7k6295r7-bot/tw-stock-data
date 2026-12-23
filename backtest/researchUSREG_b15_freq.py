@@ -23,6 +23,7 @@ for g_, f_ in ((5, "cik_map"), (4, "cik_map_sp400")):                           
 def cik(t, d, s5): z = [c for a, b, c in CM.get((5 if s5 else 4, t), []) if a <= d < b]; assert len(set(z)) <= 1, (t, d, z); return z[0] if z else None
 R = K.rworld(); Wd = R["Wd"]; cal = R["cal"]; ds = np.array([str(x)[:10] for x in cal]); tick = [str(x) for x in Wd["tick"]]; m5, m4 = R["memb"]["只500"], R["memb"]["只400"]
 es = [int(e) for e in R["ms"] if "2016-01" <= ds[e][:7] <= "2026-08"]; rows, prev, bad, allv, ind = [], (set(), set()), [], [], {0: [], 9: []}
+VV = {}
 for e in es:
     d = e - 1; u = e if ds[d] < "2016-01-01" else d; mem = np.flatnonzero(m5[u] | m4[u]); v = {}; c = dict(沒有股數=0, 最近一季太舊=0, 找不到四季前=0, 類股不同=0)
     for j in mem:
@@ -40,6 +41,7 @@ for e in es:
     o = sorted(v, key=lambda j: (v[j], tick[j])); n = len(o); grp = {j: k * 10 // n for k, j in enumerate(o)}; lo, hi = ({j for j in o if grp[j] == q} for q in (0, 9)); x = np.array([v[j] for j in o]); allv.append(pd.DataFrame(dict(年=ds[e][:4], ns=x)))
     bad += [(ds[e][:7], tick[j], round(v[j], 3)) for j in o if abs(v[j]) > np.log(1.8)]
     for q, s_ in ((0, lo), (9, hi)): ind[q].append(pd.Series([A4.sector_at(R["sec"], tick[j], int(np.datetime64(ds[d], "D").astype(np.int64)))[0] for j in s_]).fillna("不明").astype(str).value_counts())
+    VV[e] = v                                             # 供報酬程式讀同一份分組
     rows.append(dict(持有月=ds[e][:7], 母體=len(mem), 可排=n, **c, 買回組=len(lo), 增發組=len(hi), 買回組SP400比例=np.mean([bool(m4[u, j]) for j in lo]), 買回組平均NS=np.mean([v[j] for j in lo]), 增發組中位NS=np.median([v[j] for j in hi]), NS為0的檔數=int((np.abs(x) < 1e-3).sum()), 買回組與上月相同=len(lo & prev[0]) / len(lo) if prev[0] else np.nan, 增發組與上月相同=len(hi & prev[1]) / len(hi) if prev[1] else np.nan)); prev = (lo, hi)
 T = pd.DataFrame(rows); print(st); print(T.describe().loc[["count", "mean", "min", "max"]].T.round(4).to_string()); T.round(5).to_csv(OUT + "/B15_monthly.csv", index=False, encoding="utf-8-sig")
 A_ = pd.concat(allv); Y = A_.groupby("年").ns.quantile([.01, .1, .5, .9, .99]).unstack().round(4); Y["每月平均可排"] = T.groupby(T.持有月.str[:4]).可排.mean().round(0); print(Y.to_string()); Y.to_csv(OUT + "/B15_yearly.csv", encoding="utf-8-sig")
