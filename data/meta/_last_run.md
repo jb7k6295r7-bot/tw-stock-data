@@ -1704,13 +1704,13 @@
 
 ## feeds:daytrade　✗ 有問題
 
-最後執行：2026-12-23T09:09:34+08:00（台北）｜觸發 workflow_dispatch｜全市場 feed 回補（手動）｜ref main｜run 51083276694
+最後執行：2026-12-23T09:34:48+08:00（台北）｜觸發 workflow_dispatch｜全市場 feed 回補（手動）｜ref main｜run 51083276694
 
-- **區間**：2025-01-01 ~ 2025-12-31｜待處理 243 天
-- **結果**：有資料 242 天、無資料/休市 0 天、失敗 1 天
+- **區間**：2026-01-01 ~ 2026-12-22｜待處理 229 天
+- **結果**：有資料 228 天、無資料/休市 0 天、失敗 1 天
 - **官方公式**：這一趟的回應裡沒有 `formula` 鍵（⛔ 不是「官方沒有公式」，只是這幾張表沒給）
 - **⭐ 記進台帳的「問到了、那天沒資料」**：0 天（這一趟沒有任何一天是『問到了但沒資料』）
-- **⛔ 最後一則「沒問到」的原因**：失敗(URLError: <urlopen error [Errno -5] No address associated with hostname>)｜URL=www.twse.com.tw/rwd/zh/dayTrading/TWTB4U?date=20250904&selectType=All&response=json
+- **⛔ 最後一則「沒問到」的原因**：失敗(URLError: <urlopen error [Errno -5] No address associated with hostname>)｜URL=www.twse.com.tw/rwd/zh/dayTrading/TWTB4U?date=20260504&selectType=All&response=json
 
 檢查：
 - ok　台帳寫得進去　（沒有要寫的或已寫入）
