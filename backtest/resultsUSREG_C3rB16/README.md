@@ -8,4 +8,5 @@
 # 報酬（裁定 seq550 核後跑）
 - B16：researchUSREG_b16.py（獨立核對 *_check.py：三格年化、回落、比值四位小數全同）。判定待裁定
 - C3r：researchUSREG_c3r.py，只描述、N＋0；排名與撮合用原 C3s 正式引擎（世界檔到 2026-11-30，資料 a0a68eabc），分數用 934bea5843。獨立核對年化 19.20% 對 19.27%，差在 HCP 2019-11 改代號被引擎當下市
-- 正式引擎的資料當時缺 7 個代號（CBS、DISCA、KVUE、PARA、QRVO、VIAC、WBD），兩版同缺
+- ⚠ 更正（12-24）：先前寫「正式引擎缺 7 個代號」只對 10、11 月底的快照（4ce82bd99、a0a68eabc）成立；C3s 正式紀錄用的 881c86a 有這 7 檔。改用 us-stock-data main 0b381d96e8（截到 2026-11-30）重算：C3s 年化、回落、比值、出場筆、每月持股和正式紀錄全同（C3s_resnap.csv，程式 researchUSC3s_resnap.py）
+- C3r 三張表已換成 0b381d96e8 的世界檔重跑（年化 19.27% → 19.39%）
