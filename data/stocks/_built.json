@@ -1,1 +1,1 @@
-{"kind": "price", "rows": 5818295, "src": {"bytes": 625465814, "files": 2918, "last": "2026-12-23"}, "valid_bar": {"from": {"bytes": 625465814, "files": 2918, "last": "2026-12-23"}, "rule": "有列 且 price_basis != 無成交 且 close 非空", "version": "v1"}}
+{"kind": "price", "rows": 5818295, "src": {"bytes": 625478004, "files": 2918, "last": "2026-12-23"}, "valid_bar": {"from": {"bytes": 625478004, "files": 2918, "last": "2026-12-23"}, "rule": "有列 且 price_basis != 無成交 且 close 非空", "version": "v1"}}
