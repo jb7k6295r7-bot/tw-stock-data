@@ -76,7 +76,49 @@ def verdict(rec, key):
     return None
 
 
+def inst_cut_cases():
+    """① 2026-12-01 起扣避險再比：⛔ 舊日子不扣、缺官方避險不判、非避險那塊錯了仍要抓到。"""
+    import shutil
+    old, tmp = C._ROOT, tempfile.mkdtemp()
+    try:
+        C._ROOT = tmp
+        for k in ("inst", "daily", "instamt"):
+            os.makedirs(os.path.join(tmp, "universe", k))
+        os.makedirs(os.path.join(tmp, "history"))
+
+        def day(d, total, hedge, mk_total, mk_hedge):
+            """收盤價 100；total／hedge 單位股，mk_* 單位元。"""
+            w = lambda k, s: io.open(os.path.join(tmp, "universe", k, d + ".csv"), "w",
+                                     encoding="utf-8").write(s)
+            w("inst", f"date,stock_id,total,dealer_hedge\n{d},1101,{total},{hedge}\n")
+            w("daily", f"stock_id,close\n1101,100\n")
+            if mk_hedge is not None:
+                w("instamt", f"date,investor,buy,sell,net\n{d},自營商(避險),0,0,{mk_hedge}\n")
+            io.open(os.path.join(tmp, "history", "market_inst.csv"), "w", encoding="utf-8").write(
+                f"date,foreign,trust,dealer,total\n{d},0,0,0,{mk_total}\n")
+            rec = Rec()
+            C.inst_check(rec)
+            return rec
+
+        e8 = 100_000_000
+        # 逐檔 500 億（其中避險 100 億）；官方合計 400 億＋避險 10 億
+        a = dict(total=5 * e8, hedge=1 * e8, mk_total=410 * e8, mk_hedge=10 * e8)
+        k = "三大法人逐檔加總與大盤合計相符"
+        got = lambda rec: verdict(rec, k)
+        ck("① 切換日起：只有避險口徑不同 ⇒ 過", got(day("2026-12-01", **a)) is True)
+        ck("① 切換日前一天：同一組數字 ⇒ 不過（⛔ 舊日子不可以跟著扣）",
+           got(day("2026-11-30", **a)) is False)
+        ck("① 切換日起：非避險那塊錯 25% ⇒ 仍抓到",
+           got(day("2026-12-02", **dict(a, mk_total=330 * e8))) is False)
+        ck("① 缺官方避險金額 ⇒ 不判（⛔ 不當成 0 去判）",
+           got(day("2026-12-03", **dict(a, mk_hedge=None))) is None)
+    finally:
+        C._ROOT = old
+        shutil.rmtree(tmp)
+
+
 def main():
+    inst_cut_cases()
     print("=" * 64)
     print("crosscheck ④ 除權息官方恆等式（不連網）")
     print("=" * 64)
