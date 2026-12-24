@@ -1,4 +1,4 @@
-# ⏱ 這一趟：2026-12-25T03:14:39+08:00（台北）｜ref claude/financial-market-analysis-mmm5kf｜Actions｜run 51649450216
+# ⏱ 這一趟：2026-12-25T03:47:17+08:00（台北）｜ref claude/financial-market-analysis-mmm5kf｜Actions｜run 51653946922
 # tdcc_probe.py 的輸出。這是探針結果，不是資料。
 # 端點：https://opendata.tdcc.com.tw/getOD.ashx?id=1-5
 
@@ -119,9 +119,9 @@
     → 股數全過、只有人數不符：**這是來源自己的性質，不是欄位錯位**（錯位會兩欄一起壞）。要不要放寬，看上面 17 列的實際數字再決定。
 
 [13] ★★★ 查詢頁 ajax，這次帶 Cookie（第 7 節那四發都沒帶）
-  ✓ 查詢頁 70,014 bytes｜**拿到 1 個 Cookie**：['JSESSIONID']
+  ✓ 查詢頁 70,018 bytes｜**拿到 1 個 Cookie**：['JSESSIONID']
   form 欄位 7 個（**逐字連值**）：
-    SYNCHRONIZER_TOKEN = '607068f1-ea87-4af4-81d1-c2ec3df3a20f'
+    SYNCHRONIZER_TOKEN = 'a6d5cf81-a109-4f64-82b3-5f2e21c6a18d'
     SYNCHRONIZER_URI = '/portal/zh/smWeb/qryStock'
     firDate = '20261218'
     method = 'submit'
@@ -207,7 +207,7 @@
 
   ── 查詢頁 /investor/ 變體：https://www.tdcc.com.tw/portal/zh/investor/smWeb/qryStock
      ✓ 70,018 bytes｜CSV 561 列｜**相異資料日期 0 個** []
-       「小-大」數字對 2 個｜**最長連續鏈 1 段**｜「N 以上」0 個
+       「小-大」數字對 3 個｜**最長連續鏈 1 段**｜「N 以上」0 個
        （接不成鏈，最長只有 1 段——這些多半是電話或代碼，不是級距）
 
   ── 另一台主機的開放資料：https://smart.tdcc.com.tw/opendata/getOD.ashx?id=1-5
