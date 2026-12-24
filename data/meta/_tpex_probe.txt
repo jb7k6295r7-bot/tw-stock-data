@@ -1,4 +1,4 @@
-# ⏱ 這一趟：2026-12-23T14:43:31+08:00（台北）｜ref main｜Actions｜run 51265060456
+# ⏱ 這一趟：2026-12-25T03:15:38+08:00（台北）｜ref claude/financial-market-analysis-mmm5kf｜Actions｜run 51649450216
 # tpex_probe.py 的輸出。這是端點目錄，不是資料。
 # 來源：https://www.tpex.org.tw/openapi/swagger.json
 
@@ -296,28 +296,33 @@
   ── /tpex_trading_volume_ratio｜上櫃歷史類股成交價量比重
      ✓ 3,527 bytes｜28 筆
      欄位：['Date', 'Sector', 'TradeAmount', 'TradeWeight', ' NumberOfSharesTraded']
-     首列：{'Date': '1151222', 'Sector': '光電業', 'TradeAmount': '3658119081', 'TradeWeight': '4.97', ' NumberOfSharesTraded': '41109991'}
+     首列：{'Date': '1151224', 'Sector': '光電業', 'TradeAmount': '2270884163', 'TradeWeight': '3.54', ' NumberOfSharesTraded': '24531861'}
 
   ── /tpex_3insti_qfii_industry｜上櫃各類股僑外資及陸資持股比例表
-     ✓ 5,185 bytes｜28 筆
+     ✓ 5,187 bytes｜28 筆
      欄位：['Date', 'Industry', 'NumberOfCompanies', 'NumberOfSharesIssued', 'CurrentlySharesOC/FIHeld', 'PercentageOfSharesOC/FMIHeld']
-     首列：{'Date': '1151222', 'Industry': '光電業', 'NumberOfCompanies': '48', 'NumberOfSharesIssued': '5242021494', 'CurrentlySharesOC/FIHeld': '915776749', 'PercentageOfSharesOC/FMIHeld': '17.47%'}
+     首列：{'Date': '1151224', 'Industry': '光電業', 'NumberOfCompanies': '48', 'NumberOfSharesIssued': '5242021494', 'CurrentlySharesOC/FIHeld': '910560280', 'PercentageOfSharesOC/FMIHeld': '17.37%'}
      類股相關欄的值（前 12）：['Industry=光電業', 'Industry=其他', 'Industry=其他電子業', 'Industry=化學工業', 'Industry=半導體業', 'Industry=塑膠工業', 'Industry=居家生活', 'Industry=建材營造', 'Industry=數位雲端', 'Industry=文化創意業', 'Industry=油電燃氣業', 'Industry=生技醫療']
 
 [7] ★ 沒有中文名的上櫃類股代碼：拿官方產業別欄對對看（只量不寫）
-  industry.csv 的 tpex：899 檔／28 個代碼；名稱空白的代碼 []（[] 檔）
+  industry.csv 的 tpex：890 檔／28 個代碼；名稱空白的代碼 ['32', '33']（[26, 4] 檔）
   官方 mopsfin_t187ap05_OA：900 筆，帶得出代號＋產業別的 900 檔，相異產業別 28 個
 
   ── 先驗方法：有中文名的代碼，官方產業別對不對得上 ──
-     對得上 26／對不上 2／官方沒收到成員 0（共 28 個有名稱的代碼）
+     對得上 25／對不上 1／官方沒收到成員 0（共 26 個有名稱的代碼）
        ✗ 17 本庫「金融保險」／官方多數「金融業」（9/9）
-       ✗ 33 本庫「農業科技業」／官方多數「農業科技」（4/4）
      ── 分群一致性（不看名稱，只看分組）──
-        成員全歸到同一格的代碼 28／被拆成多格的 0／多個代碼共用同一格 0
+        成員全歸到同一格的代碼 26／被拆成多格的 0／多個代碼共用同一格 0
         ⇒ 官方的分群與本庫的代碼**一一對應**。此時標籤對不上只代表兩邊用字不同，不代表 join 錯。
      ⚠ 方法在已知答案上就有不合——下面的推定**一律不可採用**，即使某個代碼看起來 1:1。
 
   ── 空白代碼的對照結果 ──
+     代碼 32：26 檔，官方對到 26 檔
+       文化創意業：26/26
+       ⇒ 26/26 全對到「文化創意業」，且沒有別的代碼在用 ⇒ 看起來是 1:1，但**方法先驗沒過，仍不可採用**
+     代碼 33：4 檔，官方對到 4 檔
+       農業科技：4/4
+       ⇒ 4/4 全對到「農業科技」，且沒有別的代碼在用 ⇒ 看起來是 1:1，但**方法先驗沒過，仍不可採用**
 
   ⛔ 以上一律**不寫進 industry.csv**：這是實測推定，不是官方對照表。要不要採用是市場情報分析的決定。
 
@@ -335,7 +340,7 @@
        data-start='20190909'
      像「路徑＋查詢字串」的（2 個，逐字）：
        //fonts.googleapis.com/css2?family=Noto
-       /cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6e556a59e1e5905
+       /cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6f1ee6eedf043d6
      （抓不到 API 路徑——頁面可能是 JS 動態組的，下一輪要看它載入的 .js）
      載入的 js（下一輪要看的）：['/rsrc/asset/js/global.js', '/rsrc/asset/js/gsap.min.js', '/rsrc/asset/js/jquery-3.7.1.min.js', '/rsrc/asset/js/jquery.cookie.min.js', '/rsrc/asset/js/jquery.mousewheel.min.js', '/rsrc/asset/js/jquery.session.js', '/rsrc/asset/js/jquery.simplePagination.js', '/rsrc/js/ie.js']
        出現「恢復買賣」5 次
@@ -353,20 +358,20 @@
        data-format='print'
      像「路徑＋查詢字串」的（2 個，逐字）：
        //fonts.googleapis.com/css2?family=Noto
-       /cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6e556ab38655009
+       /cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6f1ee853d52a28b
      （抓不到 API 路徑——頁面可能是 JS 動態組的，下一輪要看它載入的 .js）
      載入的 js（下一輪要看的）：['/rsrc/asset/js/global.js', '/rsrc/asset/js/gsap.min.js', '/rsrc/asset/js/jquery-3.7.1.min.js', '/rsrc/asset/js/jquery.cookie.min.js', '/rsrc/asset/js/jquery.mousewheel.min.js', '/rsrc/asset/js/jquery.session.js', '/rsrc/asset/js/jquery.simplePagination.js', '/rsrc/js/ie.js']
        出現「面額」8 次
 
   ── 採**彈性面額**之上（興）櫃公司名冊
      https://www.tpex.org.tw/zh-tw/mainboard/listed/flexible-face-value.html
-     ✓ 20,558 bytes
+     ✓ 20,925 bytes
      inline script 2 段
      （inline script 裡沒有像在組請求的片段）
      `data-*` 屬性 0 種：
      像「路徑＋查詢字串」的（2 個，逐字）：
        //fonts.googleapis.com/css2?family=Noto
-       /cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6e556da5b4d23cc
+       /cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6f1ee86dc8af449
      （抓不到 API 路徑——頁面可能是 JS 動態組的，下一輪要看它載入的 .js）
      載入的 js（下一輪要看的）：['/rsrc/asset/js/global.js', '/rsrc/asset/js/gsap.min.js', '/rsrc/asset/js/jquery-3.7.1.min.js', '/rsrc/asset/js/jquery.cookie.min.js', '/rsrc/asset/js/jquery.mousewheel.min.js', '/rsrc/asset/js/jquery.session.js', '/rsrc/asset/js/jquery.simplePagination.js', '/rsrc/js/ie.js']
        出現「面額」12 次
@@ -443,33 +448,33 @@
 [12] ⭐⭐ 上櫃除權息計算結果／漲跌停（F2 剩下那 6 筆未證實要用）
 
   ── tpex_exright_daily｜⭐ 上櫃除權除息計算結果表（上櫃版 TWT49U）
-     ✓ 7 列｜欄位（21）：['Date', 'SecuritiesCompanyCode', 'CompanyName', 'ClosePriceBeforeExRightsDiviend', 'ExRightsDiviendQuote', 'StockDividend', 'CashDividend', 'StockDividendPlusCashDividend', 'ExRightsDiviend', 'LimitUp', 'LimitDown', 'OpeningReferencePrice', 'DividendDeductedQuote', 'CashDivdend', 'StockDivdendThousandShares', 'CashCapitalIncreaseShares', 'SubscriptionPricePerShare', 'AllocatedForPublicUnderwriting', 'SubscribedByEmployees', 'SubscribedByExistingShareholders', 'SubscribedProRataThousandShares']
+     ✓ 3 列｜欄位（21）：['Date', 'SecuritiesCompanyCode', 'CompanyName', 'ClosePriceBeforeExRightsDiviend', 'ExRightsDiviendQuote', 'StockDividend', 'CashDividend', 'StockDividendPlusCashDividend', 'ExRightsDiviend', 'LimitUp', 'LimitDown', 'OpeningReferencePrice', 'DividendDeductedQuote', 'CashDivdend', 'StockDivdendThousandShares', 'CashCapitalIncreaseShares', 'SubscriptionPricePerShare', 'AllocatedForPublicUnderwriting', 'SubscribedByEmployees', 'SubscribedByExistingShareholders', 'SubscribedProRataThousandShares']
      ⭐ ①有沒有漲跌停欄：['LimitUp', 'LimitDown', 'OpeningReferencePrice']
-     首列：{'Date': '1151223', 'SecuritiesCompanyCode': '00836B', 'CompanyName': '永豐10年A公司債', 'ClosePriceBeforeExRightsDiviend': '28.29', 'ExRightsDiviendQuote': '27.90', 'StockDividend': '0.000000', 'CashDividend': '0.392000', 'StockDividendPlusCashDividend': '0.392000', 'ExRightsDiviend': '除息', 'LimitUp': '99999.95', 'LimitDown': '0.01', 'OpeningReferencePrice': '27.90', 'DividendDeductedQuote': '27.90', 'CashDivdend': '0.39200000', 'StockDivdendThousandShares': '0.00000000', 'CashCapitalIncreaseShares': '0', 'SubscriptionPricePerShare': '0.00', 'AllocatedForPublicUnderwriting': '0', 'SubscribedByEmployees': '0', 'SubscribedByExistingShareholders': '0', 'SubscribedProRataThousandShares': '0.00000000'}
-     ⛔ ③`Date` 相異值只有 **1 種**：1151223 × 7　⇒ **它只有這一期，沒有歷史**
+     首列：{'Date': '1151224', 'SecuritiesCompanyCode': '6231', 'CompanyName': '系微', 'ClosePriceBeforeExRightsDiviend': '285.00', 'ExRightsDiviendQuote': '279.67', 'StockDividend': '5.330291', 'CashDividend': '0.000000', 'StockDividendPlusCashDividend': '5.330291', 'ExRightsDiviend': '除權', 'LimitUp': '313.50', 'LimitDown': '252.00', 'OpeningReferencePrice': '285.00', 'DividendDeductedQuote': '285.00', 'CashDivdend': '0.00000000', 'StockDivdendThousandShares': '0.00000000', 'CashCapitalIncreaseShares': '2000000', 'SubscriptionPricePerShare': '158.00', 'AllocatedForPublicUnderwriting': '200000', 'SubscribedByEmployees': '200000', 'SubscribedByExistingShareholders': '1600000', 'SubscribedProRataThousandShares': '35.04760977'}
+     ③`Date` 相異值 2 種｜最小 1151224｜最大 1151228
      ②帶 `date=20200101` 回的內容跟不帶時**完全相同** ⇒ ⛔ 參數被無視
 
   ── tpex_exright_prepost｜上櫃除權除息預告表
-     ✓ 67 列｜欄位（12）：['ExRrightsExDividendDate', 'SecuritiesCompanyCode', 'CompanyName', 'ExRrightsExDividend', 'StockDividendRatio', 'SubscriptionRatioToNewSharesIssued', 'SubscriptionPricePerShare', 'CashDividend', 'AllocatedForPublicUnderwriting', 'SubscribedByEmployees', 'SubscribedByExistingShareholders', 'SubscribedProRataInThousandShares']
+     ✓ 68 列｜欄位（12）：['ExRrightsExDividendDate', 'SecuritiesCompanyCode', 'CompanyName', 'ExRrightsExDividend', 'StockDividendRatio', 'SubscriptionRatioToNewSharesIssued', 'SubscriptionPricePerShare', 'CashDividend', 'AllocatedForPublicUnderwriting', 'SubscribedByEmployees', 'SubscribedByExistingShareholders', 'SubscribedProRataInThousandShares']
      ⭐ ①有沒有漲跌停欄：⛔ 一個都沒有
      首列：{'ExRrightsExDividendDate': '1151215', 'SecuritiesCompanyCode': '00942B', 'CompanyName': '台新美A公司債20+', 'ExRrightsExDividend': '除息', 'StockDividendRatio': '0.00000000', 'SubscriptionRatioToNewSharesIssued': '0.00000000', 'SubscriptionPricePerShare': '0.00', 'CashDividend': '0.06200000', 'AllocatedForPublicUnderwriting': '0', 'SubscribedByEmployees': '0', 'SubscribedByExistingShareholders': '0', 'SubscribedProRataInThousandShares': '0.00000000'}
-     ③`ExRrightsExDividendDate` 相異值 13 種｜最小 1151215｜最大 1160106
+     ③`ExRrightsExDividendDate` 相異值 14 種｜最小 1151215｜最大 1160111
      ②帶 `date=20200101` 回的內容跟不帶時**完全相同** ⇒ ⛔ 參數被無視
 
   ── tpex_ceil_non_trading｜上櫃漲跌停未成交資訊
-     ✓ 29 列｜欄位（9）：['Date', 'SecuritiesCompanyCode', 'CompanyName', 'ClosingPrice', 'Change', 'Tot.Trans.Vol.', 'Trans.Vol.AtUp-limitPr.', 'OrderVol.AtUp-limitPr.', 'Difference']
+     ✓ 32 列｜欄位（9）：['Date', 'SecuritiesCompanyCode', 'CompanyName', 'ClosingPrice', 'Change', 'Tot.Trans.Vol.', 'Trans.Vol.AtUp-limitPr.', 'OrderVol.AtUp-limitPr.', 'Difference']
      ⭐ ①有沒有漲跌停欄：⛔ 一個都沒有
-     首列：{'Date': '1151222', 'SecuritiesCompanyCode': '8477', 'CompanyName': '創業家', 'ClosingPrice': '15.00', 'Change': '1.35', 'Tot.Trans.Vol.': '84', 'Trans.Vol.AtUp-limitPr.': '83', 'OrderVol.AtUp-limitPr.': '99', 'Difference': '16'}
-     ⛔ ③`Date` 相異值只有 **1 種**：1151222 × 29　⇒ **它只有這一期，沒有歷史**
+     首列：{'Date': '1151224', 'SecuritiesCompanyCode': '8431', 'CompanyName': '匯鑽科', 'ClosingPrice': '43.90', 'Change': '3.95', 'Tot.Trans.Vol.': '447', 'Trans.Vol.AtUp-limitPr.': '281', 'OrderVol.AtUp-limitPr.': '509', 'Difference': '228'}
+     ⛔ ③`Date` 相異值只有 **1 種**：1151224 × 32　⇒ **它只有這一期，沒有歷史**
      ②帶 `date=20200101` 回的內容跟不帶時**完全相同** ⇒ ⛔ 參數被無視
 
   ── tpex_ipo_no_limit｜上櫃首五日無漲跌幅資訊
-     ✓ 4 列｜欄位（13）：['Date', 'SecuritiesCompanyCode', 'CompanyName', 'StartDateForStabilizationOperation', 'EndDateForStabilizationOperation', 'UnderwritingPrice', 'OverAllotmentShares', 'TransactionType', 'Underwriter', 'TradingType', 'TradingPrice', 'TradingVolume', 'CurrentDayCumulativeTradingVolume']
+     ✓ 1 列｜欄位（13）：['Date', 'SecuritiesCompanyCode', 'CompanyName', 'StartDateForStabilizationOperation', 'EndDateForStabilizationOperation', 'UnderwritingPrice', 'OverAllotmentShares', 'TransactionType', 'Underwriter', 'TradingType', 'TradingPrice', 'TradingVolume', 'CurrentDayCumulativeTradingVolume']
      ⭐ ①有沒有漲跌停欄：⛔ 一個都沒有
-     首列：{'Date': '1151222', 'SecuritiesCompanyCode': '7801', 'CompanyName': '華芸科技', 'StartDateForStabilizationOperation': '1151218', 'EndDateForStabilizationOperation': '20261218', 'UnderwritingPrice': '20261224', 'OverAllotmentShares': '100000', 'TransactionType': '主辦承銷商自營商帳戶', 'Underwriter': '9100 群益', 'TradingType': '賣', 'TradingPrice': '90.20', 'TradingVolume': '7000', 'CurrentDayCumulativeTradingVolume': '7000'}
-     ⛔ ③`Date` 相異值只有 **1 種**：1151222 × 4　⇒ **它只有這一期，沒有歷史**
-     ⛔ ③`StartDateForStabilizationOperation` 相異值只有 **1 種**：1151218 × 4　⇒ **它只有這一期，沒有歷史**
-     ⛔ ③`EndDateForStabilizationOperation` 相異值只有 **1 種**：20261218 × 4　⇒ **它只有這一期，沒有歷史**
+     首列：{'Date': '1151223', 'SecuritiesCompanyCode': '7801', 'CompanyName': '華芸科技', 'StartDateForStabilizationOperation': '1151218', 'EndDateForStabilizationOperation': '1151224', 'UnderwritingPrice': '45.20', 'OverAllotmentShares': '100,000', 'TransactionType': '主辦承銷商自營商帳戶', 'Underwriter': '9100 群益', 'TradingType': '賣', 'TradingPrice': '84.00', 'TradingVolume': '458', 'CurrentDayCumulativeTradingVolume': '458'}
+     ⛔ ③`Date` 相異值只有 **1 種**：1151223 × 1　⇒ **它只有這一期，沒有歷史**
+     ⛔ ③`StartDateForStabilizationOperation` 相異值只有 **1 種**：1151218 × 1　⇒ **它只有這一期，沒有歷史**
+     ⛔ ③`EndDateForStabilizationOperation` 相異值只有 **1 種**：1151224 × 1　⇒ **它只有這一期，沒有歷史**
      ②帶 `date=20200101` 回的內容跟不帶時**完全相同** ⇒ ⛔ 參數被無視
 
 [13] ⭐⭐ 上櫃融資融券的「備註」欄，歷史日期回不回
@@ -541,20 +546,20 @@
            [GET stkno+year] ✓ JSON 506 bytes
               頂層鍵 ['date', 'flagField', 'stat', 'tables']
               ⭐ 平常被丟掉的鍵：['date', 'flagField', 'stat']
-                ── date：20261223
+                ── date：20261225
                 ── flagField：張數
                 ── stat：ok
            [POST stkno+year] ✓ JSON 506 bytes
               ⇒ ⭐ 跟前面某一發**逐位元相同**（⛔ 那代表這兩套參數裡至少有一套沒生效）
               頂層鍵 ['date', 'flagField', 'stat', 'tables']
               ⭐ 平常被丟掉的鍵：['date', 'flagField', 'stat']
-                ── date：20261223
+                ── date：20261225
                 ── flagField：張數
                 ── stat：ok
            ── ⭐ **原始回應整份**（GET code+date）（⛔ 不是開頭 160 字）──
               {"stat":"參數輸入錯誤"}
            ── ⭐ **原始回應整份**（GET stkno+year）（⛔ 不是開頭 160 字）──
-              {"tables":[{"title":"null ","fields":["年","月","收市最高價","收市最低價","收市平均價","成交筆數","成交金額仟元(A)","成交張數(B)","成交週轉率(%)"],"data":[],"date":2026,"totalCount":0,"code":null,"name":"","subtitle":"每月個股交易情形查詢","notes":["ETF證券代號第六碼為K、C者，表示該ETF以外幣交易，其一交易單位(張)應為100受益權或其整倍數，請詳其公開說明書。"]}],"date":"20261223","stat":"ok","flagField":"張數"}
+              {"tables":[{"title":"null ","fields":["年","月","收市最高價","收市最低價","收市平均價","成交筆數","成交金額仟元(A)","成交張數(B)","成交週轉率(%)"],"data":[],"date":2026,"totalCount":0,"code":null,"name":"","subtitle":"每月個股交易情形查詢","notes":["ETF證券代號第六碼為K、C者，表示該ETF以外幣交易，其一交易單位(張)應為100受益權或其整倍數，請詳其公開說明書。"]}],"date":"20261225","stat":"ok","flagField":"張數"}
            ⇒ ⭐ 相異回應 **2** 種／四種打法（⚠ 只有 1 種 ⇒ 參數根本沒被讀，第二點①）
            ── ⭐ `date` 的**格式**掃描（⛔ 名字已經從頁面讀到了）──
               date='2024'         stat='ok'｜回顯 code='6488'｜totalCount=12｜inner date=2024　⭐⭐ **中了**
@@ -563,7 +568,7 @@
               date='113'          stat='參數輸入錯誤'｜回顯 code=None｜totalCount=None｜inner date=None
               date='2024/01/01'   stat='參數輸入錯誤'｜回顯 code=None｜totalCount=None｜inner date=None
               date='20240101'     stat='參數輸入錯誤'｜回顯 code=None｜totalCount=None｜inner date=None
-              date='113/01/01'    ⛔ HTTPError: HTTP 520 <none>
+              date='113/01/01'    stat='參數輸入錯誤'｜回顯 code=None｜totalCount=None｜inner date=None
               date='2024/01'      stat='參數輸入錯誤'｜回顯 code=None｜totalCount=None｜inner date=None
               date='11301'        stat='參數輸入錯誤'｜回顯 code=None｜totalCount=None｜inner date=None
 
@@ -590,11 +595,16 @@
               ⭐ 平常被丟掉的鍵：['flagField', 'stat']
                 ── flagField：張數
                 ── stat：ok
-           [POST stkno+year] ⛔ HTTPError: HTTP 522 <none>
+           [POST stkno+year] ✓ JSON 379 bytes
+              ⇒ ⭐ 跟前面某一發**逐位元相同**（⛔ 那代表這兩套參數裡至少有一套沒生效）
+              頂層鍵 ['flagField', 'stat', 'tables']
+              ⭐ 平常被丟掉的鍵：['flagField', 'stat']
+                ── flagField：張數
+                ── stat：ok
            ── ⭐ **原始回應整份**（GET code+date）（⛔ 不是開頭 160 字）──
-              {"flagField":"張數","tables":[{"title":"6488 環球晶          ","fields":["年度","成交張數(A)","金額(仟元)(B)","筆數(仟)","加權平均價(B/A)","盤中最高價","日期","盤中最低價","日期","收盤平均價"],"data":[[115,"2,073,633","1,658,652,774","3,988","799.88","1,600.00","7/15","403.00","1/02","745.38"],[114,"788,658","312,330,604","1,195","396.03","558.00","10/27","255.50","4/09","366.43"],[113,"476,328","243,356,105","673","510.90","638.00","3/08","358.00","12/23","504.69"],[112,"375,520","192,992,917","569","513.93","639.00","12/15","425.50","1/03","505.48"],[111,"685,780","370,453,226","924","540.19","906.00","1/03","331.50","10/13","534.43"],[110,"771,196","602,386,578","853","781.11","972.00","7/13","606.00","2/01","797.79"],[109,"1,133,012","480,747,815","923","424.31","742.00","12/30","290.00","3/19","422.83"],[108,"1,640,120","528,459,347","1,248","322.21","394.00","12/25","238.50","1/04","323.91"],[107,"2,001,639","758,232,389","1,565","378.81","642.00","5/31","200.50","10/26","415.51"],[106,"1,647,724","422,383,393","1,204","256.34","448.00","11/22","106.00","1/11","259.99"],[105,"356,792","32,393,268","228","90.79","122.50","12/21","63.20","5/05","77.37"],[104,"108,477","8,096,783","77","74.64","84.40","12/02","64.80","9/30","75.36"]],"totalCount":12,"notes":[],"code":"6488","name":"環球晶          ","curDate":1151223,"subtitle":"近年個股成交資訊(當年度統計至 1151223 止)"},{"title":"","data":[[1600.0000,"115/7/15",63.2000,"105/5/05"]],"fields":["近年最高價","日期","近年最低價","日期"],"notes":["ETF證券代號第六碼為K、C者，表示該ETF以外幣交易，其一交易單位(張)應為100受益權或其整倍數，請詳其公開說明書。"]}],"stat":"ok"}
+              {"flagField":"張數","tables":[{"title":"6488 環球晶          ","fields":["年度","成交張數(A)","金額(仟元)(B)","筆數(仟)","加權平均價(B/A)","盤中最高價","日期","盤中最低價","日期","收盤平均價"],"data":[[115,"2,083,310","1,663,808,709","4,006","798.64","1,600.00","7/15","403.00","1/02","743.48"],[114,"788,658","312,330,604","1,195","396.03","558.00","10/27","255.50","4/09","366.43"],[113,"476,328","243,356,105","673","510.90","638.00","3/08","358.00","12/23","504.69"],[112,"375,520","192,992,917","569","513.93","639.00","12/15","425.50","1/03","505.48"],[111,"685,780","370,453,226","924","540.19","906.00","1/03","331.50","10/13","534.43"],[110,"771,196","602,386,578","853","781.11","972.00","7/13","606.00","2/01","797.79"],[109,"1,133,012","480,747,815","923","424.31","742.00","12/30","290.00","3/19","422.83"],[108,"1,640,120","528,459,347","1,248","322.21","394.00","12/25","238.50","1/04","323.91"],[107,"2,001,639","758,232,389","1,565","378.81","642.00","5/31","200.50","10/26","415.51"],[106,"1,647,724","422,383,393","1,204","256.34","448.00","11/22","106.00","1/11","259.99"],[105,"356,792","32,393,268","228","90.79","122.50","12/21","63.20","5/05","77.37"],[104,"108,477","8,096,783","77","74.64","84.40","12/02","64.80","9/30","75.36"]],"totalCount":12,"notes":[],"code":"6488","name":"環球晶          ","curDate":1151224,"subtitle":"近年個股成交資訊(當年度統計至 1151224 止)"},{"title":"","data":[[1600.0000,"115/7/15",63.2000,"105/5/05"]],"fields":["近年最高價","日期","近年最低價","日期"],"notes":["ETF證券代號第六碼為K、C者，表示該ETF以外幣交易，其一交易單位(張)應為100受益權或其整倍數，請詳其公開說明書。"]}],"stat":"ok"}
            ── ⭐ **原始回應整份**（GET stkno+year）（⛔ 不是開頭 160 字）──
-              {"flagField":"張數","tables":[{"title":"null ","fields":["年度","成交張數(A)","金額(仟元)(B)","筆數(仟)","加權平均價(B/A)","盤中最高價","日期","盤中最低價","日期","收盤平均價"],"data":[],"totalCount":0,"notes":[],"code":null,"name":"","curDate":1151223,"subtitle":"近年個股成交資訊(當年度統計至 1151223 止)"},{}],"stat":"ok"}
+              {"flagField":"張數","tables":[{"title":"null ","fields":["年度","成交張數(A)","金額(仟元)(B)","筆數(仟)","加權平均價(B/A)","盤中最高價","日期","盤中最低價","日期","收盤平均價"],"data":[],"totalCount":0,"notes":[],"code":null,"name":"","curDate":1151224,"subtitle":"近年個股成交資訊(當年度統計至 1151224 止)"},{}],"stat":"ok"}
            ⇒ ⭐ 相異回應 **2** 種／四種打法（⚠ 只有 1 種 ⇒ 參數根本沒被讀，第二點①）
 
 [15] ⭐⭐ 上櫃**零股**：先讀那幾頁自己寫的 `action:`（⛔ 這一趟不打，讀到了才打）
@@ -602,17 +612,17 @@
 
      ── 盤中零股每日收盤行情
      https://www.tpex.org.tw/zh-tw/mainboard/trading/info/odd-lot/pricing.html
-     ✓ 10,824 bytes｜它自己寫的 action：['afterTrading/oddQuote']
+     ✓ 11,938 bytes｜它自己寫的 action：['afterTrading/oddQuote']
      ⭐ 頁面表單欄位（input／select 的 name／id）：['date', 'query']
 
      ── 盤後零股每日收盤行情
      https://www.tpex.org.tw/zh-tw/mainboard/trading/info/odd-lot/post-pricing/day.html
-     ✓ 11,178 bytes｜它自己寫的 action：['afterTrading/odd']
+     ✓ 12,292 bytes｜它自己寫的 action：['afterTrading/odd']
      ⭐ 頁面表單欄位（input／select 的 name／id）：['date', 'query', 'type']
 
      ── 零股交易成交統計
      https://www.tpex.org.tw/zh-tw/mainboard/trading/info/odd-lot/statistics/day.html
-     ✓ 11,335 bytes｜它自己寫的 action：['afterTrading/oddSummary']
+     ✓ 12,449 bytes｜它自己寫的 action：['afterTrading/oddSummary']
      ⭐ 頁面表單欄位（input／select 的 name／id）：['date', 'query', 'type']
 
      ⇒ ⭐ 下一步：拿讀到的 action 照 `API_PATTERN = "/www/{LANG}/{ACTION}"` 打，
