@@ -5,13 +5,10 @@ C, W, OUT, K8 = sys.argv[1:5]; z = np.load(W + "/world.npz"); ds = [str(x)[:10] 
 sp = {r["date"]: float(r["adjclose"]) for r in csv.DictReader(open(ROOT + "macro/yahoo_SP500TR.csv")) if r["adjclose"]}; b = []; l = None
 for d in ds: l = sp.get(d, l); b.append(l)
 def g(f): return list(csv.DictReader(io.StringIO(subprocess.run(["git", "-C", os.path.expanduser("~/us-stock-data"), "show", f"{C}:data/fundamentals/{f}.csv"], capture_output=True, text=True, check=True).stdout)))
-SEC = {}
-for r in csv.DictReader(open(ROOT + "sectors/sector_pit.csv")): SEC.setdefault(r["ticker"], []).append((r["valid_from"], r["valid_to"], r["gics_sub_industry"].lower()))
-def fin(t, d):
-    if t in ("BK", "STT", "NTRS"): return True
-    for a, e, s in SEC.get(t, []):
-        if a <= d and (not e or d < e): return ("bank" in s or "thrift" in s or "consumer finance" in s or "mortgage finance" in s or "insurance" in s) and "broker" not in s and "asset management" not in s
-    return False
+SIC = {(r["ticker"], r["cik"]): r["sic"] for r in csv.DictReader(open(sys.argv[5]))}
+def fin(t, d, w):
+    c = [m["cik"] for m in MP[w] if m["ticker"] == t and m["cik"] and (m["seg_from"] or "0") <= d < (m["seg_to"] or "9")]; v = SIC.get((t, c[0]), "") if c else ""
+    return t in ("FRC", "OZK", "SBNY", "CADE") if not v else int(v) // 100 == 63 or 6020 <= int(v) <= 6199
 ends, F8 = {}, {}
 for w, f in (("sp500", "quarterly_revenue"), ("sp400", "quarterly_revenue_sp400")):
     for r in g(f): ends.setdefault((w, r["ticker"], r["cik"]), set()).add(D(r["period_end"]))
@@ -46,7 +43,7 @@ for w in ("sp500", "sp400"):
         if not r["cik"] or t not in ix: continue
         k = (w, t, r["cik"]); RX.setdefault(k, react(*k)); j = ix[t]
         for p, x in RX[k]:
-            if x is not None and (r["seg_from"] or "0") <= ds[p] < (r["seg_to"] or "9") and (M5[p, j] if w == "sp500" else M4[p, j] and not M5[p, j]) and not fin(t, ds[p]): pool.add((p + 1, round(x, 12)))
+            if x is not None and (r["seg_from"] or "0") <= ds[p] < (r["seg_to"] or "9") and (M5[p, j] if w == "sp500" else M4[p, j] and not M5[p, j]) and not fin(t, ds[p], w): pool.add((p + 1, round(x, 12)))
 pool = sorted(pool); TH = {}
 def thr(i):
     if i not in TH: TH[i] = float(np.percentile([x for p, x in pool if p <= i and (dd[i] - dd[p]).days < 365], 80))
