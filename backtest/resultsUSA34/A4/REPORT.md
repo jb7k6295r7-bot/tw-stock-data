@@ -104,3 +104,5 @@
 - 程式：backtest/researchUSA4.py（底座、G1～G16）、researchUSA4_items.py（各件 I1～I21）、researchUSA4_ml.py（A4-11 M1～M7）、researchUSA4_surge.py（A4-10 S1～S6）、researchUSA4_gics.py（G15 對照表）、researchUSA4_check.py、researchUSA4_page.py
 - 結果：resultsUSA34/A4/（A4-*.json、summary.json、check.json、REPORT.md、HTML、GICS 對照表、A4-10 兩個 csv）；逐股中間檔只在 ~/us_work/a4/（repo 外）。
 - ⛔ 結果夾只有彙總（年化、回落、比值、件數、比例、CI、判語）；沒有逐日價格、財報原值、逐筆成交。
+
+註（2026-12-25，裁定 seq553 §四）：BBT、PARA 季財報曾對錯公司，影響不到 0.1% 檔月，未重跑。之後新件一律用 us-stock-data 3d1cad8705 以後的檔。
