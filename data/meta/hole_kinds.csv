@@ -542,6 +542,7 @@ stock_id,name,market,prev_date,date,missing_trading_days,rows_in_hole,notrade_in
 4767,誠泰科技,tpex,2022-12-06,2022-12-14,5,5,5,0,notrade
 4804,大略-KY,tpex,2024-08-22,2025-02-20,116,0,0,116,halted
 4806,桂田文創,tpex,2023-04-07,2023-10-12,126,0,0,126,halted
+4806,桂田文創,tpex,2026-12-16,2026-12-24,5,5,5,0,notrade
 4905,台聯電,tpex,2022-05-23,2022-06-01,6,6,6,0,notrade
 4905,台聯電,tpex,2022-08-04,2022-08-15,6,6,6,0,notrade
 4905,台聯電,tpex,2022-09-08,2022-09-19,5,5,5,0,notrade
