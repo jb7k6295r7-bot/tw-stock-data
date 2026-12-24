@@ -7,6 +7,7 @@ tpex-cmode,tpex,3064,泰偉,state,,AlteredTrading=Ｙ,2026-09-21,2026-12-24,75
 tpex-cmode,tpex,3085,新零售,state,,SuspensionOfTrading=Ｙ,2026-10-02,2026-10-10,7
 tpex-cmode,tpex,3259,鑫創,state,,AlteredTrading=Ｙ,2026-09-21,2026-12-24,70
 tpex-cmode,tpex,3259,鑫創,state,,AlteredTrading=Ｙ|MatchingFrequency=010,2026-11-27,2026-12-04,7
+tpex-cmode,tpex,3259,鑫創,state,,AlteredTrading=Ｙ|MatchingFrequency=025,2026-12-24,2026-12-24,1
 tpex-cmode,tpex,3625,西勝,state,,AlteredTrading=Ｙ,2026-09-21,2026-12-24,68
 tpex-cmode,tpex,3625,西勝,state,,SuspensionOfTrading=Ｙ,2026-10-09,2026-10-17,7
 tpex-cmode,tpex,3629,地心引力,state,,AlteredTrading=Ｙ|PeriodicTrading=Ｙ|MatchingFrequency=030,2026-09-21,2026-12-24,75
