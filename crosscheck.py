@@ -11,6 +11,8 @@ C 級最危險的地方是它**最像 A 級**——報表一樣綠，差別只�
 
 逐檔來自 `T86`、大盤合計來自另一個彙總、收盤價來自日檔——**三個不同的檔**。
 ⚠ 但它只是近似：官方的買賣超金額用的是**成交價**，我方用收盤價。
+⚠ **2026-12-01 起兩邊都不含「自營商(避險)」**：官方大盤表那一列改成不含造市商與流動量提供者，
+   逐檔仍含（查法與數字見 docs/READ_CONTRACT.md）。
 ⛔ **而且分母接近 0 時比值無意義**（2026-09-08 大盤只有 −125 億，比值就掉到 0.78）
 ⇒ 所以只在 **|大盤合計| ≥ 300 億**時判定，其餘只報不判。
    ⛔ 這不是為了讓它好看，是因為「比值」在分母趨近 0 時本來就不是有效的統計量。
@@ -60,6 +62,10 @@ import runlog
 _ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 EPS_KEY = "基本每股盈餘（元）"
 INST_MIN = 30_000_000_000.0        # 300 億：低於此不判（見檔頭）
+# ⭐ 2026-12-01 起官方大盤表（BFI82U）的「自營商(避險)」不再含造市商與流動量提供者，
+#   而逐檔（T86）的 dealer_hedge 仍含 ⇒ 避險那一塊兩邊口徑不同，⛔ 不可以比。
+#   ⇒ 從這天起兩邊都扣掉避險再比（外資、投信、自營自行買賣三塊照比）。
+HEDGE_CUT = "2026-12-01"
 
 
 def _f(v):
@@ -67,6 +73,18 @@ def _f(v):
         return float(str(v).replace(",", "").strip())
     except (TypeError, ValueError):
         return None
+
+
+def _market_hedge(day):
+    """官方大盤表那天「自營商(避險)」的買賣差額（元）；檔或列不在 → None（⛔ 不當成 0）。"""
+    p = os.path.join(_ROOT, "universe", "instamt", day + ".csv")
+    if not os.path.exists(p):
+        return None
+    with io.open(p, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r.get("investor") == "自營商(避險)":
+                return _f(r.get("net"))
+    return None
 
 
 def inst_check(rl):
@@ -88,14 +106,25 @@ def inst_check(rl):
                 v = _f(r.get("close"))
                 if v:
                     px[r["stock_id"]] = v
+        ex = d >= HEDGE_CUT            # 這天起兩邊都不含避險
         s = 0.0
         with io.open(fi, encoding="utf-8") as f:
             for r in csv.DictReader(f):
                 v = _f(r.get("total"))
+                if ex and v is not None:
+                    h = _f(r.get("dealer_hedge"))
+                    v = None if h is None else v - h
                 pp = px.get(r.get("stock_id"))
                 if v is not None and pp:
                     s += v * pp
         t = _f(mk[d].get("total"))
+        if ex and t is not None:
+            h = _market_hedge(d)
+            if h is None:
+                skipped += 1
+                rl.info(f"   {d}", "⚠ 沒有官方避險金額（instamt）⇒ **不判**，⛔ 不是通過")
+                continue
+            t -= h
         if not t:
             continue
         if abs(t) < INST_MIN:
