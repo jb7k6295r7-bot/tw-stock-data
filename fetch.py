@@ -1644,6 +1644,11 @@ COVERAGE = os.path.join(UNI_DIR, "_coverage_daily.csv")
 COV_HEADER = ["date", "twse", "tpex", "emerging", "total", "note"]
 
 
+def both_markets_down(errs):
+    """上市、上櫃的候選端點全部失敗（⛔ 不是休市）。"""
+    return all((errs or {}).get(m) == "所有候選端點都失敗" for m in ("twse", "tpex"))
+
+
 def append_coverage(day, counts, errs):
     """每天各市場抓到幾列，**永久留存**。格式與 backfill.py 的 _coverage.csv 相同。
 
@@ -2169,6 +2174,9 @@ def main():
                      _b / _n < 0.05, f"{_b}／{_n}（{_b / _n:.2%}）")
     else:
         rl.note("這一天 universe 0 列（休市，或整層失敗——看上面的 fatal 那條）")
+        # ⭐ 2026-12-25：兩市都是「連不上」不是休市（休市時端點有回應，會寫「休市或無成交」）
+        _ue = uni.get("errors") or {}
+        rl.check("上市與上櫃不是兩邊都連不上", not both_markets_down(_ue), str(_ue)[:200])
     rl.check("核心個股不是全軍覆沒", bool(got), f"{len(got)}/{len(STOCKS)}")
     return rl.finish()
 
