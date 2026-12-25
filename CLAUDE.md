@@ -11,7 +11,7 @@
 2. 程式要上 main：先 commit 到正式分支 `claude/financial-market-analysis-mmm5kf`，再在該分支派一趟 `probe.yml`（它不拿 `data/` 重算），由 `sync_code.sh` 搬過去。不要直接推 main，也不要在別條線的分支上派工。
 3. 派工後要驗結果，不是看綠燈：job 的 conclusion、main 上真的多了該有的內容、輸出檔裡是這一趟的時戳（四點二）。
 4. 寫「官方沒有」「補不回來」「我方不含 X」之前，先 grep 這個 repo，並把命中的每一行讀完（三之 3.5）。
-5. 新的 clone 第一件事：`git config core.hooksPath .githooks`。
+5. 新的 clone 第一件事：`git config core.hooksPath .githooks`。⛔ 本機 WSL 的 `~/tw-stock-data` 與它的 worktree 不要下這一行：那裡指到 `~/.git-locks`（擋直接推 main 的鎖，使用者 2026-12-25 要求；它會照樣跑 `.githooks/pre-commit`）。
 
 ---
 

@@ -1625,7 +1625,7 @@ hostname mismatch                       ⇒ 打錯站
 
 ## ⭐ 六點五、動到 workflow／`.sh` 之後，**commit 之前**一定要驗 shell 語法
 
-    git config core.hooksPath .githooks     ← 新 session 進來第一件事
+    git config core.hooksPath .githooks     ← 新的 clone 才要（⛔ 本機 WSL 不要下，會關掉推 main 的鎖，見 CLAUDE.md 第 5 條）
 
 `.githooks/pre-commit` 會在動到 `.github/workflows/*.yml` 或 `.sh` 時
 跑 `selftest_workflows.py`（8 支、117 個 `run` 區塊逐個 `bash -n`），不過就擋下 commit。
