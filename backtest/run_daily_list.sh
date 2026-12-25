@@ -172,6 +172,10 @@ else
   logline "C3s 月底 失敗（不影響 daily）：見 backtest/forward/us_c3s_month.log"
 fi
 
+# 規則 22（使用者 2026-12-25「設個排程！」）：美股「去年漲最多第 1 名」年初換股單，1/1～1/5 才動作，其他日子立刻退出；要排在規則 20 之後（用它建的世界檔）
+#   輸出 _營量觀察/us_toppick_<年>.md；1/2 起還出不了 ⇒ us_toppick_<年>_未出.md；⛔ 失敗只記 log、不影響每日名單
+(cd "$REPO" && PYTHONPATH=$REPO timeout 900 "$PY" -m backtest.us_toppick > "$REPO/backtest/resultsDaily/us_toppick.log" 2>&1) && logline "$(tail -1 "$REPO/backtest/resultsDaily/us_toppick.log")" || logline "去年漲最多 沒出單（不影響 daily）：$(tail -1 "$REPO/backtest/resultsDaily/us_toppick.log" 2>/dev/null)"
+
 # 規則 21（裁定 seq535-A：集保大戶比例上升全收版只記不買，回測每週記帳）：沒有新集保週就幾秒內退出；⛔ 失敗只記 log、不影響每日名單
 (cd "$REPO" && PYTHONPATH=$REPO timeout 1800 "$PY" -m backtest.forward_bigholder --sha "${SHA:-}" > "$REPO/backtest/resultsDaily/bigholder_fwd.log" 2>&1) && logline "$(tail -1 "$REPO/backtest/resultsDaily/bigholder_fwd.log")" || logline "大戶前瞻 失敗（不影響 daily）：$(tail -1 "$REPO/backtest/resultsDaily/bigholder_fwd.log" 2>/dev/null)"
 
