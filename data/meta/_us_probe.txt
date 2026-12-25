@@ -1,4 +1,4 @@
-# ⏱ 這一趟：2026-12-25T04:05:47+08:00（台北）｜ref claude/financial-market-analysis-mmm5kf｜Actions｜run 51653946922｜美股供料：阻斷項＝拿不拿得到已下市的股票
+# ⏱ 這一趟：2026-12-25T13:39:15+08:00（台北）｜ref claude/financial-market-analysis-mmm5kf｜Actions｜run 51728855265｜美股供料：阻斷項＝拿不拿得到已下市的股票
 
 # 美股供料探針（⛔ 只讀，本支不寫任何資料檔）
 範圍（使用者 2026-09-24 定）：價量 ＋ 全市場【含下市】
@@ -46,11 +46,11 @@
 ══ ⛔ 需要 API key 才打得進去的（本支只證明【沒有 key 進不去】）══
    Alpha Vantage LISTING_STATUS（不帶 state）
       ⭐ 欄位有 delistingDate／status ⇒ 這支端點【結構上】給得出下市清單
-      無 key 試打：回了 1,081,023 bytes
+      無 key 試打：回了 1,080,948 bytes
    Alpha Vantage LISTING_STATUS（state=delisted）
       ⛔ demo key 回 {} ⇒ ⚠ 那是 key 的限制，不是資料不存在
       無 key 試打：回了 2 bytes
    Polygon tickers(active=false)
       ⭐ 文件說 active=false 回已下市代號
-      無 key 試打：⛔ 連不上：HTTP 401 Unauthorized | {"status":"ERROR","request_id":"b4b9fbbdb7d14c3b1a2a3aaa0b1c96af","error":"API Key was not provided"}
+      無 key 試打：⛔ 連不上：HTTP 401 Unauthorized | {"status":"ERROR","request_id":"8bdf9b6d2a134db3fa57bcee44e585d6","error":"API Key was not provided"}
    ⇒ ⭐ 這一節【不是】資料品質的證據，只是「這條路要不要付錢」的入口確認。
