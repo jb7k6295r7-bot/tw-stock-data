@@ -1,4 +1,4 @@
-# 端點偵察 2026-12-26T01:23:45+08:00 目標日 2026-12-25
+# 端點偵察 2026-12-26T05:03:05+08:00 目標日 2026-12-25
 twse OK   https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261225&type=ALLBUT0999&response=json
     bytes=71
     stat=很抱歉，沒有符合條件的資料!（休市或查無）
