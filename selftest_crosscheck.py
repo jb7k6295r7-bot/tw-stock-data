@@ -117,8 +117,37 @@ def inst_cut_cases():
         shutil.rmtree(tmp)
 
 
+def inst_block_cases():
+    """①b 分塊比：對的過、某一塊錯了抓到、官方少一列抓到。"""
+    import shutil
+    old, tmp = C._ROOT, tempfile.mkdtemp()
+    try:
+        C._ROOT = tmp
+        for k in ("inst", "otcinst", "daily", "instamt", "otcinstamt"):
+            os.makedirs(os.path.join(tmp, "universe", k))
+        w = lambda k, s: io.open(os.path.join(tmp, "universe", k, "2026-12-02.csv"), "w", encoding="utf-8").write(s)
+        w("daily", "stock_id,close\n1101,100\n")
+
+        def go(f=10, t=-5, s=2, drop=""):
+            for a, b, nm in (("inst", "instamt", "外資及陸資(不含外資自營商)"), ("otcinst", "otcinstamt", "　外資及陸資(不含自營商)")):
+                w(a, f"stock_id,foreign,trust,dealer_self\n1101,{f},{t},{s}\n")
+                w(b, "investor,buy,sell,net\n" + "".join(x for x in (
+                    f"{nm},6000,5000,1000\n", "投信,1000,1500,-500\n", "自營商(自行買賣),500,300,200\n") if not drop or drop not in x))
+            rec = Rec()
+            C.inst_block_check(rec)
+            return verdict(rec, "①b 上市三大法人分塊"), verdict(rec, "①b 上櫃三大法人分塊")
+        ck("①b 三塊都對 ⇒ 過", go() == (True, True))
+        ck("①b 外資錯（10 ⇒ 40 股）⇒ 兩市場都抓到", go(f=40) == (False, False))
+        ck("①b 投信正負號反了 ⇒ 抓到", go(t=5) == (False, False))
+        ck("①b 官方少了投信那一列 ⇒ 抓到，⛔ 不當成沒事", go(drop="投信") == (False, False))
+    finally:
+        C._ROOT = old
+        shutil.rmtree(tmp)
+
+
 def main():
     inst_cut_cases()
+    inst_block_cases()
     print("=" * 64)
     print("crosscheck ④ 除權息官方恆等式（不連網）")
     print("=" * 64)

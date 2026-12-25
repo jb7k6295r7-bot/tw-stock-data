@@ -151,6 +151,56 @@ def inst_check(rl):
              f"｜⚠ 最偏 {max(abs(x[1] - 1) for x in rows):.4f}、最接近 {near:.4f}")
 
 
+# ①b 分塊比：(市場, 逐檔夾, 官方金額夾, 差額占官方「買＋賣」的上限)
+#   ⭐ 分母用買＋賣，不會像買賣差額那樣趨近 0 ⇒ 每個交易日都判得了
+#   ⛔ 上限是量出來的（2026-08-20～12-24 共 86 天）：上市最大 1.83%、上櫃最大 11.2%
+#     （上櫃大的那幾天是債券 ETF 的盤外大額交易，股數乘收盤價本來就對不上金額）
+BLOCK_CMP = (("上市", "inst", "instamt", 0.03), ("上櫃", "otcinst", "otcinstamt", 0.15))
+BLOCKS = (("foreign", ("外資及陸資(不含外資自營商)", "外資及陸資(不含自營商)")),
+          ("trust", ("投信",)), ("dealer_self", ("自營商(自行買賣)",)))
+BLOCK_DAYS = 60
+
+
+def inst_blocks(inst, amt, days=BLOCK_DAYS):
+    """外資／投信／自營自行買賣三塊，逐檔 Σ(股數×收盤) 與官方金額的差 ÷ 官方（買＋賣）。
+    ⛔ 不含避險（官方 2026-12-01 起換口徑）。→ [(日期, 塊, 比例或 None＝官方表找不到那一列)]"""
+    base = os.path.join(_ROOT, "universe")
+    out = []
+    ds = sorted(os.path.basename(p)[:-4] for p in glob.glob(os.path.join(base, amt, "*.csv")))[-days:]
+    for d in ds:
+        fi, fd = os.path.join(base, inst, d + ".csv"), os.path.join(base, "daily", d + ".csv")
+        if not (os.path.exists(fi) and os.path.exists(fd)):
+            continue
+        with io.open(fd, encoding="utf-8") as f:
+            px = {r["stock_id"]: _f(r.get("close")) or 0.0 for r in csv.DictReader(f)}
+        with io.open(fi, encoding="utf-8") as f:
+            rows = list(csv.DictReader(f))
+        with io.open(os.path.join(base, amt, d + ".csv"), encoding="utf-8") as f:
+            off = {(r.get("investor") or "").strip(): r for r in csv.DictReader(f)}
+        for col, names in BLOCKS:
+            o = next((off[n] for n in names if n in off), None)
+            gross = ((_f(o.get("buy")) or 0) + (_f(o.get("sell")) or 0)) if o else 0
+            if not gross:
+                out.append((d, col, None))
+                continue
+            s = sum((_f(r.get(col)) or 0) * px.get(r.get("stock_id"), 0.0) for r in rows)
+            out.append((d, col, abs(s - (_f(o.get("net")) or 0)) / gross))
+    return out
+
+
+def inst_block_check(rl):
+    for mk, inst, amt, lim in BLOCK_CMP:
+        got = inst_blocks(inst, amt)
+        val = [x for x in got if x[2] is not None]
+        bad = [x for x in got if x[2] is None or x[2] > lim]
+        if val:
+            w = max(val, key=lambda x: x[2])
+            rl.info(f"①b {mk}三大法人分塊（外資／投信／自行買賣）逐檔 vs 官方金額",
+                    f"{len({x[0] for x in val})} 天｜最偏 {w[0]} {w[1]} {w[2]:.2%}（上限 {lim:.0%}）")
+        rl.check(f"①b {mk}三大法人分塊與官方金額相符", bool(val) and not bad,
+                 f"可比 {len(val)} 格｜不符 {len(bad)}：{[(d, c, 'x' if v is None else round(v, 4)) for d, c, v in bad[:3]]}")
+
+
 def margin_check(rl):
     ds = sorted(os.path.basename(x)[:-4]
                 for x in glob.glob(os.path.join(_ROOT, "universe", "margin",
@@ -493,6 +543,7 @@ def main():
     rl.info("這一支在做什麼", "幫原本只有自我一致（C 級）的資料找第二個判準；"
                             "⛔ 不是證明它們正確，是**多一個獨立的人在看**")
     inst_check(rl)
+    inst_block_check(rl)
     margin_check(rl)
     per_check(rl)
     dealer_check(rl)

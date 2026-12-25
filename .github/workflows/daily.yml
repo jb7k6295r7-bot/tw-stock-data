@@ -44,7 +44,8 @@ jobs:
     #     ⇒ 那一趟抓到的資料全部消失，外表只是「job 逾時」。
     # ⛔ 45 → 60（2026-10-02 run 37016346539）：整趟 46 分被砍，⚠ 剛好砍在「Commit 回 repo」完成之後（資料有到）。
     #   慢的是 Commit 那步：0／11.5／21 分（同時有 feeds、probe 在推 main ⇒ push 重試）⇒ 其餘各步合計約 23～25 分。
-    timeout-minutes: 60
+    # ⛔ 60 → 90（2026-12-25）：12-24 傍晚那趟滿 60 分被砍，資料只早約一分鐘推上去；最近 19 趟有 7 趟超過 50 分
+    timeout-minutes: 90
 
     steps:
       - uses: actions/checkout@v4
@@ -1010,6 +1011,12 @@ jobs:
       # ★ 三份原本只有自我一致的資料，各自的第二判準。
       #   ⚠ 融資那條的相等率崩掉，最常見的原因是**前一個交易日的檔案不存在**
       #   ⇒ 它同時在驗數字與涵蓋率。
+      - name: 裝 pandas 與 pyarrow（斷點掃描與集保歷史要用）
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python -m pip install --quiet --disable-pip-version-check pandas pyarrow
+
       - name: 交叉判準（三大法人／融資融券／本益比）
         if: always()
         continue-on-error: true
@@ -1153,11 +1160,7 @@ jobs:
       #   ⇒ 那一格從來沒有真正被量過。⇒ 裝上去，讓它變成一個數字。
       #   ⛔ 仍然 `continue-on-error`：裝不起來不該賠掉整趟抓取，
       #     而 `db_status` 自己會說那一格沒算到（⚠ 那條路要留著，不可以拿掉）。
-      - name: 裝 pandas 與 pyarrow（斷點掃描與集保歷史要用）
-        if: always()
-        continue-on-error: true
-        timeout-minutes: 5
-        run: python -m pip install --quiet --disable-pip-version-check pandas pyarrow
+      # （裝套件那一步 2026-12-25 移到「交叉判準」前面：它的集保重疊比對也要 pyarrow，以前每天都因此沒跑）
 
       # ⭐⭐ 用**我方自己的 `shares` 欄**重算官方減資參考價（⛔ 不連外）。
       #   2026-09-13 之前我方寫過「上市那 303 筆沒有任何第二來源可以驗」——⛔ 那是錯的：

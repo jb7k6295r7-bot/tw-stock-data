@@ -1,5 +1,5 @@
 # 上櫃終止上櫃原因（官方分類＝deListed 的 reason 參數）
-import json, time, urllib.request, csv, io, subprocess
+import json, time, urllib.request, csv, io, subprocess, sys
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"}
 U = "https://www.tpex.org.tw/www/zh-tw/company/deListed?code=&date=ALL&reason={}&id=&response=json&paging-offset=0&paging-size=5000"
 rows, fields = [], None
@@ -20,7 +20,7 @@ LABEL = {0: "被合併", 1: "金控", 2: "轉上市", 3: "取消第二類股", 4
 def ad(s):
     y, m, dd = s.split("-") if "-" in s else s.split("/")
     return "%04d-%02d-%02d" % (int(y) + 1911, int(m), int(dd))
-out = io.open("/mnt/c/Users/ChemTim/AppData/Local/Temp/claude/C--SynologyDrive---------/193b1cf1-18d1-47b4-930d-299489e97dc9/scratchpad/odr/otc_delist_reason.csv", "w", encoding="utf-8", newline="")
+out = io.open(sys.argv[1], "w", encoding="utf-8", newline="")
 w = csv.writer(out, lineterminator="\n")
 w.writerow(["delist_date", "stock_id", "name", "reason_code", "reason_label", "rule_text"])
 seen = set()

@@ -1739,6 +1739,7 @@ FEEDS = {
         "dir": "breadth",
         "header": ["date", "up", "down", "flat", "limit_up", "limit_down"],
         "parse": parse_breadth,
+        "empty_is_fail": True,
         "known": False,          # 這是大盤合計，沒有個股代號要過濾
         "urls": lambda day: [_twse("afterTrading/MI_INDEX", day,
                                    "&type=ALLBUT0999")],
@@ -1759,6 +1760,7 @@ FEEDS = {
         "dir": "instamt",
         "header": ["date", "investor", "buy", "sell", "net"],
         "parse": parse_instamt,
+        "empty_is_fail": True,
         "known": False,          # 大盤層級，沒有個股代號要過濾
         # ⚠ 這一支的日期參數叫 `dayDate`，⛔ 不是 `date` ⇒ 不能用 `_twse()`
         "urls": lambda day: [
@@ -1777,6 +1779,7 @@ FEEDS = {
         "dir": "marginmkt",
         "header": ["date", "item", "buy", "sell", "repay", "prev", "balance"],
         "parse": parse_marginmkt,
+        "empty_is_fail": True,
         "known": False,
         "urls": lambda day: [_twse("marginTrading/MI_MARGN", day, "&selectType=MS")],
         "status": ("本線 2026-09-25 實測：20140205／20050103／20010102 皆 stat OK、第一張表「信用交易統計」3 列"
@@ -1787,6 +1790,7 @@ FEEDS = {
         "dir": "otcinstamt",
         "header": ["date", "investor", "buy", "sell", "net"],
         "parse": parse_otcinstamt,
+        "empty_is_fail": True,
         "known": False,
         "urls": lambda day: [_tpex("insti/summary", day, "&type=Daily")],
         "status": ("本線 2026-09-24 實測：2026-09-23／2024-01-02／2021-01-04 ⇒ 8 列；"
@@ -1801,6 +1805,7 @@ FEEDS = {
         "header": ["date", "stock_id", "close", "yield_pct", "dividend_year",
                    "per", "pbr", "fs_quarter"],
         "parse": parse_per,
+        "empty_is_fail": True,
         "known": True,
         "urls": lambda day: [_twse("afterTrading/BWIBBU_d", day, "&selectType=ALL")],
         "status": "已驗證 2026-09-04：20260903 → stat=OK、1,580 列",
@@ -1832,6 +1837,7 @@ FEEDS = {
                    "sbl_prev", "sbl_sell", "sbl_return", "sbl_adj",
                    "sbl_balance", "sbl_limit", "note"],
         "parse": parse_sbl,
+        "empty_is_fail": True,
         "known": False,
         "urls": lambda day: [_twse("marginTrading/TWT93U", day)],
         "status": ("實測 2026-09-09（Actions）：stat=OK、**total=1302 與解析列數一致**、"
@@ -1846,6 +1852,7 @@ FEEDS = {
                    "sbl_prev", "sbl_sell", "sbl_return", "sbl_adj",
                    "sbl_balance", "sbl_limit", "note"],
         "parse": parse_otcsbl,
+        "empty_is_fail": True,
         "known": False,
         "urls": lambda day: [_tpex("margin/sbl", day, "&id=")],
         "status": ("實測 2026-09-09（Actions）：stat=ok、932 列、15 欄。"
@@ -1859,6 +1866,7 @@ FEEDS = {
         "dir": "fulldelivery",
         "header": ["date", "stock_id", "name", "split_auction"],
         "parse": parse_fulldelivery,
+        "empty_is_fail": True,
         "known": False,
         "urls": lambda day: [_twse("fullDelivery/TWT85U", day)],
         "status": ("實測 2026-09-09（Actions）：stat=OK、total 與列數一致、3 欄。"
@@ -1892,6 +1900,7 @@ FEEDS = {
         "header": ["date", "stock_id", "name", "changed", "split_auction",
                    "managed", "match_cycle_min", "halted", "fin_watch"],
         "parse": parse_chtm,
+        "empty_is_fail": True,
         "known": False,
         # ⛔ 民國斜線（實測用的就是這個）。⚠ 送西元在這一站是**靜默**失敗。
         "urls": lambda day: [_tpex("afterTrading/chtm", day, roc=True)],
@@ -1912,6 +1921,7 @@ FEEDS = {
                    "restore_date", "margin_cut", "margin_cum",
                    "short_raise", "short_cum"],
         "parse": parse_marginratio,
+        "empty_is_fail": True,
         "known": False,
         "urls": lambda day: [
             _twse("marginTrading/BFIB9U", day,
@@ -2101,6 +2111,7 @@ FEEDS = {
                    "s_buy", "s_sell", "s_balance",
                    "m_prev", "m_ret", "s_prev", "s_ret", "note"],
         "parse": parse_margin,
+        "empty_is_fail": True,
         "known": True,
         "urls": lambda day: [_twse("marginTrading/MI_MARGN", day, "&selectType=ALL")],
         "status": ("已驗證 2026-09-04（Actions）：stat=OK、2 表，個股在第二張、16 欄。"
@@ -2115,6 +2126,7 @@ FEEDS = {
         "header": ["date", "stock_id", "foreign", "trust", "dealer", "total",
                    "dealer_self", "dealer_hedge"],
         "parse": parse_otcinst,
+        "empty_is_fail": True,
         "known": True,
         "urls": lambda day: [_tpex("insti/dailyTrade", day, "&type=Daily&sect=EW&id=")],
         "status": "已驗證 2026-09-04（Actions）：stat=ok、900 列、24 欄（七組買賣超＋合計）",
@@ -2124,6 +2136,7 @@ FEEDS = {
         "header": ["date", "stock_id", "close", "yield_pct", "dividend_year",
                    "per", "pbr", "fs_quarter"],
         "parse": parse_per,
+        "empty_is_fail": True,
         "known": True,
         "urls": lambda day: [_tpex("afterTrading/peQryDate", day, "&id=")],
         "status": ("已驗證 2026-09-04（Actions）：stat=ok、886 列。"
@@ -2136,6 +2149,7 @@ FEEDS = {
                    "s_buy", "s_sell", "s_balance",
                    "m_prev", "m_ret", "s_prev", "s_ret", "note"],
         "parse": parse_otcmargin,
+        "empty_is_fail": True,
         "known": True,
         "urls": lambda day: [_tpex("margin/balance", day, "&id=")],
         "status": "已驗證 2026-09-04（Actions）：stat=ok、920 列、20 欄（欄名不重複，用名稱定位）",
@@ -2301,6 +2315,8 @@ def fetch_one(name, day, known):
         lines, nt = spec["parse"](d, day, known if spec["known"] else None)
         # ⭐ `empty_is_fail`（2026-11-28，官方漲跌停兩支）：交易日上 0 列 ⇒ 算**沒問到**，
         #   ⛔ 不回 url。回了 url 就會被 `cmd_feed` 當成「那天沒資料」記進台帳 ⇒ 永遠不再問。
+        #   ⭐ 2026-12-25 起 18 支全開（以前只有 4 支）：官方改欄位、解析拒收時也是 0 列，
+        #     以前會被記成「那天沒資料」、永不再問，而整趟是綠的。
         #   ⚠ 只對「每個交易日一定有全市場列」的表開；事件型（除權息、減資）0 列是常態，⛔ 不可開。
         #   ⭐ 用 `continue` 不用 return：還有下一個候選（例如舊路）就讓它試。
         if not lines and spec.get("empty_is_fail"):
