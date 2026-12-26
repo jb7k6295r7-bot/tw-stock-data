@@ -9,7 +9,7 @@ on:
       mode:
         description: "probe 驗端點｜run 逐日回補｜inst 全市場三大法人｜esb 興櫃逐檔逐月｜esb-repair 把某一天被刪掉的興櫃列補回去（日期填 start）｜audit 盤點｜purge 刪區間｜meta 重建 first/last_seen"
         type: choice
-        options: [probe, run, inst, esb, esb-repair, audit, purge, meta, xbrl-rd, treasury, curated, early-feed, mops-news, restore-file, xflag, repair-1226]
+        options: [probe, run, inst, esb, esb-repair, audit, purge, meta, xbrl-rd, treasury, curated, early-feed, mops-news, restore-file, xflag, repair-1226, p4-centers]
         default: probe
       start:
         description: "起日（run 用，YYYY-MM-DD）"
@@ -258,6 +258,22 @@ jobs:
           git fetch origin main || true
           git checkout origin/main -- data/universe/stophalt data/universe/chtm data/universe/margin data/universe/otcmargin data/stocks_margin data/meta/margin_membership.csv
           python repair_20261226.py && python margin_universe.py
+
+      # ⭐ 2026-12-26（裁定 seq561 §四、回測線 1226-2018）：P4 中心檔與圈號沿革註記進 main
+      #   sync_code.sh 刻意不碰 backtest/forward（main 是唯一寫入者）⇒ 只有這兩個【不累積】的檔用這裡搬，一次性、釘死 commit 與 sha256
+      - name: P4 中心檔（回測線 6258270131）
+        if: inputs.mode == 'p4-centers'
+        env:
+          PUSH_TREES: backtest/forward
+        run: |
+          [ "$GITHUB_REF" = refs/heads/main ] || { echo "⛔ 請用 --ref main 派"; exit 1; }
+          git config core.quotepath false      # 中文檔名：git diff 不加引號，push_data 才認得
+          git fetch -q origin claude/stock-analysis-backtest-iv9xji
+          S=6258270131bd6daca6a3671c89a369aa13615876; D=backtest/forward/p4_types
+          git show "$S:$D/centers_v3.json" > "$D/centers_v3.json"
+          git show "$S:$D/圈號沿革註記.md" > "$D/圈號沿革註記.md"
+          sha256sum "$D/centers_v3.json" "$D/圈號沿革註記.md" | cut -c1-16 | tr '\n' ' ' | grep -qx '1144304f1068094e 71a6c1fde97112dc ' || { echo "⛔ sha256 不符"; exit 1; }
+          bash push_data.sh "p4: 中心檔圈號訂正（回測線 6258270131，裁定 seq561）"
 
       # ⭐ 2026-09-29（裁定 seq275 §二：上櫃早年版面核准建）：早年段 feed 也能在 backfill 這一組跑
       #   ⇐ feeds 那一組被 t57sb01（doc.twse，限流中）長期佔住；早年 feed 打的是 TWSE／TPEx，平行跑不增加 doc.twse 負載
