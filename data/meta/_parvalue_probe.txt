@@ -1,4 +1,4 @@
-# ⏱ 這一趟：2026-12-26T20:59:09+08:00（台北）｜ref claude/financial-market-analysis-mmm5kf｜Actions｜run 51949386204
+# ⏱ 這一趟：2026-12-26T23:19:33+08:00（台北）｜ref claude/financial-market-analysis-mmm5kf｜Actions｜run 51965659471
 # parvalue_probe.py 的輸出。這是探針結果，不是資料。
 # 端點：https://www.twse.com.tw/rwd/zh/change/TWTB8U
 
@@ -161,8 +161,8 @@
          toLoad:!0,autoChange:!1,beforeInit:e=>{},beforeRender:modifyJson,afterRender:()=>{},tables:[{align:"auto C8",sortable:!0,pagin:10}]});
       ── 第 3 段（1,097 字）
          (function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$
-         params={r:'a70041e61de2b8f3',t:'MTc5ODI4OTkxMA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).
-         origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a70041e61de2b8f3',a=document.createElement('script');a.src=o?new URL(u,o).href:
+         params={r:'a7010fb6cdc3a219',t:'MTc5ODI5ODM0MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).
+         origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a7010fb6cdc3a219',a=document.createElement('script');a.src=o?new URL(u,o).href:
          u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('if
          rame');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild
          (a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechang
@@ -320,8 +320,8 @@
          t>.hide");popupWindow.open(e.html())}));
       ── 第 3 段（1,097 字）
          (function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$
-         params={r:'a70042104bdaaac6',t:'MTc5ODI4OTkxNw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).
-         origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a70042104bdaaac6',a=document.createElement('script');a.src=o?new URL(u,o).href:
+         params={r:'a7010fd2ed0468e8',t:'MTc5ODI5ODM0NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).
+         origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a7010fd2ed0468e8',a=document.createElement('script');a.src=o?new URL(u,o).href:
          u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('if
          rame');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild
          (a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechang
@@ -338,9 +338,7 @@
         https://www.tpex.org.tw/www/en-us/bulletin/pvChgRslt
            [形狀] 1,115 bytes｜中文 0 字｜<tr> 6 個｜js 0 支｜開頭 '{"date":"20261226~20261228","tables":[{"title":"","totalCount":1,"fields":["Resume Trading Date","Code","Name","Closing '
            ⭐ 有列 ⇒ 下一步是問它吃不吃期間參數
-        https://www.tpex.org.tw/www/zh_hant/bulletin/pvChgRslt
-           [形狀] 11,504 bytes｜中文 754 字｜<tr> 0 個｜js 10 支　⛔ **js 空殼**｜開頭 '<!DOCTYPE html><html lang="zh-Hant-tw"><head><title>404 - 證券櫃檯買賣中心</title><meta charset="utf-8"><meta na'
-           ⚠ 沒有列 ⇒ ⛔ 不可以讀成「這條路不通」（可能要 POST／要參數／是 js 空殼）
+        https://www.tpex.org.tw/www/zh_hant/bulletin/pvChgRslt　⛔ HTTP 404 Not Found | <html> <head><meta http-equiv="refresh" content="0; url=h...{function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.docum　⇒ ⚠ 取不回來**不等於**它不存在
      ── ⭐⭐ 照 `revivt`／`exDailyQ` 的既有配方 POST 一次（⛔ GET 的日期參數會被靜靜忽略，這句話在 `otc_exright_history` 檔頭）
         https://www.tpex.org.tw/www/zh-tw/bulletin/pvChgRslt　[形狀] 8,025 bytes
            ⭐ 它回顯的 `date`：20150101~20260915｜`totalCount`：['14']
