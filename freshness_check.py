@@ -131,7 +131,7 @@ TARGETS = [
     ("除權除息預告表", os.path.join(_ROOT, "meta", "exright_pre.csv"), "column:last_seen", 5, "每班一發；官方只給當下，漏了補不回來"),
     ("營收實際申報日", os.path.join(_ROOT, "meta", "revenue_filed"), "month_dir", 45, "每月一檔；看檔名月份的 1 日"),
     ("重大訊息", os.path.join(_ROOT, "mops", "news"), "newest_year:date", 7, "每天一批"),
-    ("庫藏股買回", os.path.join(_ROOT, "meta", "treasury_buyback.csv"), "column:board_date", 45, "每週日重抓整份；45 天沒有新決議不尋常"),
+    ("庫藏股買回", os.path.join(_ROOT, "meta", "treasury_buyback.csv"), "column:board_date", 60, "每週日重抓整份；歷史最長間隔 53 天（2023-06）"),
     ("內部人持股月表", os.path.join(_ROOT, "meta", "insider_holding"), "newest_year:data_ym", 85, "次月 15 日後公布上個月；看期別的 1 日"),
     ("外資持股月表", os.path.join(_ROOT, "meta", "foreign_holding"), "newest_year:date", 45, "每月 5 日補上個月底"),
     ("幣市日 K（BTC 代表）", os.path.join(_ROOT, "crypto", "BTC.csv"),
@@ -268,6 +268,25 @@ EXPECT.update({
 })
 
 
+def closed_days(d, today, path=None):
+    """→ d 之後到 today，官方行事曆上休市的平日有幾天。⭐ 2026-12-26（審查）：春節 2/2～2/10 連休 7 個平日，5 天的尺每年必紅。"""
+    import csv
+    path = path or os.path.join(_ROOT, "meta", "holiday_schedule.csv")
+    if not os.path.exists(path):
+        return 0
+    with io.open(path, encoding="utf-8") as f:
+        off = {r["date"] for r in csv.DictReader(f)
+               if not re.search(r"最後交易|開始交易", (r.get("name") or "") + (r.get("note") or "")[:12])}
+    n = 0
+    for x in off:
+        try:
+            y = datetime.strptime(x, "%Y-%m-%d").date()
+        except ValueError:
+            continue
+        n += d < y <= today and y.weekday() < 5
+    return n
+
+
 def expected_bad(blocks, today, expect=None):
     """→ [說明]：名單上的區塊不見了、或太久沒動。純函式。"""
     seen = {}
@@ -281,7 +300,8 @@ def expected_bad(blocks, today, expect=None):
             out.append(f"{name}（整塊不見）")
             continue
         try:
-            age = (today - datetime.fromisoformat(seen[name]).date()).days
+            d0 = datetime.fromisoformat(seen[name]).date()
+            age = (today - d0).days - closed_days(d0, today)
         except ValueError:
             out.append(f"{name}（時戳讀不懂）")
             continue
@@ -419,10 +439,12 @@ def main():
             rl.info(name, f"⚠ 取不到日期：{note}")
             bad.append(f"{name}（{note}）")
             continue
-        age = (today - datetime.strptime(d, "%Y-%m-%d").date()).days
-        flag = "" if age <= tol else "　← ⛔ **過期**"
-        rl.info(name, f"最新 {d}｜{age} 天前｜容忍 {tol} 天｜{note}{flag}")
-        if age > tol:
+        d0 = datetime.strptime(d, "%Y-%m-%d").date()
+        age = (today - d0).days
+        hol = closed_days(d0, today)                          # ⭐ 連假的平日不算
+        flag = "" if age - hol <= tol else "　← ⛔ **過期**"
+        rl.info(name, f"最新 {d}｜{age} 天前{f'（休市平日 {hol} 天不算）' if hol else ''}｜容忍 {tol} 天｜{note}{flag}")
+        if age - hol > tol:
             bad.append(f"{name} 最新 {d}（{age} 天前 > 容忍 {tol}）")
     # ⛔ 這一條要真的會失敗。**這幾份的共同點是「壞掉時整條管線是綠的」**，
     #   所以只有這裡會吵——info 不夠，必須是 check。

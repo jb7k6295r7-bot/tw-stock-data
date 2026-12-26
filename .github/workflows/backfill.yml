@@ -253,6 +253,8 @@ jobs:
       - name: 修補 2026-12-26 審查找到的壞列
         if: inputs.mode == 'repair-1226'
         run: |
+          # ⛔ 在分支上派會把整棵舊 data/ 一起搬進 main ⇒ 只准 --ref main
+          [ "$GITHUB_REF" = refs/heads/main ] || { echo "⛔ 請用 --ref main 派"; exit 1; }
           git fetch origin main || true
           git checkout origin/main -- data/universe/stophalt data/universe/chtm data/universe/margin data/universe/otcmargin data/stocks_margin data/meta/margin_membership.csv
           python repair_20261226.py && python margin_universe.py

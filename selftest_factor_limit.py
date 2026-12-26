@@ -206,6 +206,17 @@ def main():
         F.LOW = olow
         shutil.rmtree(d3, ignore_errors=True)
 
+    # 2026-12-26：上櫃用「前一個交易日公布的次日漲跌停」，⛔ 不用公式推
+    d4 = tempfile.mkdtemp()
+    try:
+        for day, up in (("2024-05-24", "1"), ("2024-05-27", "30.65"), ("2024-05-28", "2")):
+            with io.open(os.path.join(d4, day + ".csv"), "w", encoding="utf-8") as f:
+                f.write("date,stock_id,close,next_limit_up,next_limit_down\n%s,2736,27.90,%s,23.95\n" % (day, up))
+        got = F.otc_limits([("2736", "2024-05-28"), ("9999", "2024-05-28"), ("2736", "2024-01-01")], d4)
+        ck("⭐ 上櫃官方漲跌停取【前一個交易日】那一檔", got == {("2736", "2024-05-28"): ("30.65", "23.95")}, str(got))
+    finally:
+        shutil.rmtree(d4, ignore_errors=True)
+
     print(f"\n[selftest] 通過 {OK}｜失敗 {FAIL}")
     return 1 if FAIL else 0
 

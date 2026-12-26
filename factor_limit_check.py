@@ -107,6 +107,7 @@ import argparse
 import csv
 import io
 import os
+import re
 import sys
 
 import price_limit
@@ -227,6 +228,33 @@ def official_limits(dirs=OFFICIAL_DIRS):
     return out
 
 
+def otc_limits(events, root=None):
+    """events＝[(代號, 日期)] ⇒ {(代號, 日期): (漲停, 跌停)}，取自上櫃「次一營業日漲跌停」的前一個交易日那一檔。
+
+    ⭐ 2026-12-26（審查）：上櫃事件原本一律用公式推 ⇒ 現金增資除權日的漲停是用【前收盤】算的，
+      2736 2024-05-28、4991 2025-12-22、3691 2026-10-27 三筆都被誤報。官方值全查得到 ⇒ 用官方的。
+      實測上櫃 11,000 多筆事件，收盤超出官方漲停的 0 筆。
+    """
+    import bisect
+    d = root or os.path.join(UNI, "otcpricelimit")
+    if not os.path.isdir(d):
+        return {}
+    days = sorted(x[:-4] for x in os.listdir(d) if re.fullmatch(r"\d{4}-\d\d-\d\d\.csv", x))
+    want = {}
+    for code, day in events:
+        i = bisect.bisect_left(days, day) - 1
+        if i >= 0:
+            want.setdefault(days[i], []).append((code, day))
+    out = {}
+    for p, xs in want.items():
+        with io.open(os.path.join(d, p + ".csv"), encoding="utf-8") as f:
+            got = {r["stock_id"]: (r.get("next_limit_up"), r.get("next_limit_down")) for r in csv.DictReader(f)}
+        for code, day in xs:
+            if all(got.get(code) or (None, None)):
+                out[(code, day)] = got[code]
+    return out
+
+
 def judge(close, ref, day, official, slack=SLACK, etf=False):
     """→ ("官方"|"推論"|"官方說無限制", 有沒有超出)。
 
@@ -258,6 +286,13 @@ def check_all(slack=SLACK):
     off = official_limits()
     if not os.path.isdir(ADJ):
         return bad, checked, nhard, how
+    ev = []
+    for fn in os.listdir(ADJ):
+        if fn.endswith(".csv") and not fn.startswith("_"):
+            with io.open(os.path.join(ADJ, fn), encoding="utf-8") as f:
+                ev += [(fn[:-4], r.get("date") or "") for r in csv.DictReader(f)]
+    otc = otc_limits([e for e in ev if e not in off])
+    off.update(otc)
     for fn in sorted(os.listdir(ADJ)):
         if not fn.endswith(".csv") or fn.startswith("_"):
             continue
@@ -294,6 +329,10 @@ def check_all(slack=SLACK):
                 continue
             src, over = judge(ser[i][1], ref, d, o, slack,
                               etf=price_limit.is_fine_tick(code))
+            # ⚠ 颱風假：前一天公布的漲跌停是給【原定那天】用的，沒有反映順延後的除權息
+            #   （1256、5514 2015-07-13、6221 2019-10-01）⇒ 上櫃這一種再用參考價驗一次，兩邊都超出才算
+            if over and (code, d) in otc:
+                over = not price_limit.within(ser[i][1], ref, d, slack, price_limit.is_fine_tick(code))
             how[src] += 1
             # ⛔ 官方說「無漲跌幅限制」的那一筆**沒有判準** ⇒ 不進母體
             if src == "官方說無限制":
