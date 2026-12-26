@@ -65,6 +65,7 @@ def nw(y, X, L=3):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("dry", nargs="?"); ap.add_argument("--procs", type=int, default=3); a = ap.parse_args(); dry = a.dry == "dry"; os.makedirs(a.out, exist_ok=True)
+    A4.U.ROOT = os.path.expanduser("~/usdata/0b381d96e8_to20261130")          # 只用到 ^SP500TR 與產業表；下面有閘
     d = tempfile.mkdtemp(); os.symlink(OLDW, d + "/world.npz"); keepw = A4.WORK; A4.WORK = d; A4.load_world(); A4.WORK = keepw
     R = K.rworld(); W = R["Wd"]; cal = R["cal"]; w1 = R["w1"]
     if dry:
@@ -74,6 +75,7 @@ def main():
     base = K.book(W, sorted(KEEP), KEEP, BUY, 8, t0, w1); m0 = K.metrics(base["eq"], a0, w1); bm = K.metrics(R["B"], a0, w1)
     if not dry:
         s = json.load(open(os.path.join(K.OUT, "C3s/summary.json"), encoding="utf-8"))["a 看過段"]; assert max(abs(s[k] - m0[k]) for k in ("年化", "回落")) <= 1e-12, (s["年化"], m0)
+        assert max(abs(s["^SP500TR"][k] - bm[k]) for k in ("年化", "回落")) <= 1e-9, (s["^SP500TR"], bm)
     # c 成本
     e0, _, _, _ = cost_book(W, KEEP, BUY, 8, t0, w1, lambda s: 0.0, lambda s, g: .0005); gate = float(np.abs(e0 - base["eq"]).max()); assert gate <= 1e-12, gate
     fb, fs = ib(); e1, FB, FS, _ = cost_book(W, KEEP, BUY, 8, t0, w1, fb, fs); m1 = K.metrics(e1, a0, w1)
