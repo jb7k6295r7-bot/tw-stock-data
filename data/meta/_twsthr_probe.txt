@@ -1,4 +1,4 @@
-# ⏱ 這一趟：2026-12-26T19:43:01+08:00（台北）｜ref claude/financial-market-analysis-mmm5kf｜Actions｜run 51939275992
+# ⏱ 這一趟：2026-12-26T20:21:22+08:00（台北）｜ref claude/financial-market-analysis-mmm5kf｜Actions｜run 51941528248
 # twsthr_probe.py 的輸出。這是探針結果，不是資料。
 # 網址（使用者提供）：https://norway.twsthr.info/StockHolders.aspx
 # ⛔ 第三方彙整站，不是官方——級距文字只是線索，歷史要跟官方交叉核對過才算數。
@@ -22,11 +22,11 @@
 
 ── 站台首頁（看它自己怎麼介紹資料範圍）
    https://norway.twsthr.info/
-   ✓ 14,872 bytes
+   ✓ 15,046 bytes
    [1] ★ 疑似級距文字（1）：['24494339-1']
        ⚠ **這是線索不是出處**——要寫進文件得回官方查證。
    [2] 頁面上抓不到日期——**不能據此說它沒有歷史**，可能要送出查詢才會出現
-   [3] form input（2）：{'__VIEWSTATE': '/wEPDwUKLTE1MDg3ODA1Mg9kFgICAQ9kFgoCCw8W…', '__VIEWSTATEGENERATOR': '90059987'}
+   [3] form input（2）：{'__VIEWSTATE': '/wEPDwUKLTE1MDg3ODA1Mg9kFgICAQ9kFgoCAQ8W…', '__VIEWSTATEGENERATOR': '90059987'}
        select：[]
        __VIEWSTATE 有沒有：有
    [4] 疑似下載連結：（沒有）
