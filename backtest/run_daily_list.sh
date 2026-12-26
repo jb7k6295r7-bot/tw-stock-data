@@ -150,6 +150,14 @@ if [ -z "$FAIL" ]; then
       else
         logline "美股 v4 小部位 失敗（不影響 daily）：$(tail -1 "$W4LOG" 2>/dev/null)（見 $W4LOG）"
       fi
+      # 規則 25：營量營飆停用條件（登錄 seq2 dc15709ec3e4d123；使用者 2026-12-27「這個做好」）：每月最後交易日收盤後判級別、寫 forward/stoprule/levels.csv；
+      #   級別變動那天名單尾「## 十六」有【LINE】行；沒變動不推、⛔ 不預告；⛔ 失敗不影響名單（會留異常條子）
+      SRLOG="$REPO/backtest/resultsDaily/stoprule.log"
+      if (exec 9>&-; cd "$REPO" && PYTHONPATH=$REPO timeout -k 30 300 "$PY" -m backtest.forward_stoprule --asof "$ASOF" --sha "$SHA" --data "$DK/data" --md "$REPO/backtest/resultsDaily/daily_$ASOF.md" > "$SRLOG" 2>&1); then
+        logline "$(tail -1 "$SRLOG")"
+      else
+        logline "停用條件 失敗（不影響 daily）：$(tail -1 "$SRLOG" 2>/dev/null)（見 $SRLOG）"
+      fi
       # 規則 10：策略鎖（使用者 10/18「我要怎麼確保你不會又把兩個策略條件自己改到？」）：營量／營飆選股程式與鎖定版不同 ⇒ 名單標題下加 ⚠ 一行（推 LINE）；⛔ 不擋名單產出
       SLK=$(exec 9>&-; cd "$REPO" && PYTHONPATH=$REPO timeout -k 30 300 "$PY" -m backtest.strategy_lock --check 2>&1); SLRC=$?
       if [ $SLRC = 2 ]; then logline "策略鎖：$SLK（不加警示）"; fi
