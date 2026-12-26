@@ -109,6 +109,7 @@ import io
 import os
 import re
 import sys
+from datetime import date, timedelta
 
 import price_limit
 import lowwater
@@ -228,7 +229,7 @@ def official_limits(dirs=OFFICIAL_DIRS):
     return out
 
 
-def otc_limits(events, root=None):
+def otc_limits(events, root=None, with_src=False):
     """events＝[(代號, 日期)] ⇒ {(代號, 日期): (漲停, 跌停)}，取自上櫃「次一營業日漲跌停」的前一個交易日那一檔。
 
     ⭐ 2026-12-26（審查）：上櫃事件原本一律用公式推 ⇒ 現金增資除權日的漲停是用【前收盤】算的，
@@ -251,8 +252,33 @@ def otc_limits(events, root=None):
             got = {r["stock_id"]: (r.get("next_limit_up"), r.get("next_limit_down")) for r in csv.DictReader(f)}
         for code, day in xs:
             if all(got.get(code) or (None, None)):
-                out[(code, day)] = got[code]
+                out[(code, day)] = got[code] + ((p,) if with_src else ())
     return out
+
+
+# 官方跌停就是跟參考價對不上、原因不明的（只列查過的）
+OTC_REF_KNOWN = {("8044", "2015-08-25")}
+
+
+def otc_ref_mismatch(refs, limits, tol=0.015):
+    """上櫃：官方跌停是用【除權息參考價】算的 ⇒ 反過來驗我方 ref。→ (驗了幾筆, [不合的])
+
+    ⭐ 2026-12-26（第二輪審查）：`judge` 改用官方漲跌停之後只看收盤在不在範圍內，
+      ⛔ 完全沒用到我方的 ref（把 2736 的 ref 改成 20 照樣通過）⇒ 要另外直接比 ref。
+    ⚠ 前一檔與事件日之間隔了平日（颱風順延、連假）⇒ 那份漲跌停是給原定那天的 ⇒ 不比。
+    """
+    n, bad = 0, []
+    for (code, day), (up, dn, src) in sorted(limits.items()):
+        ref = refs.get((code, day))
+        a, b = date.fromisoformat(src), date.fromisoformat(day)
+        if not ref or price_limit.is_unlimited(up, dn) or any(
+                (a + timedelta(i)).weekday() < 5 for i in range(1, (b - a).days)):
+            continue
+        n += 1
+        want = price_limit.down(ref, day)
+        if abs(price_limit._num(dn) / want - 1) > tol and (code, day) not in OTC_REF_KNOWN:
+            bad.append(f"{code} {day}：我方參考價 {ref} ⇒ 跌停 {want:.2f}，官方 {dn}")
+    return n, bad
 
 
 def judge(close, ref, day, official, slack=SLACK, etf=False):
@@ -365,6 +391,13 @@ def main():
     a = ap.parse_args()
     rl = runlog.Run("factor_limit")
     bad, checked, nhard, how = check_all()
+    refs = {}
+    for fn in (os.listdir(ADJ) if os.path.isdir(ADJ) else []):
+        if fn.endswith(".csv") and not fn.startswith("_"):
+            with io.open(os.path.join(ADJ, fn), encoding="utf-8") as f:
+                refs.update({(fn[:-4], r["date"]): _num(r.get("ref_price")) for r in csv.DictReader(f) if len(r.get("date") or "") == 10})
+    n_ref, bad_ref = otc_ref_mismatch(refs, otc_limits(refs, with_src=True))
+    rl.check("上櫃：我方參考價與官方跌停對得上", not bad_ref, f"驗 {n_ref:,} 筆，不合 {len(bad_ref)} 筆" + "；".join([""] + bad_ref[:10]))
     rl.info("⭐ 這一支在驗什麼",
             "事件日成交價**不可能**超出該日的漲停價——交易所的漲跌停是用**參考價**算的"
             "⇒ 超出了就**證明**我方的參考價不是交易所用的那個"

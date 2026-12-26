@@ -301,7 +301,7 @@ def expected_bad(blocks, today, expect=None):
             continue
         try:
             d0 = datetime.fromisoformat(seen[name]).date()
-            age = (today - d0).days - closed_days(d0, today)
+            age = (today - d0).days - (0 if name.startswith("crypto") else closed_days(d0, today))
         except ValueError:
             out.append(f"{name}（時戳讀不懂）")
             continue
@@ -441,7 +441,7 @@ def main():
             continue
         d0 = datetime.strptime(d, "%Y-%m-%d").date()
         age = (today - d0).days
-        hol = closed_days(d0, today)                          # ⭐ 連假的平日不算
+        hol = 0 if "幣市" in name else closed_days(d0, today)   # ⭐ 連假的平日不算（幣市沒有連假）
         flag = "" if age - hol <= tol else "　← ⛔ **過期**"
         rl.info(name, f"最新 {d}｜{age} 天前{f'（休市平日 {hol} 天不算）' if hol else ''}｜容忍 {tol} 天｜{note}{flag}")
         if age - hol > tol:
