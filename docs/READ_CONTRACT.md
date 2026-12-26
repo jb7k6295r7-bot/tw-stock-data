@@ -35,7 +35,7 @@ grep 不到某個欄位就推論「**資料庫沒有處置資料**」，一口�
 |---|---|
 | `universe/margin`、`otcmargin`、`stocks_margin`（融資融券） | **張**（交易單位）。⚠ 008201、0080、0081 一張＝100 股，其餘 1,000 股 |
 | `universe/marginmkt` | 融資金額＝**仟元**；另兩列是交易單位 |
-| `universe/daily` 的 volume、`inst`、`otcinst`、`sbl`、`otcsbl`、`daytrade`、`chtm` 以外的股數欄 | **股** |
+| `universe/daily` 的 volume、`inst`、`otcinst`、`sbl`、`otcsbl`、`daytrade` | **股**。⚠ `sbl`／`otcsbl` 的 `sbl_limit` 例外：約是近 30 日均量（股）的 1%，當日賣出可以比它大，單位與定義沒查到官方說明 ⇒ ⛔ 不要拿來當上限 |
 | `universe/daily` 的 amount、`instamt`、`otcinstamt` | **元** |
 | `mops/fs`、`mops/bs`、`mops/revenue`、`fs_hist`、`bs_hist`、`revenue_hist` | **仟元**（每股欄位是元） |
 | `mops/fin_hist`、`meta/fs_xbrl`、`history/<代號>_revenue.csv` | **元** |
@@ -61,7 +61,7 @@ grep 不到某個欄位就推論「**資料庫沒有處置資料**」，一口�
 - **集保少兩週**：2022-11-04、2023-10-20（官方與其他來源都沒有）⇒ 算「幾週變化」要用日期差，不要用列數。
 - **颱風假那天的除權息**：事件日仍是原定日，實際生效是下一個交易日（2015-07-10、2016-07-08、2019-08-09、2023-08-03、2024-07-25、2026-07-10…）。
 - **`mops/fs`、`bs` 同一期同一檔可能兩列**：轉市場的公司兩邊各一列（8908 2026Q2）⇒ 鍵是（market, stock_id），取一列就好。**1409、1718、2207、2905 屬「異業」格式，`fs`／`bs` 沒有它們** ⇒ 讀 `fs_hist/<期別>_other_twse.csv` 或 `fin_hist`。
-- **2015 以前（`data/early/`）不能套 `data/adj/`**：那裡只有 2015 起的事件，早年的在 `data/early/reduce` 與 `meta/twse_reduce_early`、`otc_reduce_early`。
+- **2015 以前（`data/early/`）不能套 `data/adj/`**：那裡上市只有 2015 起的事件（上櫃有較早的，2015 前約 2,750 筆），兩邊不一致；早年的在 `data/early/reduce` 與 `meta/twse_reduce_early`、`otc_reduce_early`。
 - **停止買賣**：`stophalt` 一天一檔，沒有檔時看 `_asked.json`（empty＝問過、那天沒有）。11-30、12-01 兩天沒有問過。目前停很久的看 `meta/longhalt.csv`。
 - **已凍結、不會再更新**：`data/history/<代號>_*.csv` 與 `data/latest/<代號>_*` 只有早期幾檔看板股；`meta/twse_reduce_early`、`otc_reduce_early`、`crypto_usdt_funding_early` 是一次性整理；興櫃月表 `universe/esb` 停在 2026-09-03（之後看 `daily` 的 emerging）。
 - **每天自動抓怪**：`row_check.py` 檢查漲跌停舊值、股數跳動、重複列、斷列、沒有事件的除息缺口（2015 起全跑過，除了上面列的沒有別的）。

@@ -279,6 +279,15 @@ def main():
     finally:
         shutil.rmtree(d, ignore_errors=True)
 
+    # 2026-12-26：連假的平日不算進「幾天前」
+    with tempfile.TemporaryDirectory() as d2:
+        p2 = os.path.join(d2, "h.csv")
+        with io.open(p2, "w", encoding="utf-8") as f:
+            f.write("date,name,note\n2027-02-01,農曆春節前最後交易日,\n2027-02-02,市場無交易,\n2027-02-04,農曆除夕及春節,\n2027-02-06,農曆除夕及春節,\n2027-02-11,農曆春節後開始交易日,\n")
+        from datetime import date as _d
+        ck("春節：只數休市的平日", F.closed_days(_d(2027, 2, 1), _d(2027, 2, 11), p2) == 2, "")
+        ck("沒有行事曆 ⇒ 0（照舊嚴格）", F.closed_days(_d(2027, 2, 1), _d(2027, 2, 11), p2 + "x") == 0, "")
+
     print(f"\n[selftest] 通過 {OK}｜失敗 {FAIL}")
     return 1 if FAIL else 0
 
