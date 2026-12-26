@@ -80,6 +80,8 @@ BTC,2026-06,https://data.binance.vision/data/futures/cm/monthly/fundingRate/BTCU
 BTC,2026-07,https://data.binance.vision/data/futures/cm/monthly/fundingRate/BTCUSD_PERP/BTCUSD_PERP-fundingRate-2026-07.zip,,,0,,absent
 BTC,2026-08,https://data.binance.vision/data/futures/cm/monthly/fundingRate/BTCUSD_PERP/BTCUSD_PERP-fundingRate-2026-08.zip,,,0,,absent
 BTC,2026-09,https://data.binance.vision/data/futures/cm/monthly/fundingRate/BTCUSD_PERP/BTCUSD_PERP-fundingRate-2026-09.zip,,,0,,absent
+BTC,2026-10,https://data.binance.vision/data/futures/cm/monthly/fundingRate/BTCUSD_PERP/BTCUSD_PERP-fundingRate-2026-10.zip,,,0,,absent
+BTC,2026-11,https://data.binance.vision/data/futures/cm/monthly/fundingRate/BTCUSD_PERP/BTCUSD_PERP-fundingRate-2026-11.zip,,,0,,absent
 ETH,2020-01,https://data.binance.vision/data/futures/cm/monthly/fundingRate/ETHUSD_PERP/ETHUSD_PERP-fundingRate-2020-01.zip,,,0,,absent
 ETH,2020-02,https://data.binance.vision/data/futures/cm/monthly/fundingRate/ETHUSD_PERP/ETHUSD_PERP-fundingRate-2020-02.zip,,,0,,absent
 ETH,2020-03,https://data.binance.vision/data/futures/cm/monthly/fundingRate/ETHUSD_PERP/ETHUSD_PERP-fundingRate-2020-03.zip,,,0,,absent
@@ -161,6 +163,8 @@ ETH,2026-06,https://data.binance.vision/data/futures/cm/monthly/fundingRate/ETHU
 ETH,2026-07,https://data.binance.vision/data/futures/cm/monthly/fundingRate/ETHUSD_PERP/ETHUSD_PERP-fundingRate-2026-07.zip,,,0,,absent
 ETH,2026-08,https://data.binance.vision/data/futures/cm/monthly/fundingRate/ETHUSD_PERP/ETHUSD_PERP-fundingRate-2026-08.zip,,,0,,absent
 ETH,2026-09,https://data.binance.vision/data/futures/cm/monthly/fundingRate/ETHUSD_PERP/ETHUSD_PERP-fundingRate-2026-09.zip,,,0,,absent
+ETH,2026-10,https://data.binance.vision/data/futures/cm/monthly/fundingRate/ETHUSD_PERP/ETHUSD_PERP-fundingRate-2026-10.zip,,,0,,absent
+ETH,2026-11,https://data.binance.vision/data/futures/cm/monthly/fundingRate/ETHUSD_PERP/ETHUSD_PERP-fundingRate-2026-11.zip,,,0,,absent
 XRP,2020-01,https://data.binance.vision/data/futures/cm/monthly/fundingRate/XRPUSD_PERP/XRPUSD_PERP-fundingRate-2020-01.zip,,,0,,absent
 XRP,2020-02,https://data.binance.vision/data/futures/cm/monthly/fundingRate/XRPUSD_PERP/XRPUSD_PERP-fundingRate-2020-02.zip,,,0,,absent
 XRP,2020-03,https://data.binance.vision/data/futures/cm/monthly/fundingRate/XRPUSD_PERP/XRPUSD_PERP-fundingRate-2020-03.zip,,,0,,absent
@@ -242,6 +246,8 @@ XRP,2026-06,https://data.binance.vision/data/futures/cm/monthly/fundingRate/XRPU
 XRP,2026-07,https://data.binance.vision/data/futures/cm/monthly/fundingRate/XRPUSD_PERP/XRPUSD_PERP-fundingRate-2026-07.zip,,,0,,absent
 XRP,2026-08,https://data.binance.vision/data/futures/cm/monthly/fundingRate/XRPUSD_PERP/XRPUSD_PERP-fundingRate-2026-08.zip,,,0,,absent
 XRP,2026-09,https://data.binance.vision/data/futures/cm/monthly/fundingRate/XRPUSD_PERP/XRPUSD_PERP-fundingRate-2026-09.zip,,,0,,absent
+XRP,2026-10,https://data.binance.vision/data/futures/cm/monthly/fundingRate/XRPUSD_PERP/XRPUSD_PERP-fundingRate-2026-10.zip,,,0,,absent
+XRP,2026-11,https://data.binance.vision/data/futures/cm/monthly/fundingRate/XRPUSD_PERP/XRPUSD_PERP-fundingRate-2026-11.zip,,,0,,absent
 BNB,2020-01,https://data.binance.vision/data/futures/cm/monthly/fundingRate/BNBUSD_PERP/BNBUSD_PERP-fundingRate-2020-01.zip,,,0,,absent
 BNB,2020-02,https://data.binance.vision/data/futures/cm/monthly/fundingRate/BNBUSD_PERP/BNBUSD_PERP-fundingRate-2020-02.zip,,,0,,absent
 BNB,2020-03,https://data.binance.vision/data/futures/cm/monthly/fundingRate/BNBUSD_PERP/BNBUSD_PERP-fundingRate-2020-03.zip,,,0,,absent
@@ -323,6 +329,8 @@ BNB,2026-06,https://data.binance.vision/data/futures/cm/monthly/fundingRate/BNBU
 BNB,2026-07,https://data.binance.vision/data/futures/cm/monthly/fundingRate/BNBUSD_PERP/BNBUSD_PERP-fundingRate-2026-07.zip,,,0,,absent
 BNB,2026-08,https://data.binance.vision/data/futures/cm/monthly/fundingRate/BNBUSD_PERP/BNBUSD_PERP-fundingRate-2026-08.zip,,,0,,absent
 BNB,2026-09,https://data.binance.vision/data/futures/cm/monthly/fundingRate/BNBUSD_PERP/BNBUSD_PERP-fundingRate-2026-09.zip,,,0,,absent
+BNB,2026-10,https://data.binance.vision/data/futures/cm/monthly/fundingRate/BNBUSD_PERP/BNBUSD_PERP-fundingRate-2026-10.zip,,,0,,absent
+BNB,2026-11,https://data.binance.vision/data/futures/cm/monthly/fundingRate/BNBUSD_PERP/BNBUSD_PERP-fundingRate-2026-11.zip,,,0,,absent
 DOGE,2020-01,https://data.binance.vision/data/futures/cm/monthly/fundingRate/DOGEUSD_PERP/DOGEUSD_PERP-fundingRate-2020-01.zip,,,0,,absent
 DOGE,2020-02,https://data.binance.vision/data/futures/cm/monthly/fundingRate/DOGEUSD_PERP/DOGEUSD_PERP-fundingRate-2020-02.zip,,,0,,absent
 DOGE,2020-03,https://data.binance.vision/data/futures/cm/monthly/fundingRate/DOGEUSD_PERP/DOGEUSD_PERP-fundingRate-2020-03.zip,,,0,,absent
@@ -404,6 +412,8 @@ DOGE,2026-06,https://data.binance.vision/data/futures/cm/monthly/fundingRate/DOG
 DOGE,2026-07,https://data.binance.vision/data/futures/cm/monthly/fundingRate/DOGEUSD_PERP/DOGEUSD_PERP-fundingRate-2026-07.zip,,,0,,absent
 DOGE,2026-08,https://data.binance.vision/data/futures/cm/monthly/fundingRate/DOGEUSD_PERP/DOGEUSD_PERP-fundingRate-2026-08.zip,,,0,,absent
 DOGE,2026-09,https://data.binance.vision/data/futures/cm/monthly/fundingRate/DOGEUSD_PERP/DOGEUSD_PERP-fundingRate-2026-09.zip,,,0,,absent
+DOGE,2026-10,https://data.binance.vision/data/futures/cm/monthly/fundingRate/DOGEUSD_PERP/DOGEUSD_PERP-fundingRate-2026-10.zip,,,0,,absent
+DOGE,2026-11,https://data.binance.vision/data/futures/cm/monthly/fundingRate/DOGEUSD_PERP/DOGEUSD_PERP-fundingRate-2026-11.zip,,,0,,absent
 SOL,2020-01,https://data.binance.vision/data/futures/cm/monthly/fundingRate/SOLUSD_PERP/SOLUSD_PERP-fundingRate-2020-01.zip,,,0,,absent
 SOL,2020-02,https://data.binance.vision/data/futures/cm/monthly/fundingRate/SOLUSD_PERP/SOLUSD_PERP-fundingRate-2020-02.zip,,,0,,absent
 SOL,2020-03,https://data.binance.vision/data/futures/cm/monthly/fundingRate/SOLUSD_PERP/SOLUSD_PERP-fundingRate-2020-03.zip,,,0,,absent
@@ -485,3 +495,5 @@ SOL,2026-06,https://data.binance.vision/data/futures/cm/monthly/fundingRate/SOLU
 SOL,2026-07,https://data.binance.vision/data/futures/cm/monthly/fundingRate/SOLUSD_PERP/SOLUSD_PERP-fundingRate-2026-07.zip,,,0,,absent
 SOL,2026-08,https://data.binance.vision/data/futures/cm/monthly/fundingRate/SOLUSD_PERP/SOLUSD_PERP-fundingRate-2026-08.zip,,,0,,absent
 SOL,2026-09,https://data.binance.vision/data/futures/cm/monthly/fundingRate/SOLUSD_PERP/SOLUSD_PERP-fundingRate-2026-09.zip,,,0,,absent
+SOL,2026-10,https://data.binance.vision/data/futures/cm/monthly/fundingRate/SOLUSD_PERP/SOLUSD_PERP-fundingRate-2026-10.zip,,,0,,absent
+SOL,2026-11,https://data.binance.vision/data/futures/cm/monthly/fundingRate/SOLUSD_PERP/SOLUSD_PERP-fundingRate-2026-11.zip,,,0,,absent
