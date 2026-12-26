@@ -4,12 +4,13 @@
     cd ~/tw-p17 && PYTHONPATH=~/tw-p17 ~/tw-p16/.venv/bin/python -m backtest.researchRevRun [--procs 3]
 
 ═══ 讀法（⭐ 看任何報酬前寫死；條件來自 resultsYLfeat 的 567 筆，那批不再使用）═══
- 樣本 1「沒買過」：2015-07 起，營量 v1 從沒出過訊號的上市櫃普通股（含已下市）。樣本 2「早年」：2005-07～2014-12 上市股（只有上市；2013 前沒有現金流 ⇒ 只驗連續 6 個月）。
+ ⚠ 改過一次：原定「連 6 個月、只用營量沒買過的股票」，只看檔數發現沒買過的 922 檔只有 12 檔、21 股月出現過，驗不了；在看任何報酬前改成下面這版。
+ 樣本 ①「沒買過」：2016-02 起，營量 v1 從沒出過訊號的上市櫃普通股（含已下市）。②「其他主窗」：同期全部普通股，扣掉那 567 筆第 60 日前後 92 天內的股月（不重看看過的那段）。③「早年」：2005-07～2014-12 上市股（2013 前沒有現金流 ⇒ 只看連續創高）。① 是 ② 的一部分。
  每個月營收可用日 s（次月 10 日後第一個交易日的前一日；2026-01 期起 15 日）收盤分組，隔天開盤買，第 60 根有成交的收盤賣；另附 20、120。還原價，不扣成本（各組一樣）。
- 資格：s 前 250 根以上、20 日平均成交額 ≥ 1,000 萬、近 30 期營收齊全且 ＞0。持有期內有硬斷點（斷點表或缺口 ≥5 日）剔除並計數；中途下市用最後收盤。
- 甲 ＝ 最近 6 期每一期都 ≥ 各自前 24 期最高，且最新已上傳財報近四季營業現金流 ＞0（樣本 2 只看前半）。乙 ＝ 最新一期創高但不是連 6。丙 ＝ 最新一期沒創高。
- 比較：每月等權平均後相減（甲 ≥3 檔的月才算），甲−乙、甲−全部；Newey-West 落後 3 個月 95% 區間。
- 「股價有跟」＝ 樣本 1 甲−乙（60 日）區間不含 0 且為正，且樣本 2 同號。其他照實寫。"""
+ 資格：s 前 250 根以上、20 日平均成交額 ≥ 1,000 萬、近 30 期營收齊全且 ＞0。持有期內有硬斷點剔除並計數；中途下市用最後收盤。
+ 創高 ＝ 當期 ≥ 前 24 期最高。甲 ＝ 到最新一期連續 ≥3 期創高，且最新已上傳財報近四季營業現金流 ＞0（③ 不看現金流）。乙 ＝ 最新一期創高、連續 1～2 期。丙 ＝ 最新一期沒創高。甲6 ＝ 甲裡連 6 期的，附列。
+ 比較：每月等權平均後相減（甲 ≥3 檔的月才算），甲−乙、甲−丙、乙−丙；Newey-West 落後 3 個月 95% 區間。
+ 「股價有跟」＝ ② 甲−乙（60 日）區間不含 0 且為正，且 ③ 同號。其他照實寫。"""
 from __future__ import annotations
 
 import argparse
@@ -63,13 +64,17 @@ def sample(nm, data, rev, w0, w1, drop, oc, procs):
         if 0 < e < len(cal) and w0 <= str(cal[e - 1])[:10] <= w1: av[k] = e - 1
     U = D.load_universe(); U = U[~U.stock_id.isin(drop)]; dead = {r.stock_id: 1 for r in U.itertuples() if r.last_seen < cal[-1] - pd.Timedelta(days=30)}; _W.update(data=data, cal=cal, rev={s: rev[s].to_numpy(float) for s in rev.columns}, av=av, oc=oc, dead=dead)
     with Pool(procs) as p: X = pd.DataFrame([r for v in p.map(one, list(zip(U.stock_id, U.market)), chunksize=16) for r in v])
-    X["樣本"] = nm; X["m"] = X.s.str[:7]; X["g"] = np.where(X.run == 0, "丙", np.where((X.run == 6) & ((X.ocf > 0) | (nm == "早年")), "甲", np.where(X.run == 6, "連6但現金流沒過", "乙"))); return X
+    X["樣本"] = nm; X["m"] = X.s.str[:7]; X["g"] = np.where(X.run == 0, "丙", np.where((X.run >= 3) & ((X.ocf > 0) | (nm == "早年")), "甲", np.where(X.run >= 3, "連3但現金流沒過", "乙"))); return X
 
 
 def summ(X, h):
     c = f"r{h}"; Y = X[X[c].notna()]; T = {g: {"筆": len(v), "檔": int(v.sid.nunique()), "平均": float(v[c].mean()), "中位": float(v[c].median()), "上漲比": float((v[c] > 0).mean()), "漲20%以上": float((v[c] >= .2).mean()), "跌10%以上": float((v[c] <= -.1).mean())} for g, v in [*Y.groupby("g"), ("全部", Y)]}
-    M = Y.groupby(["m", "g"])[c].agg(["mean", "size"]).unstack(); al = Y.groupby("m")[c].mean(); ok = M["size"]["甲"].fillna(0) >= 3; md = lambda z: {"月": int(len(z)), "平均差": float(z.mean()), "95%": nw(z.to_numpy(), 3)["95%"], "贏的月": float((z > 0).mean())}
-    a = M["mean"]["甲"][ok]; d1 = (a - M["mean"]["乙"][ok]).dropna(); d2 = (a - al[ok]).dropna(); T["甲−乙"] = md(d1); T["甲−全部"] = md(d2); mid = sorted(d1.index)[len(d1) // 2]; T["甲−乙 前半"], T["甲−乙 後半"] = md(d1[d1.index < mid]), md(d1[d1.index >= mid]); T["中點"] = mid; b = Y.groupby("m").apply(lambda z: (z.loc[z.g == "乙", c].mean() - z[c].mean())).dropna(); T["乙−全部"] = md(b); return T
+    T["甲6"] = (lambda v: {"筆": len(v), "檔": int(v.sid.nunique()), "平均": float(v[c].mean()), "中位": float(v[c].median()), "上漲比": float((v[c] > 0).mean())} if len(v) else {"筆": 0})(Y[(Y.g == "甲") & (Y.run == 6)])
+    M = Y.groupby(["m", "g"])[c].agg(["mean", "size"]).unstack(); n = M["size"].fillna(0); md = lambda z: {"月": int(len(z)), "平均差": float(z.mean()), "95%": nw(z.to_numpy(), 3)["95%"], "贏的月": float((z > 0).mean())} if len(z) > 6 else {"月": int(len(z))}
+    for a, b in (("甲", "乙"), ("甲", "丙"), ("乙", "丙")):
+        ok = (n[a] >= 3) & (n[b] >= 3); d = (M["mean"][a] - M["mean"][b])[ok]; T[f"{a}−{b}"] = md(d)
+        if len(d) > 16: q = len(d) // 2; T[f"{a}−{b} 前半"], T[f"{a}−{b} 後半"] = md(d.iloc[:q]), md(d.iloc[q:]); T[f"{a}−{b} 分界"] = d.index[q]
+    return T
 
 
 def main():
@@ -81,7 +86,8 @@ def main():
             t = z if q % 4 == 3 else z + v.get(q - q % 4 - 1, np.nan) - v.get(q - 4, np.nan)
             if (s, q) in fd and np.isfinite(t): L.append((pd.Timestamp(fd[(s, q)]).normalize(), float(t)))
         oc[s] = sorted(L)
-    X = [sample("沒買過", MAIN, rev, "2015-07-01", "2026-12-31", bought, oc, a.procs), sample("早年", EARLY, rev, "2005-07-01", "2014-12-31", set(), {}, a.procs)]; J = {}
+    Z = sample("其他主窗", MAIN, rev, "2015-07-01", "2026-12-31", set(), oc, a.procs); sn = pd.read_csv(os.path.join(HERE, "resultsYLfeat", "rows.csv.gz"), dtype={"sid": str}); W = {k: pd.to_datetime(g.x60d).to_numpy() for k, g in sn.groupby("sid")}; ds = pd.to_datetime(Z.s).to_numpy(); seen = np.array([any(abs((d - u) / np.timedelta64(1, "D")) <= 92 for u in W.get(i, [])) for i, d in zip(Z.sid, ds)]); print("扣掉看過的股月", int(seen.sum())); Z = Z[~seen].reset_index(drop=True); N = Z[~Z.sid.isin(bought)].assign(樣本="沒買過").reset_index(drop=True)
+    X = [N, Z, sample("早年", EARLY, rev, "2005-07-01", "2014-12-31", set(), {}, a.procs)]; J = {}
     for z in X:
         n = z["樣本"].iloc[0]; J[n] = {"股月": len(z), "檔": int(z.sid.nunique()), "起迄": [z.s.min(), z.s.max()], "硬斷點剔除(60日)": int(z.b60.fillna(False).astype(bool).sum()), **{f"{h}日": summ(z, h) for h in HS}}
     pd.concat(X).to_csv(f"{OUT}/rows.csv.gz", index=False, float_format="%.6g"); json.dump(J, open(f"{OUT}/summary.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
