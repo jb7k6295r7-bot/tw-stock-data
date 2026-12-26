@@ -1,4 +1,4 @@
-# ⏱ 這一趟：2026-12-26T14:11:09+08:00（台北）｜ref claude/financial-market-analysis-mmm5kf｜Actions｜run 51904940707
+# ⏱ 這一趟：2026-12-26T19:21:26+08:00（台北）｜ref claude/financial-market-analysis-mmm5kf｜Actions｜run 51936464729
 ======================================================================
 上市減資的『換股率』在哪張表｜只測不寫
 ======================================================================
@@ -521,6 +521,3 @@ https://www.twse.com.tw/rwd/zh/exRight/TWT48U
    （等同上櫃 `otc_reduce_history.csv` 的 `shares_per_1000`）
 ⇒ 而 TWTAUU 若真的有 `漲停價格／跌停價格` ⇒ `factor_limit_check` 可以
    從『拿歷史推論有沒有 ±10% 上限』換成**直接比官方給的漲跌停**
-
-✗ 2026-12-26T10:52:25Z python reduce_ratio_probe.py **撞到 780 秒的時間預算被砍掉**（⛔ 不是跑完，也不是沒發現）
-  （⭐ 已從 **origin/main** 還原成上一次成功的內容）
