@@ -4,7 +4,7 @@
 - `v0_20260911_策略線投遞.md`：策略線 09-14 20:26 投遞（Drive `1WkKh0fQ41UTBjC6uw9y7B242nSE0NRAP`，6,066 B），量測日 2026-09-11（開檔日，⚠ 不是每月第一個交易日；⛔ 不事後對齊）、data_sha 59bfa274083e、asof 2026-09-14T18:47+0800、612 檔四型全列。
   匯入方式：Drive base64 下載後與 Drive 文字檢視逐行核對；位元組數 6,066 相符；⚠ 兩行的行首空白（金融股名單續行、逐月作業「在那之前」那行）文字檢視會修剪，逐位元無法驗，其餘逐行相同。
 - v1 起（2026-10-01）：每月第一個交易日收盤後由 `backtest/forward_p4.py` 在 main 上寫（記原始輸入＋型號＋`asof`／`data_sha`／`has_adj`；母體名單累積只增不減、另記 `last_seen`）。
-- ⛔ 開檔後 24 個月（最早 2028-09）才第一次判定；之前只累積、只報覆蓋。
+- ⛔ 正式紀錄從 2027-01 起，滿 24 期（2028-12 量測後）才第一次判定（裁定 seq561：2026-10～12 月漏記，事後重放另存 backtest/resultsP4replay/，不算期數）；之前只累積、只報覆蓋。
 
 ## 逐月作業（v1 起，2026-10）
 - 程式 `backtest/forward_p4.py`（特徵全 import `p4_features.py`）：`python3 -m backtest.forward_p4 [--centers centers.json]`
