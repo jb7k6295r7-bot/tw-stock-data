@@ -179,6 +179,9 @@ fi
 # 規則 21（裁定 seq535-A：集保大戶比例上升全收版只記不買，回測每週記帳）：沒有新集保週就幾秒內退出；⛔ 失敗只記 log、不影響每日名單
 (cd "$REPO" && PYTHONPATH=$REPO timeout 1800 "$PY" -m backtest.forward_bigholder --sha "${SHA:-}" > "$REPO/backtest/resultsDaily/bigholder_fwd.log" 2>&1) && logline "$(tail -1 "$REPO/backtest/resultsDaily/bigholder_fwd.log")" || logline "大戶前瞻 失敗（不影響 daily）：$(tail -1 "$REPO/backtest/resultsDaily/bigholder_fwd.log" 2>/dev/null)"
 
+# 規則 23（使用者 2026-12-26「好」；裁定 seq561 §三）：營量／營飆規則簿持股的「持有中狀態標籤」每週記帳（只記不用、⛔ 不進 LINE）；起點 2027-01-04 那週，沒有新的一週就幾秒內退出；⛔ 失敗只記 log、不影響每日名單
+(cd "$REPO" && PYTHONPATH=$REPO timeout 600 "$PY" -m backtest.forward_holdlabel --sha "${SHA:-}" > "$REPO/backtest/resultsDaily/holdlabel_fwd.log" 2>&1) && logline "$(tail -1 "$REPO/backtest/resultsDaily/holdlabel_fwd.log")" || logline "狀態標籤 失敗（不影響 daily）：$(tail -1 "$REPO/backtest/resultsDaily/holdlabel_fwd.log" 2>/dev/null)"
+
 if [ $FINAL = 1 ]; then
   TODAY=${DAILY_FAKE_TODAY:-$(TZ=Asia/Taipei date '+%Y-%m-%d')}
   HS="$HOME/h2data/${SHA:-none}/data/meta/holiday_schedule.csv"
