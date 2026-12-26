@@ -124,6 +124,16 @@ TARGETS = [
      "⛔⛔ 而 2017-01-03~2018-01-11 那一段**沒有外資也沒有總計列**"
      "（本線 2026-09-24 二分量到：2018-01-15 起才有），"
      "⚠ 2018-01-12 端點回 stat=ok ＋ 0 列（重問三次一樣）⇒ 那是端點的洞"),
+    # ⭐ 2026-12-26（外部審查）：下面這幾份停了以前沒有任何地方會說
+    ("加權指數開高低收", os.path.join(_ROOT, "history", "market_index_ohlc.csv"), "column:date", 5, "每個交易日一列"),
+    ("櫃買指數開高低收", os.path.join(_ROOT, "history", "otc_index_ohlc.csv"), "column:date", 5, "每個交易日一列"),
+    ("上市官方 X 旗標台帳", os.path.join(_ROOT, "meta", "_twse_change_x_asked.csv"), "column:date", 5, "每個交易日一列（含休市）"),
+    ("除權除息預告表", os.path.join(_ROOT, "meta", "exright_pre.csv"), "column:last_seen", 5, "每班一發；官方只給當下，漏了補不回來"),
+    ("營收實際申報日", os.path.join(_ROOT, "meta", "revenue_filed"), "month_dir", 45, "每月一檔；看檔名月份的 1 日"),
+    ("重大訊息", os.path.join(_ROOT, "mops", "news"), "newest_year:date", 7, "每天一批"),
+    ("庫藏股買回", os.path.join(_ROOT, "meta", "treasury_buyback.csv"), "column:board_date", 45, "每週日重抓整份；45 天沒有新決議不尋常"),
+    ("內部人持股月表", os.path.join(_ROOT, "meta", "insider_holding"), "newest_year:data_ym", 85, "次月 15 日後公布上個月；看期別的 1 日"),
+    ("外資持股月表", os.path.join(_ROOT, "meta", "foreign_holding"), "newest_year:date", 45, "每月 5 日補上個月底"),
     ("幣市日 K（BTC 代表）", os.path.join(_ROOT, "crypto", "BTC.csv"),
      "asof_column", 3,
      "每天一趟（週末也交易，沒有連假）；3 天 ＝ 週期 1 ＋ 一次失敗 ＋ "
@@ -195,6 +205,25 @@ def _newest(path, how):
                 if v > best:
                     best = v
         return (best or None), (f"{n} 列" if best else f"沒有 {col} 值")
+    if how == "month_dir":                       # 檔名是 YYYY-MM.csv ⇒ 看最新月份的 1 日
+        ms = sorted(x[:7] for x in (os.listdir(path) if os.path.isdir(path) else [])
+                    if re.fullmatch(r"20[0-9]{2}-[0-9]{2}\.csv", x))
+        return (ms[-1] + "-01", f"{len(ms)} 個月") if ms else (None, "目錄不存在或沒有 YYYY-MM.csv")
+    if how.startswith("newest_year:"):           # 一年一檔（可有多種前綴）⇒ 最新年度那幾檔裡，最舊的一檔
+        col = how.split(":", 1)[1]
+        fs = [(m.group(1), x) for x in (os.listdir(path) if os.path.isdir(path) else [])
+              for m in [re.search(r"(20[0-9]{2})\.csv$", x)] if m]
+        if not fs:
+            return None, "目錄不存在或沒有 <年>.csv"
+        y = max(fs)[0]
+        got = []
+        for _y, x in sorted(fs):
+            if _y == y:
+                d, note = _newest(os.path.join(path, x), "column:" + col)
+                if not d:
+                    return None, f"{x}：{note}"
+                got.append((d if len(d) >= 10 else d[:7] + "-01", x))
+        return min(got)[0][:10], f"{y} 年 {len(got)} 檔，最慢的是 {min(got)[1]}"
     return None, f"不認得的取法 {how}"
 
 
@@ -210,6 +239,55 @@ SCHED_TOL_MONTHLY = 40      # 月頻排程：容忍 40 天（週期 31 ＋ 緩�
 BLOCK_TOL = {
     "industry": (35, "區塊自訂：industry.py 每 28 天重建一次（daily.yml 年齡閘門 AGE≥28）⇒ 容忍 28＋7"),
 }
+
+
+# ⭐⭐ 2026-12-26（外部審查）：**應該要有的區塊**固定名單。
+#   以前只看「上一次是 schedule 觸發的區塊」有沒有過期 ⇒ 兩種死法完全沒聲音：
+#     ① 平常由 Windows 排程手動觸發（workflow_dispatch）的班停了 ⇒ 只列在「手動而久沒按」
+#     ② 新接的排程一次都沒跑過 ⇒ 根本沒有區塊
+#   ⇒ 這裡列名：不管誰觸發，超過容忍天數、或整塊不見，都紅。
+#   格式 {區塊: (容忍天數, 從哪天起要求存在)}；新接的班把起始日寫成第一次該跑完的隔天。
+_D, _M, _Q = 5, 40, 135          # 每日班（連假＋一次失敗）／每月班／每季班
+EXPECT = {n: (_D, "") for n in (
+    "fetch", "backfill:inst", "feeds:otcinst", "feeds:margin", "feeds:per", "feeds:otcmargin", "feeds:otcper",
+    "feeds:sbl", "feeds:otcsbl", "feeds:tib", "feeds:fulldelivery", "feeds:stophalt", "feeds:chtm",
+    "feeds:marginratio", "feeds:marginmkt", "feeds:daytrade", "feeds:otcdaytrade", "feeds:pricelimit",
+    "feeds:otcpricelimit", "feeds:breadth", "feeds:instamt", "feeds:otcinstamt", "feeds:exright", "feeds:reduce",
+    "feeds:parvalue", "feeds:etfsplit", "otcparvalue", "otc_reduce_history:fetch", "otc_exright_history:fetch",
+    "twse_xflag", "exright_pre", "delisted", "tdcc", "mops", "mops_news", "mops_history", "adjust", "transpose",
+    "calendar", "suspend", "suspend_twse", "longhalt", "crosscheck", "data_audit", "otc_calendar", "holiday",
+    "breakpoint_scan", "adj_gap", "feed_rowcount", "schema_audit", "crypto:daily")}
+EXPECT.update({n: (_M, "") for n in ("capital", "industry", "industry_esb", "crypto:funding", "crypto:perp",
+                                     "crypto:mark", "crypto:cm_perp", "crypto:cm_mark")})
+EXPECT.update({
+    "factor_limit": (_D, "2026-12-30"),
+    "fill_missing_days": (_D, "2026-12-30"),
+    "filing_dates": (_Q, "2026-12-29"),
+    "xbrl_rd": (_Q, "2026-12-29"),
+    "fs_xbrl": (_Q, "2026-12-29"),
+})
+
+
+def expected_bad(blocks, today, expect=None):
+    """→ [說明]：名單上的區塊不見了、或太久沒動。純函式。"""
+    seen = {}
+    for name, t, _rest in blocks:
+        seen[name] = t
+    out = []
+    for name, (tol, since) in sorted((expect if expect is not None else EXPECT).items()):
+        if since and today.isoformat() < since:
+            continue
+        if name not in seen:
+            out.append(f"{name}（整塊不見）")
+            continue
+        try:
+            age = (today - datetime.fromisoformat(seen[name]).date()).days
+        except ValueError:
+            out.append(f"{name}（時戳讀不懂）")
+            continue
+        if age > tol:
+            out.append(f"{name}（{age} 天前 > 容忍 {tol}）")
+    return out
 
 
 def _wf_crons(root=None):
@@ -354,6 +432,10 @@ def main():
                                     for n, _p, _h, tol, why in TARGETS))
     # ⭐ 第二半：**排程寫的區塊有沒有死掉**（⛔ 跟「沒人按」分開講）
     stale_scheduled(rl)
+    # ⭐ 第三半：固定名單（不管誰觸發）
+    if os.path.exists(runlog.PATH):
+        gone = expected_bad(_blocks(runlog.PATH), today)
+        rl.check("該有的班都還活著（固定名單）", not gone, "；".join(gone) or f"{len(EXPECT)} 塊都在")
     return rl.finish()
 
 

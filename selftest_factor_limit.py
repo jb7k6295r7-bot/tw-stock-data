@@ -189,15 +189,22 @@ def main():
         F.ADJ, F.STOCKS, F.UNI = oa, os_, ou
         shutil.rmtree(d, ignore_errors=True)
 
-    print("\n── ③ 低水位：⛔ 不可以動到真的那個檔 ──")
-    n, day = F.read_low()
-    ck("讀得到低水位（筆數是整數、日期是 10 碼）",
-       isinstance(n, int) and len(day) == 10, f"{n},{day}")
-    # ⛔⛔ 2026-09-13 從 7 降到 2，⚠ 而**不是修好了**：官方漲跌停回補下來之後，
-    #   原本那 7 筆裡的 5 筆（全是上市）被官方的數字清掉 ⇒ 它們是**誤報**。
-    #   ⇒ 剩下的 2 筆都是上櫃（沒有官方漲跌停），走的是已被推翻的推論
-    #     ⇒ ⭐ 標成「未證實」，⛔ 不是「已證明因子錯」。
-    ck("⭐ 低水位就是今天判定過的 2 筆（⛔ 改小它 = 假裝修好了）", n == 2, str(n))
+    print("\n── ③ 低水位：用暫存檔驗，⛔ 不可以動到真的那個檔 ──")
+    # ⭐ 2026-12-26：以前讀真檔，而真檔要等 factor_limit_check.py 第一次跑完才有
+    #   ⇒ 自測先紅 ⇒ 後面那支一次都沒跑過（閘門從 9 月起是空的）。
+    d3 = tempfile.mkdtemp()
+    olow = F.LOW
+    try:
+        F.LOW = os.path.join(d3, "_factor_limit_low.txt")
+        ck("還沒有水位檔 ⇒ 回 None，⛔ 不丟例外", F.read_low()[0] is None)
+        F.lowwater.write(F.LOW, 2, F.lowwater.DOWN, today="2026-09-13")
+        n, day = F.read_low()
+        ck("寫得進去、讀得回來（筆數是整數、日期是 10 碼）", n == 2 and day == "2026-09-13", f"{n},{day}")
+        F.lowwater.write(F.LOW, 3, F.lowwater.DOWN, today="2026-09-14")
+        ck("⛔ 變多不可以改寫水位", F.read_low()[0] == 2, str(F.read_low()))
+    finally:
+        F.LOW = olow
+        shutil.rmtree(d3, ignore_errors=True)
 
     print(f"\n[selftest] 通過 {OK}｜失敗 {FAIL}")
     return 1 if FAIL else 0

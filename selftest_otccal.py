@@ -76,6 +76,10 @@ def main():
     _B.get = lambda *a, **k: (json.dumps(ROWS).encode(), None)
     try:
         sys.argv = ["otc_calendar.py"]
+        # ⛔ 2026-12-26：漏換這兩個 ⇒ 假資料（411.11、4）寫進真的 data/history/otc_index.csv
+        _td_idx = tempfile.mkdtemp()
+        C.OTC_INDEX = os.path.join(_td_idx, "otc_index.csv")
+        C.build_otc_index.__defaults__ = (os.path.join(_td_idx, "none.csv"),)
         C.main()
         first = io.open(C.OUT, encoding="utf-8").read()
         ck("寫得出 calendar_tpex.csv", os.path.exists(C.OUT))

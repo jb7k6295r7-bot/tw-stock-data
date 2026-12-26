@@ -237,10 +237,19 @@ def main():
         # ★ 反向驗：拿掉旗子，同一個回應會被當成「問到了」（⛔ 不然上一條是假的）
         F.FEEDS["pricelimit"]["empty_is_fail"] = False
         seq.clear()
-        fake_get.resp = [tw_resp(fields=bad_fields)]
+        no_rows = tw_resp()
+        for _t in ([no_rows] + list(no_rows.get("tables") or [])):
+            if "data" in _t:
+                _t["data"] = []
+        fake_get.resp = [no_rows]
         _l, _n, url2 = F.fetch_one("pricelimit", "2026-11-27", KNOWN)
         ck("★ 反向驗：沒有旗子 ⇒ 同一個回應拿到 url（⇒ 會被記成「那天沒資料」）",
            _l == [] and url2 is not None, f"url={url2}")
+        # ⭐ 2026-12-26：而「欄位對不上」不管有沒有旗子都算沒問到（官方改版 ≠ 那天沒資料）
+        seq.clear()
+        fake_get.resp = [tw_resp(fields=bad_fields), tw_resp(fields=bad_fields)]
+        _l, _n, url2b = F.fetch_one("pricelimit", "2026-11-27", KNOWN)
+        ck("⭐⭐ 沒有旗子、欄位對不上 ⇒ 仍然是 url=None", _l == [] and url2b is None, f"{url2b}｜{_n}")
         F.FEEDS["pricelimit"]["empty_is_fail"] = True
         # 第一個候選 0 列、第二個正常 ⇒ 用第二個
         seq.clear()

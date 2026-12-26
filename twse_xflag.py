@@ -102,7 +102,9 @@ def main():
     flags = {(r[0], r[1]) for r in _read(OUT, ["date", "stock_id"])}
     asked = {r[0]: r for r in _read(ASKED, ["date", "status", "n_x"])}
     if a.day:
-        todo = [a.day]
+        # ⭐ 2026-12-26：順便重問最近 10 個交易日裡還是 bad 的（以前失敗一天就永遠留著）
+        recent = [d for d in trading_days("2004-02-11", a.day) if d < a.day][-10:]
+        todo = [d for d in recent if asked.get(d, [None, ""])[1] not in ("ok", "empty")] + [a.day]
     else:
         todo = [d for d in trading_days(a.start, a.end) if asked.get(d, [None, ""])[1] not in ("ok", "empty")]
     rl.info("待問", f"{len(todo)} 天（台帳已有 {len(asked)}）")
@@ -116,7 +118,9 @@ def main():
         except Exception as e:                       # noqa: BLE001
             codes, st, note = [], "bad", f"{type(e).__name__}: {e}"
         n += 1
-        asked[d] = [d, st, str(len(codes))]
+        # ⛔ 已經問成功的日子，重問失敗不可以蓋成 bad
+        if st != "bad" or asked.get(d, [None, ""])[1] not in ("ok", "empty"):
+            asked[d] = [d, st, str(len(codes))]
         if st == "bad":
             bad += 1
             bads.append((d, note))
@@ -138,7 +142,8 @@ def main():
     rl.info("本趟", f"問 {n} 天｜ok {ok}｜empty {empty}｜失敗 {bad}｜旗標 {added} 列｜剩 {len(todo) - n} 天｜{(time.time() - t0) / 60:.0f} 分")
     if bads:
         rl.info("失敗的（前 10）", str(bads[:10]))
-    rl.check("失敗 ≤ 本趟 2%", bad <= max(2, 0.02 * max(1, n)), f"{bad}／{n}")
+    # ⛔ 每日模式一天都不准失敗（以前 1／1 失敗也 ✓）；回補才用 2%
+    rl.check("失敗 ≤ 本趟 2%（每日模式＝0）", bad <= (0 if a.day else max(2, 0.02 * max(1, n))), f"{bad}／{n}")
     return rl.finish()
 
 
