@@ -1,4 +1,4 @@
-# ⏱ 這一趟：2026-12-26T20:16:39+08:00（台北）｜ref claude/financial-market-analysis-mmm5kf｜Actions｜run 51941528248
+# ⏱ 這一趟：2026-12-26T20:56:59+08:00（台北）｜ref claude/financial-market-analysis-mmm5kf｜Actions｜run 51949386204
 # tdcc_probe.py 的輸出。這是探針結果，不是資料。
 # 端點：https://opendata.tdcc.com.tw/getOD.ashx?id=1-5
 
@@ -48,7 +48,7 @@
      ✓ 70,123 bytes
      ★ 資料日期選項 52 個：['20261224', '20261218', '20261211', '20261204', '20261127'] … ['20260109', '20260102', '20251226']
        → **歷史查得到**，不是只有最新一週
-     ★ 疑似級距文字：['02-2719']
+     ★ 疑似級距文字：['2-4582', '02-2719']
      ★ dataset id：['1-5']
      疑似 API 路徑：['/portal/smWeb/qryStockAjax', '/portal/zh/about/capital', '/portal/zh/investor/smWeb/psi', '/portal/zh/investor/smWeb/qryEvoteR', '/portal/zh/investor/smWeb/qryEvoteStatistics', '/portal/zh/investor/smWeb/qryStock', '/portal/zh/investor/smWeb/qryss08', '/portal/zh/investor/smWeb/qryss09', '/portal/zh/investor/smWeb/rBound', '/portal/zh/smWeb/QryPS']
 
@@ -121,7 +121,7 @@
 [13] ★★★ 查詢頁 ajax，這次帶 Cookie（第 7 節那四發都沒帶）
   ✓ 查詢頁 70,123 bytes｜**拿到 1 個 Cookie**：['JSESSIONID']
   form 欄位 7 個（**逐字連值**）：
-    SYNCHRONIZER_TOKEN = '552ea823-6639-469a-8acc-42c5bd5e50a4'
+    SYNCHRONIZER_TOKEN = 'ccd823f0-d26e-43a9-bdc9-4f47b62ddb7d'
     SYNCHRONIZER_URI = '/portal/zh/smWeb/qryStock'
     firDate = '20261224'
     method = 'submit'
@@ -179,7 +179,7 @@
 [9] ★★ 政府資料開放平臺 dataset 11452（使用者 2026-09-09 提供）
 
   ── 網頁：https://data.gov.tw/dataset/11452
-     ✓ 543,154 bytes
+     ✓ 543,168 bytes
      更新頻率：['data-v-da67ba6f><strong data-v-da67ba6f>更新頻率</strong></div><div class="table-cell" data-v-', 'value":573,"code_name":574},"9","資料資源內容與更新頻率不符",{"success":5,"code":6,"message":7,"payload']
      提供機關：['data-v-da67ba6f><strong data-v-da67ba6f>提供機關</strong></div><div class="table-cell" data-v-', 'data-v-da67ba6f><strong data-v-da67ba6f>提供機關聯絡人姓名</strong></div><div class="table-cell" da']
      檔案格式：['_value":564,"code_name":565},"6","建議提供其他檔案格式",{"code_type":542,"code_value":567,"code_name']
@@ -202,12 +202,12 @@
 
   ── 查詢頁（本體）：https://www.tdcc.com.tw/portal/zh/smWeb/qryStock
      ✓ 70,123 bytes｜CSV 563 列｜**相異資料日期 0 個** []
-       「小-大」數字對 2 個｜**最長連續鏈 1 段**｜「N 以上」0 個
+       「小-大」數字對 4 個｜**最長連續鏈 1 段**｜「N 以上」0 個
        （接不成鏈，最長只有 1 段——這些多半是電話或代碼，不是級距）
 
   ── 查詢頁 /investor/ 變體：https://www.tdcc.com.tw/portal/zh/investor/smWeb/qryStock
      ✓ 70,123 bytes｜CSV 563 列｜**相異資料日期 0 個** []
-       「小-大」數字對 2 個｜**最長連續鏈 1 段**｜「N 以上」0 個
+       「小-大」數字對 3 個｜**最長連續鏈 1 段**｜「N 以上」0 個
        （接不成鏈，最長只有 1 段——這些多半是電話或代碼，不是級距）
 
   ── 另一台主機的開放資料：https://smart.tdcc.com.tw/opendata/getOD.ashx?id=1-5
