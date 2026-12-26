@@ -13,7 +13,7 @@ backtest/forward/p4_types/（⛔ 只寫當月、不判定、不挑、不排名�
 ⇒ ⚠ 而 2026-09-20 當下 `records.csv` 還【不存在】（V1_START＝2026-10）⇒ ⛔ 一列都沒有要回改，這是查過的、不是推論的。
 
 檔不在就留空、大聲說；`--centers none` 強制留空。中心 JSON 收 centers_z（v3 投遞格式）或 centers。
-⛔ v1 起始月下限 V1_START＝2026-10（0141 §三：2026-09-01 那期不補寫；資料庫線 1320 §三 (b)）：量測月早於它一律紅、不寫，除非 --allow-before-v1（只給自測用）。
+⛔ v1 起始月下限 V1_START＝2027-01（2026-12-27 改：裁定 seq561 §四「正式紀錄從 2027-01 起」。不改的話，2027-01-02 晚那班日曆尾還在 12-31，會把 2026-12-01 那期寫進正式紀錄。原為 2026-10，0141 §三：2026-09-01 那期不補寫；資料庫線 1320 §三 (b)）：量測月早於它一律紅、不寫，除非 --allow-before-v1（只給自測用）。
 冪等：同一個量測日已在 records.csv 就不再寫（回傳 0 列）。
 """
 from __future__ import annotations
@@ -38,7 +38,7 @@ from . import research34 as R34
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT_DEFAULT = os.path.join(HERE, "forward", "p4_types")
 RAW_COLS = P.FEATURES + ["shares_ok", "close", "open"]
-V1_START = "2026-10"                                             # ⛔ 前瞻 v1 起始月；之前的月份不寫
+V1_START = "2027-01"                                             # ⛔ 正式紀錄起始月（裁定 seq561 §四；原 2026-10，10～12 月只准事後重放另存）；之前的月份不寫
 CENTERS_DEFAULT = os.path.join(OUT_DEFAULT, "centers_v3.json")
 
 
