@@ -1,0 +1,72 @@
+name: 虛擬貨幣永續與資金費率（每月）
+
+# ⭐ 2026-12-26 新增。這四種原本只能手動派 crypto.yml（funding／perp／mark／cm），
+#   10-05 之後就沒人按 ⇒ 資料停在 2026-09-30，10、11 兩個月沒補，⛔ 沒有任何地方會說。
+#   ⇒ 改成每月自動跑；⭐ 區塊由 schedule 寫，freshness_check 的 stale_scheduled 會用月頻 40 天守它。
+# 來源只走 data.binance.vision（月檔；公開庫可放）。⛔ 不含 curated/crypto_cm_funding_rest（那是 REST，另議）。
+# ⚠ 月檔在次月初才上傳、GitHub 排程常晚到或漏跑 ⇒ 6 日、10 日各一班；冪等，沒新資料就不會 commit。
+on:
+  schedule:
+    # UTC 05:23 = 台北 13:23（6 日）；UTC 05:23（10 日，備援）。⛔ 避開 crypto.yml 的 UTC 03:00
+    - cron: "23 5 6 * *"
+    - cron: "23 5 10 * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+# ⛔ 跟 crypto.yml 同一組：兩支寫同一批目錄，不可同時跑
+concurrency:
+  group: crypto-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  monthly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 自測（零相依，不連網）
+        run: python selftest_crypto_funding.py
+
+      - name: 把程式同步到 main（趁 checkout 還新）
+        run: bash sync_code.sh
+
+      - name: 取 main 現有的資料（⛔ 分支那份比 main 舊）
+        run: |
+          git fetch origin main --depth=1
+          git checkout origin/main -- data/crypto_funding data/crypto_perp data/crypto_mark \
+              data/crypto_cm_funding data/crypto_cm_perp data/crypto_cm_mark data/meta
+
+      # ⛔ 四步各自 always()：一種壞了不連坐其他三種，但那一步與整趟會紅
+      - name: 永續資金費率
+        run: |
+          RC=0
+          python crypto_funding.py || RC=$?
+          python funding_audit.py || RC=$?
+          exit $RC
+      - name: 永續日 K
+        if: always()
+        run: python crypto_perp.py
+      - name: 標記價日 K
+        if: always()
+        run: python crypto_perp.py --kind mark
+      - name: 幣本位（資金費率＋日 K＋標記價）
+        if: always()
+        run: |
+          RC=0
+          python crypto_funding.py --cm || RC=$?
+          python crypto_perp.py --kind cm_perp || RC=$?
+          python crypto_perp.py --kind cm_mark || RC=$?
+          exit $RC
+
+      - name: Commit 回 repo
+        if: always()
+        run: bash push_data.sh "crypto(monthly)"
