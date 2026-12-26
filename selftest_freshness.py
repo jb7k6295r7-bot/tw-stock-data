@@ -48,13 +48,13 @@ def ck(name, cond, hint=""):
 
 def run_with(targets, root):
     """換掉 TARGETS 跑一趟 → (回傳碼, runlog 文字)。"""
-    _ot, _op = F.TARGETS, runlog.PATH
+    _ot, _op, _oe = F.TARGETS, runlog.PATH, F.EXPECT
     try:
-        F.TARGETS = targets
+        F.TARGETS, F.EXPECT = targets, {}
         runlog.PATH = os.path.join(root, "_last_run.md")
         rc = F.main()
     finally:
-        F.TARGETS, runlog.PATH = _ot, _op
+        F.TARGETS, runlog.PATH, F.EXPECT = _ot, _op, _oe
     txt = ""
     if os.path.exists(os.path.join(root, "_last_run.md")):
         txt = io.open(os.path.join(root, "_last_run.md"), encoding="utf-8").read()
@@ -157,8 +157,27 @@ def main():
            str([t[0] for t in F.TARGETS if not str(t[4]).strip()]))
         ck("  而且取法都是認得的那幾種之一",
            all(t[2] in ("filename", "filename_roc", "asof_column")
-               or t[2].startswith("column:") for t in F.TARGETS),
+               or t[2] == "month_dir"
+               or t[2].startswith(("column:", "newest_year:")) for t in F.TARGETS),
            str([t[2] for t in F.TARGETS]))
+
+        # ── ⭐ 2026-12-26：固定名單（不管誰觸發；整塊不見也要紅）──
+        _t = today.isoformat() + "T08:00:00+08:00"
+        _o = (today - timedelta(days=9)).isoformat() + "T08:00:00+08:00"
+        _exp = {"活的": (5, ""), "手動也算死": (5, ""), "從沒跑過": (5, ""), "還沒到期": (5, "2999-01-01"), "月班": (40, "")}
+        _g = F.expected_bad([("活的", _t, ""), ("手動也算死", _o, "｜觸發 workflow_dispatch"), ("月班", _o, "")], today, _exp)
+        ck("⭐⭐ 固定名單：過期（手動觸發也算）與整塊不見都要列；還沒到起始日、月班沒過期不列",
+           [x.split("（")[0] for x in _g] == ["從沒跑過", "手動也算死"] or
+           sorted(x.split("（")[0] for x in _g) == sorted(["從沒跑過", "手動也算死"]), str(_g))
+        _md = os.path.join(d, "md"); os.makedirs(_md)
+        for _n in ("2026-11.csv", "2026-12.csv", "README.md"):
+            io.open(os.path.join(_md, _n), "w").write("x")
+        ck("  month_dir 取最新月份", F._newest(_md, "month_dir")[0] == "2026-12-01")
+        _ny = os.path.join(d, "ny"); os.makedirs(_ny)
+        for _n, _v in (("a_2025.csv", "2025-12-31"), ("a_2026.csv", "2026-11"), ("b_2026.csv", "2026-10")):
+            io.open(os.path.join(_ny, _n), "w").write("ym\n" + _v + "\n")
+        ck("  newest_year 取最新年度裡【最慢】的那一檔", F._newest(_ny, "newest_year:ym")[0] == "2026-10-01",
+           str(F._newest(_ny, "newest_year:ym")))
 
         # ── ⭐ column:<欄名>（2026-09-24 加，給 market_inst 的 date 欄用）──
         csvp2 = os.path.join(d, "mi.csv")

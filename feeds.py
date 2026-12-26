@@ -48,6 +48,7 @@ import argparse
 import calendar          # ★ cmd_probe 與 _months 都要用；原本只在 _months 內 import，
                          #   cmd_probe 改成逐月探測後會 NameError
 import csv
+import datetime
 import io
 import json
 import os
@@ -1817,6 +1818,7 @@ FEEDS = {
         "dir": "tib",
         "header": ["date", "stock_id", "name"],
         "parse": parse_tib,
+        "empty_is_fail": True,      # 2026-12-26：現在每個交易日都有列（早年 306 天空的已在台帳，不會重問）
         # ⛔ known=False：創新板有下市／轉板的，先全收，篩母體是讀取端的事。
         "known": False,
         "urls": lambda day: [_twse("afterTrading/STOCK_TIB", day)],
@@ -2322,11 +2324,25 @@ def fetch_one(name, day, known):
         if not lines and spec.get("empty_is_fail"):
             last = f"⛔ 0 列（這張表每個交易日都該有列）：{nt}｜URL={u_}"
             continue
+        # ⭐ 2026-12-26：解析器說「欄位對不上」＝官方改版，⛔ 不是「那天沒資料」⇒ 對每一支都算沒問到。
+        if not lines and is_layout_change(nt):
+            last = f"⛔ 官方表格結構變了：{nt}｜URL={u_}"
+            continue
         return lines, nt, url
     # NODATA 代表「端點答了、只是那天沒有資料」——回傳 url 讓呼叫端歸到「休市」。
     if last.startswith("NODATA"):
         return [], last[7:], (spec["urls"](day) or [None])[0]
     return [], last, None
+
+
+def is_layout_change(note):
+    """解析器的訊息是不是在說「表格結構跟預期不同」。→ bool。
+
+    ⚠ 「沒有 tables」不算：`violation/stop` 這種名單型的表，空的時候可能就不帶 tables（未證實）
+      ⇒ 那一種由 runlog 的「0 列那幾天端點說了什麼」留給人看。
+    """
+    s = str(note or "")
+    return s.startswith(("欄位對不上", "欄位結構")) and not s.rstrip().endswith(("：[]", "：{}"))
 
 
 # ⭐⭐ 官方在同一個回應裡給的 `formula`（CLAUDE.md 第一點：`_tables()` 丟掉的鍵之一）。
@@ -2483,6 +2499,9 @@ def days_to_ask(days, done, ledger, force=False, today=None):
     return todo, reask
 
 
+MONTH_GRACE_DAYS = 10      # 月底過後還重問幾天（跨年、農曆年連假都蓋得到）
+
+
 def month_is_open(ym, today=None):
     """`ym` ＝ `"YYYY-MM"`。→ 這個月**還沒結束**（含今天所在的那個月）。
 
@@ -2511,8 +2530,11 @@ def month_is_open(ym, today=None):
     """
     import calendar
     y, m = int(ym[:4]), int(ym[5:7])
-    last = f"{y:04d}-{m:02d}-{calendar.monthrange(y, m)[1]:02d}"
-    return last >= (today or runlog.now_tpe().strftime("%Y-%m-%d"))
+    last = datetime.date(y, m, calendar.monthrange(y, m)[1])
+    # ⭐ 2026-12-26（外部審查）：月底過後再寬限 MONTH_GRACE_DAYS 天才算結束。
+    #   以前月底隔天就算結束 ⇒ 最後一個交易日的事件只有當晚一次機會，那一趟沒抓到就永遠不再問。
+    until = (last + datetime.timedelta(days=MONTH_GRACE_DAYS)).isoformat()
+    return until >= (today or runlog.now_tpe().strftime("%Y-%m-%d"))
 
 
 def months_to_ask(rng, ledger, force=False, today=None):
@@ -2795,7 +2817,9 @@ def cmd_feed_range(args, name):
     # ⛔ finish() 一定要無條件呼叫——寫在三元運算的其中一支，
     #    「這一趟成功」時區塊就不會寫出去，而那正是最常見的情況。
     rc = rl.finish()
-    base = 0 if (ok or not rng) else 1
+    # ⭐ 2026-12-26：「問到了、這個月沒有事件」是正常結果，⛔ 不算失敗
+    #   （減資、面額變更、ETF 分割多數月份都沒有 ⇒ 以前這一步天天 exit 1）。真的沒問到由上面的 check 紅。
+    base = 0 if (ok or empty or not rng) else 1
     return 1 if (base or rc) else 0
 
 
@@ -2952,6 +2976,7 @@ def cmd_feed(args):
     #     **一個會叫、但叫不出原因的斷言，代價是一整個來回。**
     #   ⇒ 把 parser／抓取回的最後一則訊息帶進 runlog。
     last_fail = ""
+    last_empty = ""          # ⭐ 最後一次「問到了、0 列」時解析器說了什麼
     for i, day in enumerate(days, 1):
         lines, note, url = fetch_one(name, day, known)
         # ★★ 成敗**看 `url` 有沒有拿到，不要比對訊息字串**。
@@ -2977,6 +3002,7 @@ def cmd_feed(args):
                 dropped_who += [(day, c) for c, _why in _drop_codes(note)]
         elif url is not None:
             closed += 1               # 問到了，那天沒有資料（休市或無事件）
+            last_empty = f"{day} {note}"[:200]
             # ⭐ 記台帳。⛔ 只記**已經結束**的日子——今天的那一批盤中是空的、
             #   收盤後才有，記上去就等於今天永遠抓不到（`day_is_open()`）。
             if not day_is_open(day):
@@ -3079,6 +3105,8 @@ def cmd_feed(args):
              "　⇒ 下一趟會從**沒問過**的接著跑，⛔ 不是從區間第一天重來")
             if asked_now else
             "0 天（這一趟沒有任何一天是『問到了但沒資料』）")
+    if last_empty:
+        rl.info("0 列那幾天端點說了什麼（最後一則）", last_empty)
     # ⭐ 台帳寫不進去是**要紅的**：它一失敗，下一趟就會再從第一天重來，
     #   ⚠ 而那個失敗在紙上長得跟「這個區間本來就沒東西」一模一樣。
     rl.check("台帳寫得進去", not led_err, led_err or "沒有要寫的或已寫入")

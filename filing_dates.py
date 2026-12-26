@@ -147,6 +147,7 @@ def main():
     ap.add_argument("--sleep", type=float, default=3.5)
     ap.add_argument("--budget-min", type=float, default=300)
     ap.add_argument("--refresh-year", type=int, default=0, help="這一年已問過的也重問（當年還在出新季報）")
+    ap.add_argument("--need-quarter", default="", help="例 2026Q3：那一年【還沒有這一季上傳紀錄】的公司才重問（每季排程用）")
     ap.add_argument("--max", type=int, default=10 ** 9)
     a = ap.parse_args()
     t0 = time.time()
@@ -156,10 +157,15 @@ def main():
         raise SystemExit("⛔ data/mops/fin_hist 或 data/universe/daily 是空的 ⇒ 沒有公司清單（⛔ 不退回今天的名冊）")
     asked = {(r[0], r[1]): r for r in _read(ASKED, ASKED_HEADER)}
     rows = {tuple(r[:4]): r for r in _read(OUT, HEADER)}
+    # ⭐ 2026-12-26（外部審查）：台帳記的是「這家這年問過了」⇒ 當年之後的新季報永遠不會再問（2026Q3 就這樣整季空白）
+    #   ⇒ --need-quarter 用資料自己當進度：已經有那一季的公司跳過，其餘重問；補完再跑就沒有要問的
+    ny, nq = (int(a.need_quarter[:4]), a.need_quarter[-1]) if a.need_quarter else (0, "")
+    has_q = {tuple(k[:3]) for k in rows}
     # ⭐ 2026-09-29 使用者：先補 2025、2026，再往回 ⇒ 年份由新到舊
     todo = [(s, y) for y in sorted(uni, reverse=True) for s in sorted(uni[y])
             if (asked.get((s, str(y - 1911)), [None, None, ""])[2] not in ("ok", "empty")
-                or y == a.refresh_year)]
+                or y == a.refresh_year
+                or (y == ny and (s, str(ny), nq) not in has_q))]
     rl.info("母體", "｜".join(f"{y}:{len(uni[y])}" for y in sorted(uni)))
     rl.info("待問", f"{len(todo)} 發（已問過 {sum(len(v) for v in uni.values()) - len(todo)}）")
     n = ok = empty = bad = 0

@@ -146,7 +146,11 @@ def main():
     ap.add_argument("--to", dest="b", default="2026Q2")
     ap.add_argument("--cache", default=os.path.expanduser("~/xbrl_cache"))
     ap.add_argument("--keep-zip", action="store_true")
+    ap.add_argument("--outdir", default="", help="寫到哪（空＝本資料夾）；每季排程寫 data/meta/fs_xbrl")
     a = ap.parse_args()
+    global HERE
+    HERE = a.outdir or HERE
+    fails, done = [], []
     by_year = collections.defaultdict(list)
     for f in sorted(os.listdir(HERE)):          # 已建好的年份檔先讀回（可分批續跑）
         m = re.match(r"fs_xbrl_(\d{4})\.csv$", f)
@@ -155,9 +159,15 @@ def main():
     for q in quarters(a.a, a.b):
         p = fetch(q, a.cache)
         if not p:
+            fails.append(q)
             continue
         rows = build_quarter(p, q)
         y = q[:4]
+        old_n = sum(1 for r in by_year[y] if r["period"] == q)
+        if len(rows) < max(1000, 0.95 * old_n):          # ⛔ 只准變多：抓到半包不可以洗掉好資料
+            fails.append("%s（只有 %d 家，原本 %d 家 ⇒ 不寫）" % (q, len(rows), old_n))
+            continue
+        done.append("%s %d 家（原本 %d）" % (q, len(rows), old_n))
         by_year[y] = [r for r in by_year[y] if r["period"] != q] + rows
         cov = {c: sum(1 for r in rows if r[c] != "") for c, _, _ in ITEMS}
         print("%s｜%d 家｜存貨 %d、應收 %d、合約負債 %d、營業現金流 %d、稅前 %d、成本 %d、毛利 %d、營業利益 %d" % (
@@ -171,7 +181,14 @@ def main():
                 w.writerow({k: r.get(k, "") for k in HEADER})
         if not a.keep_zip:
             os.remove(p)
-    return 0
+    if a.outdir:                                       # 排程跑的才寫 runlog
+        sys.path.insert(0, os.getcwd())
+        import runlog
+        rl = runlog.Run("fs_xbrl")
+        rl.info("本趟", "；".join(done) or "沒有寫任何一季")
+        rl.check("每一季都抓到而且沒有變少", not fails and bool(done), "；".join(fails) or "ok")
+        return rl.finish()
+    return 1 if fails else 0
 
 
 if __name__ == "__main__":

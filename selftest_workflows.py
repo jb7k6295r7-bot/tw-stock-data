@@ -1773,6 +1773,23 @@ def main():
         ck("★ 而**只有註解**寫著 exit 1 ⇒ 仍然判它吞掉（⛔ 比程式不比註解）",
            backfill_swallowed_blocks(_only_note) != [], "⛔ 被註解騙過去了")
 
+    # ⭐ 2026-12-26：用 `github.event.schedule` 挑班次的條件，字串要跟檔頭的 cron 一字不差
+    #   （10-02 改了 cron 沒改條件 ⇒ 傍晚那趟的「轉置」近三個月一次都沒跳過，也沒有人看得出來）
+    def _dead_schedules(txt):
+        crons = set(re.findall(r'^\s*-\s*cron:\s*["\']([^"\']+)["\']', txt, re.M))
+        body = "\n".join(x for x in txt.split("\n") if not x.lstrip().startswith("#"))
+        used = re.findall(r'github\.event\.schedule\s*(?:\}\}["\']?)?\s*[!=]=?\s*["\']([^"\']+)["\']', body)
+        return used, sorted(set(used) - crons)
+    _n_used, _dead = 0, []
+    for _p in files:
+        _u, _d = _dead_schedules(io.open(_p, encoding="utf-8").read())
+        _n_used += len(_u)
+        _dead += ["%s：%s" % (os.path.basename(_p), x) for x in _d]
+    ck("⭐⭐ 用 `github.event.schedule` 挑班次的字串都在該檔的 cron 裡", not _dead, str(_dead))
+    ck("★ 而這一條真的掃到了", _n_used > 0, "0 個")
+    ck("★ 反向驗：字串對不上 ⇒ 判得出來", _dead_schedules(
+        'on:\n  schedule:\n    - cron: "1 2 * * *"\nrun: |\n  if [ "${{ github.event.schedule }}" = "0 11 * * 1-5" ]; then\n')[1] == ["0 11 * * 1-5"])
+
     print(f"\n[selftest] 檢查了 {len(files)} 支 workflow、{n_run} 個 run 區塊"
           f"｜通過 {OK}｜失敗 {FAIL}")
     return 1 if FAIL else 0

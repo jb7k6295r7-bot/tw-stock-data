@@ -824,6 +824,16 @@ jobs:
       #   （我方 last_seen 晚於官方終止上市日 ⇒ 我方寫進了不該有的列）。
       #   ⛔ 但這一支**不碰** `stocks.csv`——那個檔的唯一寫入者是
       #     `fetch.merge_stocks_meta`。換供料是換維護者的決定。
+      # ⭐ 2026-12-26：庫藏股原本只能手動派（backfill.yml mode=treasury）⇒ 09-23 之後停更三個月沒人發現
+      #   一市場一發、整份重寫；件數變少不覆蓋。⚠ 每週一那兩趟才跑（mopsov，量要小）
+      - name: 庫藏股買回（每週一｜t35sc09）
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 10
+        run: |
+          [ "$(TZ=Asia/Taipei date +%u)" = "1" ] || { echo "不是週一，略過"; exit 0; }
+          python treasury.py
+
       - name: 終止上市（下市）清單
         if: always()
         continue-on-error: true
@@ -831,6 +841,13 @@ jobs:
         run: |
           python selftest_delisted.py
           python delisted.py
+
+      # ⭐ 2026-12-26 提前到集保之前：tdcc 對歷史 parquet 的重疊檢查要 pyarrow，排在後面等於從沒跑過
+      - name: 裝 pandas 與 pyarrow（斷點掃描與集保歷史要用）
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python -m pip install --quiet --disable-pip-version-check pandas pyarrow
 
       # ★ 集保戶股權分散（大戶持股的來源）。每週一份，週六 09:00 後產生。
       #   ⛔ **端點不吃日期參數，只回最新一週——漏掉一週就永久少一週**
@@ -878,9 +895,11 @@ jobs:
         continue-on-error: true
         timeout-minutes: 10
         run: |
-          M0=$(TZ=Asia/Taipei date '+%Y-%m-01')
+          # ⭐ 2026-12-26：從【上個月】起問（以前只問牆上時鐘的當月 ⇒ 月底那天的班延到隔月才跑，最後一天就永遠沒問）。
+          #   已結束且問過的月份由台帳略過（寬限 10 天，見 feeds.month_is_open）⇒ 平常一支仍然只有一發
           M1=$(TZ=Asia/Taipei date '+%Y-%m-%d')
-          echo "當月區間 $M0 ~ $M1（台北時間）"
+          M0=$(date -d "$(echo "$M1" | cut -c1-7)-01 -1 month" '+%Y-%m-01')
+          echo "區間 $M0 ~ $M1（台北時間）"
           # ⛔⛔ RC-GUARD（2026-09-15 補到這一步）：**一行掛掉不可以賠掉後面幾行**。
           #   ⚠ 這一步本來是五行裸跑 ＋ `set -e` ⇒ 前四行任何一行非零，
           #     第五行 `otcparvalue.py --run` **一次都不會跑**。
@@ -946,13 +965,13 @@ jobs:
           #     ⇒ 記下來、繼續跑、⭐ 最後仍然 exit $RC。
           # ⭐ 本步沒有 selftest 閘門 ⇒ 掛 `RC-GUARD`，讓既有那道嚴格檢查一起守。
           RC=0
-          python feeds.py --run --feed parvalue --start 2015-01 --end 2026-09 \
+          python feeds.py --run --feed parvalue --start 2015-01 --end "$(date -d "$(date +%Y-%m-01) -1 month" +%Y-%m)" \
             --limit 30 --sleep 5 || RC=1
           # ⭐⭐ 2026-09-13：補官方的 `漲停價格／跌停價格`（舊日檔沒有那兩欄）。
           #   ⛔ 台帳說「這個月問過了」⇒ 上面那一行不會重問 ⇒ 舊檔永遠補不到。
           #   ⇒ `--need-col` 用**資料自己**當進度（第四點）：表頭有那一欄就跳過
           #     ⇒ ⭐ 全部補完之後它會自己變成 no-op，⛔ 不必記得回來拿掉。
-          python feeds.py --run --feed parvalue --start 2015-01 --end 2026-09 \
+          python feeds.py --run --feed parvalue --start 2015-01 --end "$(date -d "$(date +%Y-%m-01) -1 month" +%Y-%m)" \
             --need-col limit_up --limit 30 --sleep 5 || RC=1
           # ⭐ 記下來之後仍然 exit：⛔ 吞掉失敗比連坐更糟。
           exit $RC
@@ -976,10 +995,10 @@ jobs:
           #     ⇒ 記下來、繼續跑、⭐ 最後仍然 exit $RC。
           # ⭐ 本步沒有 selftest 閘門 ⇒ 掛 `RC-GUARD`，讓既有那道嚴格檢查一起守。
           RC=0
-          python feeds.py --run --feed etfsplit --start 2015-01 --end 2026-09 \
+          python feeds.py --run --feed etfsplit --start 2015-01 --end "$(date -d "$(date +%Y-%m-01) -1 month" +%Y-%m)" \
             --limit 30 --sleep 5 || RC=1
           # ⭐ 同上：補官方漲跌停兩欄，補完自己變 no-op
-          python feeds.py --run --feed etfsplit --start 2015-01 --end 2026-09 \
+          python feeds.py --run --feed etfsplit --start 2015-01 --end "$(date -d "$(date +%Y-%m-01) -1 month" +%Y-%m)" \
             --need-col limit_up --limit 30 --sleep 5 || RC=1
           # ⭐ 記下來之後仍然 exit：⛔ 吞掉失敗比連坐更糟。
           exit $RC
@@ -1011,12 +1030,6 @@ jobs:
       # ★ 三份原本只有自我一致的資料，各自的第二判準。
       #   ⚠ 融資那條的相等率崩掉，最常見的原因是**前一個交易日的檔案不存在**
       #   ⇒ 它同時在驗數字與涵蓋率。
-      - name: 裝 pandas 與 pyarrow（斷點掃描與集保歷史要用）
-        if: always()
-        continue-on-error: true
-        timeout-minutes: 5
-        run: python -m pip install --quiet --disable-pip-version-check pandas pyarrow
-
       - name: 交叉判準（三大法人／融資融券／本益比）
         if: always()
         continue-on-error: true
@@ -1207,8 +1220,9 @@ jobs:
         continue-on-error: true
         timeout-minutes: 10
         run: |
-          python selftest_price_limit.py
-          python selftest_factor_limit.py
+          # ⭐ 自測用 ci_step 記（紅了會寫進 runlog），⛔ 不連坐後面那支——以前自測先紅，閘門一次都沒跑過
+          python ci_step.py selftest_price_limit.py
+          python ci_step.py selftest_factor_limit.py
           python factor_limit_check.py --write
 
       - name: 斷點掃描與面額變更對帳
@@ -1380,7 +1394,7 @@ jobs:
         timeout-minutes: 15
         run: |
           TOL=0
-          if [ "${{ github.event.schedule }}" = "0 11 * * 1-5" ]; then
+          if [ "${{ github.event.schedule }}" = "23 10 * * 1-5" ]; then   # ⛔ 要跟檔頭的傍晚 cron 一字不差（selftest_workflows 守）
             TOL=1
             echo "⚠ 這是 19:00 那一趟 ⇒ 容忍 margin／per 落後 1 個交易日（晚間才發布）"
           else
@@ -1485,12 +1499,18 @@ jobs:
           # ⛔ 2026-10-01：原本用牆上時鐘取月份 ⇒ 09-30 那趟排程延到 10-01 01:02 才跑 ⇒ 問了 10 月 ⇒ 日曆少 09-30
           #   ⇒ 回測線把最新資料日判成 09-29（91686d167f 修 TODAY 時漏了這一步）⇒ 改取 manifest 的 target_trading_day
           M=$(python -c "import json;print(json.load(open('data/latest/_manifest.json'))['target_trading_day'][:7])" 2>/dev/null || TZ=Asia/Taipei date '+%Y-%m')
-          echo "目標交易日所在月 $M"
+          # ⭐ 2026-12-26：連上個月一起核（以前月底那天整天沒抓到，換月之後沒有任何地方會說）
+          M_PREV=$(date -d "$M-01 -1 month" '+%Y-%m')
+          echo "目標交易日所在月 $M（從 $M_PREV 起核）"
           # ⭐ --write-index：fetch.py 排在這一步**之前**（它先寫好今天那一列）
           #   ⇒ 這裡 100% 重疊 ⇒ **一列都不會寫**，它是一道純對照：
           #   FMTQIK 月報 vs MI_INDEX type=IND 日報，兩條不同的路算同一個指數，
           #   對不上 runlog 就紅。⚠ 0 次額外請求（同一批回應）。
-          python calendar_audit.py --start "$M" --end "$M" --sleep 5 --write --write-index
+          RC=0
+          python calendar_audit.py --start "$M_PREV" --end "$M" --sleep 5 --write --write-index || RC=1
+          # ⭐ 日曆有、日檔沒有的交易日（最近 45 天）⇒ 當場補抓上市櫃；補不到就紅
+          python selftest_fill_missing_days.py && python fill_missing_days.py || RC=1
+          exit $RC
 
       # ⭐ 2026-12-22（情報 1222-0302：看板加權指數圖改 K 棒）：加權、櫃買的開高低收，各重抓上個月與本月（4 發）
       #   排在交易日曆之後：驗收要跟 market_index／otc_index 的交易日比。回補在 tri_index.yml（填 ohlc_start）。

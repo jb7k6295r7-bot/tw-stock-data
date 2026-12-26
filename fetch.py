@@ -1667,8 +1667,22 @@ def append_coverage(day, counts, errs):
                 if i and q and q[0][:1].isdigit():
                     old[q[0]] = q
     note = ";".join(f"{k}={v}" for k, v in (errs or {}).items()) or "ok"
-    old[day] = [day, str(counts.get("twse", 0)), str(counts.get("tpex", 0)),
-                str(counts.get("emerging", 0)), str(counts.get("total", 0)), note]
+    new = [int(counts.get(k, 0) or 0) for k in ("twse", "tpex", "emerging")]
+    # ⭐ 2026-12-26：同一天重抓時某市場掛掉（列數掉到前一趟的一半以下）⇒ 留前一趟的列數並註明，
+    #   ⛔ 不可以蓋成 0（11-26、11-30、12-09 就是這樣被蓋掉，而那天的日檔其實是好的）。
+    kept = []
+    for i, k in enumerate(("twse", "tpex", "emerging")):
+        try:
+            prev = int(old[day][i + 1])
+        except (KeyError, IndexError, ValueError):
+            prev = 0
+        if new[i] < prev * 0.5:
+            kept.append(f"{k} 這一趟只有 {new[i]}，沿用前一趟 {prev}")
+            new[i] = prev
+    total = sum(new) if kept else int(counts.get("total", 0) or 0)
+    if kept:
+        note = note + ";" + ";".join(kept)
+    old[day] = [day] + [str(x) for x in new] + [str(total), note.replace(",", "，")]
     with open(COVERAGE, "w", encoding="utf-8") as f:
         f.write(",".join(COV_HEADER) + "\n")
         for k in sorted(old):

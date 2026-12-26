@@ -1,0 +1,102 @@
+name: 財報四表（每季）
+
+# ⭐ 2026-12-26 新增（外部審查）。這幾張表原本都要手動派，2026Q3 整季沒人按 ⇒ 用到第三季財報的研究退回第二季：
+#   data/meta/filing_dates.csv（財報上傳時戳＝可用日）、data/meta/fs_xbrl（財報細項）、
+#   data/mops/rd_hist＋fin_hist（研發與財務歷史）、data/mops/fs_hist＋bs_hist（簡明表）。
+# 班次＝各季法定期限之後（年報 3/31、Q1 5/15、Q2 8/14、金融業半年報 8/31、Q3 11/14），隔約兩週再一班收晚交的。
+#   第二班很快：上傳時戳只問「還沒有那一季」的公司。
+# 要補哪一季：今天往回 45 天所在季的【前一季】（4/3→去年 Q4、5/18→Q1、8/18→Q2、11/17→Q3）；手動可指定。
+on:
+  schedule:
+    - cron: "41 4 3 4 *"
+    - cron: "41 4 20 4 *"
+    - cron: "41 4 18 5 *"
+    - cron: "41 4 1 6 *"
+    - cron: "41 4 18 8 *"
+    - cron: "41 4 3 9 *"
+    - cron: "41 4 17 11 *"
+    - cron: "41 4 1 12 *"
+  workflow_dispatch:
+    inputs:
+      quarter:
+        description: "例 2026Q3；空＝自動算"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: quarterly-fs
+  cancel-in-progress: false
+
+jobs:
+  # 三張 XBRL／簡明表：約 10 分鐘
+  tables:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      q: ${{ steps.q.outputs.q }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 驗 workflow 自己（每一段 shell 的語法，零相依）
+        run: python selftest_workflows.py
+      - name: 掃有沒有第二份實作（零相依）
+        run: python selftest_no_dup.py
+      - name: 掃有沒有程式會刪掉被追蹤的 data/ 檔（零相依）
+        run: python selftest_no_data_delete.py
+      - name: 把程式同步到 main（趁 checkout 還新）
+        run: bash sync_code.sh
+      - name: 算要補哪一季
+        id: q
+        run: |
+          Q="${{ inputs.quarter }}"
+          if [ -z "$Q" ]; then
+            D=$(TZ=Asia/Taipei date -d '45 days ago' '+%Y-%m-01')
+            M=$(( (10#$(date -d "$D" +%m) - 1) / 3 * 3 + 1 ))
+            P=$(date -d "$(date -d "$D" +%Y)-$(printf %02d $M)-01 -1 month" '+%Y-%m')
+            Q="${P%-*}Q$(( 10#${P#*-} / 3 ))"
+          fi
+          echo "q=$Q" >> "$GITHUB_OUTPUT"
+          echo "補 $Q"
+      - name: 研發與財務歷史（rd_hist＋fin_hist，重抓這一季收晚交的）
+        run: |
+          python selftest_xbrl_rd.py && python xbrl_rd.py --start "${{ steps.q.outputs.q }}" --end "${{ steps.q.outputs.q }}" --sleep 5 --redo
+      - name: 財報細項（fs_xbrl）
+        if: always()
+        run: python curated/fs_xbrl/build.py --from "${{ steps.q.outputs.q }}" --to "${{ steps.q.outputs.q }}" --outdir data/meta/fs_xbrl
+      - name: 簡明損益表與資產負債表（fs_hist＋bs_hist）
+        if: always()
+        run: |
+          Q="${{ steps.q.outputs.q }}"
+          E=$(printf '%s-%02d' "${Q%Q*}" $(( ${Q#*Q} * 3 )))
+          python mops_history.py --run --kind fs --start "$E" --end "$E" --sleep 5
+      - name: Commit 回 repo
+        if: always()
+        run: bash push_data.sh "quarterly(tables ${{ steps.q.outputs.q }})"
+
+  # 上傳時戳：一家一發、約 1,900 發 ⇒ 第一班約 3～4 小時（doc.twse 會限流，程式自己退避）
+  filing:
+    needs: tables
+    if: always() && needs.tables.outputs.q != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 財報上傳日期（只問還沒有這一季的公司）
+        run: |
+          Q="${{ needs.tables.outputs.q }}"
+          python filing_dates.py --start-year "${Q%Q*}" --end-year "${Q%Q*}" --need-quarter "$Q" --sleep 5 --budget-min 300
+      - name: Commit 回 repo
+        if: always()
+        run: bash push_data.sh "quarterly(filing_dates ${{ needs.tables.outputs.q }})"

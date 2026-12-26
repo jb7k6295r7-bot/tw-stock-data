@@ -98,6 +98,14 @@ def main():
         notes.append(note)
         time.sleep(a.sleep)
     out.sort(key=lambda r: (r[4], r[2], r[0], int(r[1])))
+    # ⭐ 2026-12-26：排進每週自動跑 ⇒ 件數只會多不會少；變少＝這一趟回得不完整 ⇒ ⛔ 不覆蓋
+    n_old = 0
+    if os.path.exists(OUT):
+        with io.open(OUT, encoding="utf-8") as f:
+            n_old = sum(1 for _ in csv.reader(f)) - 1
+    if len(out) < n_old and a.d1 == "0890101":
+        rl.check("件數沒有變少", False, "這一趟 %d 件 ＜ 庫內 %d 件 ⇒ 保留舊檔、沒寫" % (len(out), n_old))
+        return rl.finish()
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with io.open(OUT, "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
