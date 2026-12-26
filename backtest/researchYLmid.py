@@ -23,6 +23,7 @@ from .researchYLfeat import FD, OUT, mrank, strat
 
 LAB = {"p": "這段漲幅", "hi": "離這段最高收盤", "dd": "這段最深回落", "b20": "離 20 日均線", "b60": "離 60 日均線", "new250": "這段創一年新高", "vr": "這段均量÷前 60 日均量", "vol": "這段波動", "lu": "漲停次數", "ld": "跌停次數", "f": "外資買超占股本", "t": "投信買超占股本", "m": "融資增減占股本", "big4": "400 張大戶變化", "ppl": "股東人數變化", "rn": "新營收創高次數", "r0": "最新營收沒創高", "yoy": "最新營收年增率", "dyoy": "年增率比第 60 日變化", "att": "列注意次數"}
 _W: dict = {}
+KS = (75, 90, 105)
 
 
 def one(a):
@@ -36,7 +37,7 @@ def one(a):
     for r in rows:
         x, e = int(cal.get_loc(r["x60d"])), int(np.searchsorted(tix, cal.get_loc(r["ed"]))); y = int(tix[e + 119]); f = {"sid": sid, "x60d": r["x60d"], "r2": r["r2"]}; assert abs(C[y] / C[x] - 1 - r["r2"]) < 1e-9; kl = max(i for i, s in av.items() if s <= x)
         for k in (70, 80, 90, 100, 110): z = int(tix[e + k - 1]); f[f"c{k}"] = C[z] / C[x] - 1; f[f"rest{k}"] = C[y] / C[z] - 1
-        for k in (75, 90, 105):
+        for k in KS:
             z = int(tix[e + k - 1]); w = C[x:z + 1]; g = {"p": C[z] / C[x] - 1, "hi": C[z] / w.max() - 1, "dd": (w / np.maximum.accumulate(w) - 1).min(), "b20": C[z] / C[z - 19:z + 1].mean() - 1, "b60": C[z] / C[z - 59:z + 1].mean() - 1, "new250": float(w[1:].max() >= C[max(0, x - 249):x + 1].max()), "vr": am[x + 1:z + 1].mean() / am[x - 59:x + 1].mean(), "vol": np.nanstd(ret[x + 1:z + 1]), "lu": float((ret[x + 1:z + 1] > .095).sum()), "ld": float((ret[x + 1:z + 1] < -.095).sum()), "f": fo[x + 1:z + 1].sum() / sh[z], "t": tr[x + 1:z + 1].sum() / sh[z], "m": (mb[z] - mb[x]) * 1000 / sh[z], "att": float(sum(cal[x] < u <= cal[z] for u in at))}
             new = [i for i, s in av.items() if x < s <= z and i < len(rv) and np.isfinite(rv[i])]
             if new: g["rn"] = float(sum(map(nh, new))); g["r0"] = float(not nh(new[-1])); g["yoy"] = Y(new[-1]); g["dyoy"] = Y(new[-1]) - Y(kl)
@@ -51,7 +52,7 @@ def one(a):
     return out, ev
 
 
-def main():
+def build():
     D.DATA = FD
     from . import research34 as R34
     R = pd.read_csv(f"{OUT}/rows.csv.gz", dtype={"sid": str}); R = R[R.r2.notna()]; ids = set(R.sid); rev, _, _ = R34.load_revenue(); cal = D.load_calendar(); per = list(rev.index); d10, d15 = R34.rebalance_dates(per, cal, 10), R34.rebalance_dates(per, cal, 15); av = {}
@@ -64,11 +65,15 @@ def main():
     td = pd.concat(td).reset_index(); td = td[td.ppl > 0]; at = pd.read_csv(f"{FD}/meta/attention.csv", dtype=str); at = at[at.stock_id.isin(ids)]
     _W.update(mk=pd.read_csv(f"{FD}/meta/stocks.csv", dtype=str).set_index("stock_id")["market"].to_dict(), rev={s: rev[s].to_numpy(float) for s in ids}, av=av, td={s: g.sort_values("date") for s, g in td.groupby("stock_id")}, att={s: sorted(set(pd.to_datetime(g.date))) for s, g in at.groupby("stock_id")}, mc=D.load_stock("0050", "twse", cal).df["close"].ffill().to_numpy(float))
     with Pool(3) as p: Z = p.map(one, [(s, g.to_dict("records")) for s, g in R.groupby("sid")], chunksize=8)
-    F = pd.DataFrame([u for a, _ in Z for u in a]); E = pd.DataFrame([u for _, b in Z for u in b]); F.to_csv(f"{OUT}/mid_rows.csv.gz", index=False); E.to_csv(f"{OUT}/mid_rev_events.csv.gz", index=False); up = (F.r2 > 0).to_numpy(); mon = F.x60d.str[:7].to_numpy(); J = {"筆": len(F)}
+    return pd.DataFrame([u for a, _ in Z for u in a]), pd.DataFrame([u for _, b in Z for u in b])
+
+
+def main():
+    F, E = build(); F.to_csv(f"{OUT}/mid_rows.csv.gz", index=False); E.to_csv(f"{OUT}/mid_rev_events.csv.gz", index=False); up = (F.r2 > 0).to_numpy(); mon = F.x60d.str[:7].to_numpy(); J = {"筆": len(F)}
     print("① 路徑"); P = []
     for k in (70, 80, 90, 100, 110): c, s = F[f"c{k}"], F[f"rest{k}"]; a = c > 0; P.append({"第幾日": k, "漲組中位": c[up].median(), "跌組中位": c[~up].median(), "漲組在上": a[up].mean(), "跌組在上": a[~up].mean(), "在上筆": int(a.sum()), "在上→最後漲": up[a].mean(), "在下→最後漲": up[~a].mean(), "在上 剩下平均": s[a].mean(), "在上 剩下中位": s[a].median(), "在上 剩下漲比": (s[a] > 0).mean(), "在下 剩下平均": s[~a].mean(), "在下 剩下中位": s[~a].median(), "在下 剩下漲比": (s[~a] > 0).mean()})
     P = pd.DataFrame(P); print(P.round(3).T.to_string()); J["路徑"] = P.to_dict("records"); rng = np.random.default_rng(20261226); order = np.argsort(mon, kind="stable"); fm = pd.factorize(mon, sort=True)[0]; TT = []
-    for k in (75, 90, 105):
+    for k in KS:
         RM = np.column_stack([mrank(F[f"{q}_{k}"].to_numpy(float), mon) for q in LAB]); L = (F[f"left{k}"] > 0).to_numpy(); T = pd.DataFrame({"檢查點": k, "項目": list(LAB.values()), "有值": [int(F[f"{q}_{k}"].notna().sum()) for q in LAB], "漲組中位": [F.loc[up, f"{q}_{k}"].median() for q in LAB], "跌組中位": [F.loc[~up, f"{q}_{k}"].median() for q in LAB], "漲組平均": [F.loc[up, f"{q}_{k}"].mean() for q in LAB], "跌組平均": [F.loc[~up, f"{q}_{k}"].mean() for q in LAB]})
         for nm, y in (("最後", up), ("剩下", L)):
             q = np.empty((5000, len(y)), bool); q[:, order] = y[np.argsort(rng.random((5000, len(y))) + fm, axis=1)]; ob = strat(RM, y[None], mon)[0]; mx = np.abs(strat(RM, q, mon) - .5).max(1); T[f"{nm}AUC"] = ob; T[f"{nm}最大值p"] = [(mx >= abs(o - .5)).mean() for o in ob]
