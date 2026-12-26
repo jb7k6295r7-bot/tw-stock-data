@@ -54,6 +54,13 @@ def main():
         ck("區間不符被擋", False, "沒丟例外")
     except ValueError as e:
         ck("區間不符被擋", "自述區間" in str(e), str(e))
+    print("④ all 當母體：下市公司留著、市場照 sii／otc 標")
+    A, _ = T.parse(page([R1, R2]), "all", "0890101", "1151231")
+    s, _ = T.parse(page([R1]), "sii", "0890101", "1151231")
+    out, bad = T.combine({"all": A, "sii": s, "otc": []})
+    ck("兩件都在、第二件市場空白", not bad and [r[0] for r in out] == ["sii", ""], (bad, [r[:3] for r in out]))
+    out, bad = T.combine({"all": s, "sii": A, "otc": []})
+    ck("all 少一件 ⇒ 不收", bool(bad) and not out, bad)
     print(f"\n[selftest] 通過 {OK}｜失敗 {FAIL}")
     return 1 if FAIL else 0
 
