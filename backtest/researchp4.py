@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import hashlib
 import subprocess
 import sys
 import time
@@ -39,23 +40,28 @@ QS = (0.05, 0.10, 0.25, 0.50, 0.75, 0.90, 0.95)
 PERIODS = {"擬合窗／追認格": ("2017-01-01", "2020-12-31"), "主格": ("2021-01-01", "2026-03-31"), "副格": ("2017-01-01", "2024-12-31"),
            "第二層": ("2025-01-01", "2026-03-31")}
 JUDGE_PERIOD, JUDGE_H = "主格", 120
-TYPE_OF_IDX = {0: "①營收＋回檔", 3: "②正在噴出", 2: "③純技術＋回檔", 1: "④死水"}     # v3 §1-1（⛔ 寫死）
-HYP = {"①營收＋回檔": ("H3", +1), "②正在噴出": ("H2", +1), "③純技術＋回檔": ("H4", -1), "④死水": ("H1", -1)}
-TYPES = ["①營收＋回檔", "②正在噴出", "③純技術＋回檔", "④死水"]
+# ⭐⭐ 圈號依 K線分析線 2026-09-20 2155 §一【(乙)】訂正：②＝純技術＋回檔、③＝正在噴出。
+# ⛔ 2026-09-20 21:55 之前本線側是相反的 ⇒ 讀舊報告要對調，逐字沿革見
+#    backtest/forward/p4_types/圈號沿革註記.md（⛔ 舊報告內文一個字都不改）。
+# ⭐ 動到的只有【圈號字元】：cluster ↔ 型名 ↔ 數字 一格都沒變（〈一百一十二〉：改編號不改任何數字 ⇒ 它是顯示標籤）。
+# ⛔ TYPES 的順序刻意維持 ①→正在噴出→純技術＋回檔→④（＝舊版的欄序）⇒ 報表列序不因本次訂正而變。
+TYPE_OF_IDX = {0: "①營收＋回檔", 3: "③正在噴出", 2: "②純技術＋回檔", 1: "④死水"}     # v3 §1-1（⛔ 寫死）
+HYP = {"①營收＋回檔": ("H3", +1), "③正在噴出": ("H2", +1), "②純技術＋回檔": ("H4", -1), "④死水": ("H1", -1)}
+TYPES = ["①營收＋回檔", "③正在噴出", "②純技術＋回檔", "④死水"]
 # v3 §10-1／10-2 策略線參考值（對帳用；門檻：分位數差 ≤ 1.0pp、超額差 ≤ 0.3pp）
 REF = {("主格", 120): {"①營收＋回檔": dict(excess=4.88, lo=1.70, hi=8.07, mwin=61.9, win=41.9, p05=-44.2, p10=-34.8, p50=-5.2, p90=61.0, p95=99.3),
-                     "②正在噴出": dict(excess=2.98, lo=1.00, hi=4.97, mwin=61.9, win=41.8, p05=-43.2, p10=-35.0, p50=-5.6, p90=49.4, p95=82.1),
-                     "③純技術＋回檔": dict(excess=-0.22, lo=-1.22, hi=0.78, mwin=50.8, win=37.1, p05=-42.8, p10=-34.6, p50=-8.3, p90=38.5, p95=67.8),
+                     "③正在噴出": dict(excess=2.98, lo=1.00, hi=4.97, mwin=61.9, win=41.8, p05=-43.2, p10=-35.0, p50=-5.6, p90=49.4, p95=82.1),
+                     "②純技術＋回檔": dict(excess=-0.22, lo=-1.22, hi=0.78, mwin=50.8, win=37.1, p05=-42.8, p10=-34.6, p50=-8.3, p90=38.5, p95=67.8),
                      "④死水": dict(excess=-3.87, lo=-5.50, hi=-2.23, mwin=23.8, win=36.3, p05=-42.6, p10=-33.3, p50=-6.8, p90=24.9, p95=43.2)},
-       ("主格", 60): {"①營收＋回檔": dict(excess=3.29), "②正在噴出": dict(excess=1.57), "③純技術＋回檔": dict(excess=-0.35), "④死水": dict(excess=-2.10)},
+       ("主格", 60): {"①營收＋回檔": dict(excess=3.29), "③正在噴出": dict(excess=1.57), "②純技術＋回檔": dict(excess=-0.35), "④死水": dict(excess=-2.10)},
        ("主格", 20): {"①營收＋回檔": dict(excess=0.38, p05=-16.8, p10=-13.6, p25=-7.9, p50=-1.5, p90=16.6, p95=28.1, win=44.5),
-                    "②正在噴出": dict(excess=0.44, p05=-18.8, p10=-14.9, p25=-9.0, p50=-2.0, p90=18.7, p95=29.9, win=42.9),
-                    "③純技術＋回檔": dict(excess=-0.17, p05=-15.7, p10=-12.9, p25=-7.9, p50=-2.3, p90=14.3, p95=22.9, win=40.3),
+                    "③正在噴出": dict(excess=0.44, p05=-18.8, p10=-14.9, p25=-9.0, p50=-2.0, p90=18.7, p95=29.9, win=42.9),
+                    "②純技術＋回檔": dict(excess=-0.17, p05=-15.7, p10=-12.9, p25=-7.9, p50=-2.3, p90=14.3, p95=22.9, win=40.3),
                     "④死水": dict(excess=-0.51, p05=-13.2, p10=-10.4, p25=-6.2, p50=-1.6, p90=10.0, p95=15.1, win=41.4)},
-       ("副格", 120): {"①營收＋回檔": dict(excess=2.28, lo=0.32, hi=4.25, win=41.9), "②正在噴出": dict(excess=3.00, lo=1.92, hi=4.08, win=42.0),
-                     "③純技術＋回檔": dict(excess=-0.83, lo=-1.57, hi=-0.09, win=38.0), "④死水": dict(excess=-2.45, lo=-3.30, hi=-1.60, win=38.6)},
-       ("擬合窗／追認格", 120): {"①營收＋回檔": dict(excess=3.91), "②正在噴出": dict(excess=3.99), "③純技術＋回檔": dict(excess=-0.98), "④死水": dict(excess=-2.72)},
-       ("第二層", 120): {"①營收＋回檔": dict(excess=18.29), "②正在噴出": dict(excess=6.09), "③純技術＋回檔": dict(excess=1.28), "④死水": dict(excess=-9.26)}}
+       ("副格", 120): {"①營收＋回檔": dict(excess=2.28, lo=0.32, hi=4.25, win=41.9), "③正在噴出": dict(excess=3.00, lo=1.92, hi=4.08, win=42.0),
+                     "②純技術＋回檔": dict(excess=-0.83, lo=-1.57, hi=-0.09, win=38.0), "④死水": dict(excess=-2.45, lo=-3.30, hi=-1.60, win=38.6)},
+       ("擬合窗／追認格", 120): {"①營收＋回檔": dict(excess=3.91), "③正在噴出": dict(excess=3.99), "②純技術＋回檔": dict(excess=-0.98), "④死水": dict(excess=-2.72)},
+       ("第二層", 120): {"①營收＋回檔": dict(excess=18.29), "③正在噴出": dict(excess=6.09), "②純技術＋回檔": dict(excess=1.28), "④死水": dict(excess=-9.26)}}
 REF_BENCH = {("主格", 120): 8.08}
 TOL_Q, TOL_X = 1.0, 0.3
 INNOV_CUTOFF = "2025-01-06"   # K線分析 1745 §一：創新板量測日 < 此日排除
@@ -84,7 +90,7 @@ def panel_worker(args):
         r = raw.iloc[pos]
         if not bool(r["traded"]):
             continue
-        fr = P.forward_returns(raw, pos)
+        fr = P.forward_returns_p4_legacy(raw, pos)      # ⛔ 作廢口徑（持有 H+1 根）：既有面板與前瞻列都在它上面 ⇒ 不回改（追加二十一 §二）
         liq_ok = bool(pd.notna(r["amt20"]) and r["amt20"] >= P.LIQ_MIN); bars = int(r["bars"]); bars_ok = bars >= P.MIN_BARS
         inst_ok = bool(pd.notna(r["fore20"]) and pd.notna(r["trust20"]))   # K線分析 2035 §一 (c)：法人欄近 20 日非缺值 < 20 ⇒ NaN ⇒ 該股-月整個不進主判定（放棄組⑩），⛔ 不可再被補 50
         row = {"measure_date": d, "stock_id": sid, "market": market, "amt20": float(r["amt20"]) if pd.notna(r["amt20"]) else np.nan,
@@ -108,9 +114,56 @@ def panel_worker(args):
     return rows, mism
 
 
+_FW: dict = {}
+
+
+def _fw_init(cal, hold_extra):
+    _FW.update(cal=cal, hold_extra=hold_extra, pos={d: i for i, d in enumerate(cal)})
+
+
+def _fw_one(args):
+    """一檔：只重算 fwd_H（⭐ 呼叫的是【同一支】P.forward_returns，⛔ 沒有第二份算式）。"""
+    sid, market, dates = args
+    st = D.load_stock(sid, market, _FW["cal"])
+    if st is None:
+        return []
+    mini = pd.DataFrame({"open": st.df["open"], "close": st.df["close"].ffill()}, index=_FW["cal"])
+    out = []
+    for d in dates:
+        pos = _FW["pos"].get(d)
+        if pos is None:
+            continue
+        fr = P.forward_returns(mini, pos, P.HOLDS, hold_extra=_FW["hold_extra"])
+        out.append({"stock_id": sid, "measure_date": d, **{f"fwd_{H}": fr[f"ret_{H}"] for H in P.HOLDS}})
+    return out
+
+
+def recompute_fwd(panel: pd.DataFrame, cal: pd.DatetimeIndex, hold_extra: int, procs: int = 4, log=print) -> pd.DataFrame:
+    """把面板的 fwd_H 用另一個【持有根數】重算（H + hold_extra 根）。回傳與 panel 同列數、只有 fwd_H 被換掉的副本。
+
+    ⭐ 價格來源與 `P.stock_raw` 逐字相同（`D.load_stock` ⇒ close ffill、open 不 ffill，float64）
+    ⇒ 所以 hold_extra ＝ `D.P4_FWD_HOLD_BARS` 時要能把現有的 fwd_H **逐位元**重現（呼叫端拿它當閘門）。"""
+    jobs = [(sid, g["market"].iloc[0], list(g["measure_date"])) for sid, g in panel.groupby("stock_id", sort=True)]
+    rows = []
+    t0 = time.time()
+    with Pool(procs, initializer=_fw_init, initargs=(cal, hold_extra)) as pool:
+        for i, part in enumerate(pool.imap_unordered(_fw_one, jobs, chunksize=8), 1):
+            rows.extend(part)
+            if i % 400 == 0:
+                log(f"  [fwd hold_extra={hold_extra}] {i}/{len(jobs)} 檔（{time.time() - t0:.0f}s）")
+    F = pd.DataFrame(rows)
+    out = panel.drop(columns=[f"fwd_{H}" for H in HOLDS]).merge(F, on=["stock_id", "measure_date"], how="left", validate="one_to_one")
+    assert len(out) == len(panel), f"重算後列數要相同（{len(out)} vs {len(panel)}）"
+    return out[panel.columns]
+
+
 def build_panel(cal, uni, positions, procs=4, pub_day=10, log=print, mp_check=True, rev_incl_current=False) -> tuple[pd.DataFrame, pd.DataFrame]:
     """回 (面板, min_periods 斷言的不一致列)。⛔ 不一致列 > 0 由呼叫端決定要不要中止（main 一律中止並逐列印 股／月／欄）。"""
-    rev, _, _ = R34.load_revenue(); rev_flags = P.rev_hi24_flags(rev, cal, pub_day, incl_current=rev_incl_current)
+    # ⭐ K線分析線 0150（登錄：追加十八）：缺 rev_hi24 依【缺失機制】分三種——不足 24 期＝依定義不成立（False）、
+    #    當期沒申報＝留 NaN（前視，⛔ 排除它就是把倖存者偏誤做實）、存託憑證＝單獨標【不明】⛔ 不寫 False。
+    tdr = P.load_tdr_codes()
+    log(f"[TDR] 存託憑證（industry_code 91）{len(tdr)} 檔 ⇒ rev_hi24 一律留 NaN、標【不明】（⛔ 不寫 False）")
+    rev, _, _ = R34.load_revenue(); rev_flags = P.rev_hi24_flags(rev, cal, pub_day, incl_current=rev_incl_current, undecided=tdr)
     jobs = [(r.stock_id, r.market, r.first_seen, r.last_seen) for r in uni.itertuples()]
     rows = []; mism = []; t0 = time.time()
     with Pool(procs, initializer=_init, initargs=(cal, rev_flags, positions, mp_check)) as pool:
@@ -133,6 +186,26 @@ def apply_innovation_rule(panel: pd.DataFrame, uni: pd.DataFrame, cutoff: str = 
 
 
 # ───────────────────────── 第二段：橫截面 → 歸型 → 超額 ─────────────────────────
+CORE_KEYS = ("schema", "feature_order", "cont_cols", "bool_cols", "mu", "sd", "centers_z")
+CENTERS_CORE_SHA = "dfd5863a6566b6bc"        # ⛔ 寫死：09-15 策略線投遞版的【數值本體】sha（⭐ 2155 §一 的圈號訂正沒有動它）
+
+
+def centers_tag(path: str) -> str:
+    """⭐⭐ 中心檔的兩個指紋：全檔 ＋【數值本體】（＝ 真正決定歸型的那幾個鍵）。
+
+    ⛔ 只印全檔 sha 會把【顯示標籤】與【定義】混在一起：2026-09-20 的圈號訂正只改了
+    `cluster_index_to_type` 兩個字，全檔 sha 就從 23be85b004977222 變成別的值，
+    而分型結果一格都沒變 ⇒ ⛔ 讀的人會以為中心換了（〈一百一十二〉）。
+    ⇒ ⭐ 所以兩個都印，而【本體】那一個對不上就當場停。"""
+    raw = open(path, "rb").read()
+    cj = json.loads(raw.decode("utf-8"))
+    core = hashlib.sha256(json.dumps({k: cj[k] for k in CORE_KEYS}, sort_keys=True,
+                                     separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()[:16]
+    if core != CENTERS_CORE_SHA:
+        raise SystemExit(f"⛔ 中心檔的【數值本體】變了：{core} ≠ {CENTERS_CORE_SHA}（{path}）⇒ 這不是圈號訂正，停")
+    return f"{os.path.basename(path)}(全檔 {hashlib.sha256(raw).hexdigest()[:16]}｜本體 {core})"
+
+
 def load_centers(path: str):
     cj = json.load(open(path, encoding="utf-8"))
     assert list(cj["feature_order"]) == P.FEATURES, "feature_order 與 p4_features.FEATURES 不同"
@@ -193,6 +266,96 @@ def cell_stats(rows: pd.DataFrame, H: int) -> dict:
             "abs_mean_pp": float(rr[f"fwd_{H}"].mean()) * 100 if len(rr) else np.nan,
             "abs_mean_net_pp": (float(rr[f"fwd_{H}"].mean()) - COST) * 100 if len(rr) else np.nan,
             "avg_n_per_month": float(ok["n"].mean()) if n_m else np.nan, "dropped_cells_lt5": dropped_cells}
+
+
+SURVIVOR_BOUNDS = {"下界＝全部代入 −100%（下市歸零，最壞情況）": -1.0, "下界＝全部代入 0%（原價出場）": 0.0}
+
+
+def survivor_attribution(cl: pd.DataFrame, tdr: set, H: int = JUDGE_H, typ: str = "①營收＋回檔") -> pd.DataFrame:
+    """⭐ K線分析線 1200 §三 要的歸屬：那批倖存者列**落在哪幾個月**、在逐月配對的**哪一邊**。
+
+    它問的是一個算術問題：1.19% 的列怎麼把配對差移動 19.4pp（看起來像 16 倍槓桿）。
+    ⇒ ⭐ 答案在【分母換了】：那批列佔**主格母體** 1.19%，但代入之後它們是進到**①型那一臂**，
+      而那一臂只有 2,6xx 列 ⇒ ⭐ 在臂裡的權重是十幾個百分點，⛔ 不是 1.19%。
+    ⇒ ⚠ 而第二件同樣重要：`survivor_bound` 代入時**只換那批列的 fwd**，⛔ 沒有重算當月基準 `bench_H`
+      —— 而那批列本來就在基準母體裡 ⇒ ⭐ 真正一致的最壞情況要連基準一起拉下來
+      ⇒ 本函式把兩種都算（`bench_fixed` / `bench_updated`），⭐ 而 bench 不動的那一版**更極端**
+      ⇒ ⛔ 所以它仍然是合法下界（只是鬆），⚠ 但不可以拿它講「量級」。"""
+    main = _in(cl, JUDGE_PERIOD)
+    miss = main[main["rev_hi24"].isna() & ~main["stock_id"].isin(tdr)]
+    arm = main[main["type"] == typ]
+    rows = []
+    for d, g in miss.groupby("measure_date"):
+        n_arm = int((arm["measure_date"] == d).sum())
+        rows.append({"measure_date": d, "n_miss": int(len(g)), "n_arm_before": n_arm,
+                     "miss_share_of_arm_pct": len(g) / (n_arm + len(g)) * 100 if (n_arm + len(g)) else np.nan,
+                     "n_month_pop": int((main["measure_date"] == d).sum()),
+                     "arm_month_reached_5": bool(n_arm + len(g) >= MIN_PER_MONTH), "arm_month_before_5": bool(n_arm >= MIN_PER_MONTH)})
+    T = pd.DataFrame(rows).sort_values("n_miss", ascending=False).reset_index(drop=True)
+    T.insert(0, "rank", T.index + 1)
+    T["cum_share_of_miss_pct"] = T["n_miss"].cumsum() / max(1, len(miss)) * 100
+    # ⭐ 總表一列：臂別權重與月份集中度（⛔ 分母逐個寫出來，〈七十〉）
+    tot = {"rank": 0, "measure_date": pd.NaT, "n_miss": int(len(miss)), "n_arm_before": int(len(arm)),
+           "miss_share_of_arm_pct": len(miss) / (len(arm) + len(miss)) * 100 if (len(arm) + len(miss)) else np.nan,
+           "n_month_pop": int(len(main)), "arm_month_reached_5": True, "arm_month_before_5": True,
+           "cum_share_of_miss_pct": 100.0}
+    T = pd.concat([pd.DataFrame([tot]), T], ignore_index=True)
+    T["months_with_miss"] = int(miss["measure_date"].nunique())
+    T["months_in_arm"] = int(arm["measure_date"].nunique())
+    return T
+
+
+def survivor_bound_bench_updated(cl: pd.DataFrame, tdr: set, v: float, H: int = JUDGE_H, typ: str = "①營收＋回檔") -> dict:
+    """⭐ 一致版最壞情況：那批列代入 `v` 之後，**當月基準也跟著重算**（它們本來就在基準母體裡）。
+    ⛔ 不是正式值（正式值＝`survivor_bound`，它 bench 不動、更極端 ⇒ 是更鬆的下界），本函式只回答「鬆多少」。"""
+    main = _in(cl, JUDGE_PERIOD).copy()
+    is_miss = main["rev_hi24"].isna() & ~main["stock_id"].isin(tdr)
+    main.loc[is_miss, f"fwd_{H}"] = float(v)
+    main.loc[is_miss, "type"] = typ
+    b = main.groupby("measure_date")[f"fwd_{H}"].mean()          # ⭐ 基準＝當月合格列等權（與 classify 同定義）
+    main[f"bench_{H}"] = main["measure_date"].map(b)
+    main[f"exc_{H}"] = main[f"fwd_{H}"] - main[f"bench_{H}"]
+    return cell_stats(main[main["type"] == typ], H)
+
+
+def survivor_bound(cl: pd.DataFrame, tdr: set, subs: dict[str, float] | None = None, H: int = JUDGE_H, typ: str = "①營收＋回檔") -> pd.DataFrame:
+    """⭐ K線分析線 0150 §1-3（登錄＝追加十八）：倖存者那一組**留在主格、不補值**，⇒ 結論要報【區間】不報點估計。
+
+    上界 ＝ 現況（那批列因為 rev_hi24 是 NaN，歸不出 `typ`）。
+    下界 ＝ 把那批列**當成 `typ`**、報酬代入一個**寫死的邊界值**後重算——⛔ 這是**邊界**，不是估計值。
+
+    ⭐⭐〈九十四〉（K線分析線 0400 §〇，2026-09-20 裁定）：倖存者這種**不可觀測子群**的下界要用**最壞情況的有界論證**，
+    ⛔ **不可以挑一個「像它」的代理組把實測值代進去**——代理組的選擇本身會決定結論，而沒有一個代理組是可驗證正確的。
+    ⚠ 本案實例：兩個代理組（−0.37／+0.04）給出 −2.32／+5.65 **變號**，而兩邊都已經看過結果
+      ⇒ 此刻再挑一組＝**看過結果再挑判準**（〈六十四〉）。⇒ ⛔ 所以那條路關掉了。
+    ⇒ ⭐ 有界論證的好處：**不需要是對的，只需要是下界**。最壞情況下界仍 > 0 ⇒ 阻斷項當場解除；< 0 而 0% 那版 > 0 ⇒ 「方向撐得住、量級取決於下市股處理」。
+
+    那批列 ＝ 主格裡 rev_hi24 是 NaN 而且**不在 tdr 名單**的列（TDR 是【不明】、⛔ 不進這個代入，裁定明文）。
+    subs：{標籤: 代入的 fwd_H}。⛔ 正式值只准是**邊界**（`SURVIVOR_BOUNDS`：−1.0 下市歸零／0.0 原價出場），
+    ⚠ 代理組的實測值只能當敏感度，⛔ 不進結論。
+    ⛔ 代入的是 `fwd_H`，而 `exc_H` ＝ fwd_H − 當月母體基準（`bench_H`）⇒ 逐列用它自己那個月的基準重算，⛔ 不是拿全期均值減。"""
+    subs = SURVIVOR_BOUNDS if subs is None else subs
+    main = _in(cl, JUDGE_PERIOD)
+    base = cell_stats(main[main["type"] == typ], H)
+    miss = main[main["rev_hi24"].isna() & ~main["stock_id"].isin(tdr)]
+    # ⭐〈七十〉四件：那批列佔【主格母體】多少，分母要寫清楚
+    share = len(miss) / len(main) * 100 if len(main) else np.nan
+    rows = [{"scenario": "上界＝現況（那批列歸不出型）", "n_sub_rows": 0, "sub_value": np.nan, "n_months": base["n_months"],
+             "excess_pp": base["excess_pp"], "ci_lo_pp": base["ci_lo_pp"], "ci_hi_pp": base["ci_hi_pp"],
+             "n_main_rows": int(len(main)), "n_main_stocks": int(main["stock_id"].nunique()),
+             "miss_rows": int(len(miss)), "miss_stocks": int(miss["stock_id"].nunique()), "miss_share_pct": share}]
+    for tag, v in subs.items():
+        add = miss.copy()
+        add["type"] = typ
+        add[f"fwd_{H}"] = float(v)
+        add[f"exc_{H}"] = add[f"fwd_{H}"] - add[f"bench_{H}"]
+        both = pd.concat([main[main["type"] == typ], add], ignore_index=True)
+        s = cell_stats(both, H)
+        rows.append({"scenario": f"{tag}（那批列當 {typ}）", "n_sub_rows": int(len(add)), "sub_value": float(v),
+                     "n_months": s["n_months"], "excess_pp": s["excess_pp"], "ci_lo_pp": s["ci_lo_pp"], "ci_hi_pp": s["ci_hi_pp"],
+                     "n_main_rows": int(len(main)), "n_main_stocks": int(main["stock_id"].nunique()),
+                     "miss_rows": int(len(miss)), "miss_stocks": int(miss["stock_id"].nunique()), "miss_share_pct": share})
+    return pd.DataFrame(rows)
 
 
 def judge(period: str, H: int, typ: str, s: dict) -> str:
@@ -278,16 +441,20 @@ def placebo_B(cl: pd.DataFrame, shift_months: int, H: int = 120, period: str = J
 
 
 def discrimination(cl: pd.DataFrame, H: int = 120, period: str = JUDGE_PERIOD) -> pd.DataFrame:
-    """④ 與 ② 標籤對調：對調後若仍「④負②正」⇒ 程式有 bug。"""
-    sw = cl.copy(); m4 = sw["type"] == "④死水"; m2 = sw["type"] == "②正在噴出"
-    sw.loc[m4, "type"] = "②正在噴出"; sw.loc[m2, "type"] = "④死水"
+    """④死水 與 ③正在噴出 標籤對調：對調後若仍「④負③正」⇒ 程式有 bug。
+
+    ⛔⛔ 判準 `P4_v3_回溯分析.md` §189 逐字寫的是「把 ④ 與 ② 的標籤對調」——⭐ 那裡的 ② 是 (甲) 圈號，
+    指的就是【正在噴出】(H2)。2155 §一 裁 (乙) 之後它改叫 ③ ⇒ ⭐ **對調的是同一對，行為一格都沒變**；
+    ⛔ 不可以照 (乙) 的字面把它改成「死水 ↔ 純技術＋回檔」（那會換掉這道鑑別力檢查要檢查的東西）。"""
+    sw = cl.copy(); m4 = sw["type"] == "④死水"; m2 = sw["type"] == "③正在噴出"
+    sw.loc[m4, "type"] = "③正在噴出"; sw.loc[m2, "type"] = "④死水"
     rows = []
-    for typ in ("②正在噴出", "④死水"):
+    for typ in ("③正在噴出", "④死水"):
         s = cell_stats(_in(sw, period)[lambda z: z["type"] == typ], H)
         rows.append({"check": "鑑別力 ④↔② 對調", "type": typ, "H": H, "period": period, "n_months": s["n_months"], "excess_pp": s["excess_pp"],
                      "ci_lo_pp": s["ci_lo_pp"], "ci_hi_pp": s["ci_hi_pp"]})
     df = pd.DataFrame(rows)
-    x2 = df[df["type"] == "②正在噴出"]["excess_pp"].iloc[0]; x4 = df[df["type"] == "④死水"]["excess_pp"].iloc[0]
+    x2 = df[df["type"] == "③正在噴出"]["excess_pp"].iloc[0]; x4 = df[df["type"] == "④死水"]["excess_pp"].iloc[0]
     df["bug_if_true"] = bool(x4 < 0 and x2 > 0)
     return df
 
@@ -419,9 +586,12 @@ def _commit() -> str:
         return "unknown"
 
 
+CTAG = "centers_v3.json(⛔ 未指定)"     # ⭐ main() 開頭用 centers_tag() 覆寫；⛔ 它是每一個輸出檔表頭裡那個指紋的唯一來源
+
+
 def write_csv(df: pd.DataFrame, path: str, stamp: str, commit: str):
     with open(path, "w", encoding="utf-8") as fh:
-        fh.write(f"# commit={commit} run={stamp} (Asia/Taipei) prereg=backtest/P4_v3_回溯分析.md centers=centers_v3.json(23be85b004977222)\n")
+        fh.write(f"# commit={commit} run={stamp} (Asia/Taipei) prereg=backtest/P4_v3_回溯分析.md centers={CTAG}\n")
         df.to_csv(fh, index=False)
 
 
@@ -450,6 +620,11 @@ def main():
     ap.add_argument("--no-mp-check", action="store_true", help="⛔ 只給自測用：跳過 §4-1 min_periods 常設斷言")
     ap.add_argument("--mp-check-report", action="store_true", help="§4-1 斷言不成立時只寫表、逐欄統計並印前 50 列，不中止（數字要標「斷言不成立下產出」）")
     ap.add_argument("--rev-incl-current", action="store_true", help="⛔ 只給對帳敏感度：rev_hi24 視窗改成含當期的 24 期（策略線讀法）；正式定義不動")
+    ap.add_argument("--survivor-attr", action="store_true",
+                    help="⛔ 只算 K線分析線 1200 §三 的歸屬（那批倖存者列的月份與臂別權重）⇒ 寫 survivor_attr.csv，⛔ 不覆蓋正式輸出。需要 --panel。")
+    ap.add_argument("--hold-extra-sens", type=int, default=None, metavar="K",
+                    help="⛔ 只給敏感度（P4_v3 追加二十一）：把 fwd_H 改成【持有 H+K 根】重算四型，⛔ 不覆蓋正式輸出。"
+                         "正式口徑 K＝D.P4_FWD_HOLD_BARS＝1（持有 121 根）；sig 慣例 K=0（持有 H 根）。需要 --panel。")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     stamp = pd.Timestamp.now(tz="Asia/Taipei").strftime("%Y-%m-%d %H:%M"); commit = _commit()
@@ -460,7 +635,7 @@ def main():
     positions = P.measurement_days(cal, "2015-01-01", "2026-03-31")
     panel_p = a.panel or os.path.join(a.out, "panel.csv.gz")
     if a.panel and os.path.exists(a.panel):
-        panel = pd.read_csv(a.panel, dtype={"stock_id": str}, parse_dates=["measure_date"])
+        panel = P.read_panel(a.panel)
     else:
         log(f"第一段：{len(uni)} 檔 × {len(positions)} 個量測日")
         panel, M = build_panel(cal, uni, positions, a.procs, a.pub_day, log, mp_check=not a.no_mp_check, rev_incl_current=a.rev_incl_current)
@@ -479,10 +654,52 @@ def main():
             if not a.mp_check_report:
                 raise AssertionError(f"§4-1 常設斷言：閘門 bars≥{P.MIN_BARS} 沒擋乾淨，{len(M)} 筆合格列在 min_periods=w 與 w/2 下不同（見 min_periods_mismatch.csv）")
         panel.to_csv(panel_p, index=False)
-        back = pd.read_csv(panel_p, dtype={"stock_id": str}); assert len(back) == len(panel), "面板寫完重讀列數要對"
+        back = P.read_panel(panel_p)      # ⭐ 寫完重讀、斷言【讀回來的內容】（⛔ 不是只斷言列數）
+        assert len(back) == len(panel), f"面板寫完重讀列數要對（{len(back)} vs {len(panel)}）"
+        for H in HOLDS:                   # ⛔ 逐位元：CSV 一趟來回不可以動到任何一格（float_precision=round_trip 才成立）
+            x, y = panel[f"fwd_{H}"].to_numpy(float), back[f"fwd_{H}"].to_numpy(float)
+            nd = int((~np.isclose(x, y, rtol=0, atol=0, equal_nan=True)).sum())
+            assert nd == 0, f"面板寫完重讀 fwd_{H} 有 {nd} 格不同（⇒ CSV 來回掉精度）"
     panel, n_innov = apply_innovation_rule(panel, uni)
     log(f"創新板量測日 < {INNOV_CUTOFF} 排除：{n_innov} 股-月" + ("（本窗內觸發 0 次）" if n_innov == 0 else ""))
+    global CTAG
+    CTAG = centers_tag(a.centers)          # ⛔ 兩個指紋都算出來，本體對不上就當場停（⛔ 不是寫死一個字串）
     C, mu, sd = load_centers(a.centers)
+    if a.survivor_attr:
+        cl_ = classify(panel, C, mu, sd)
+        tdr_ = P.load_tdr_codes()
+        A = survivor_attribution(cl_, tdr_)
+        write_csv(A, os.path.join(a.out, "survivor_attr.csv"), stamp, commit)
+        log(A.head(8).to_string(index=False))
+        for tag, v in SURVIVOR_BOUNDS.items():
+            b_fixed = survivor_bound(cl_, tdr_, {tag: v})
+            b_upd = survivor_bound_bench_updated(cl_, tdr_, v)
+            r = b_fixed[b_fixed["scenario"].str.startswith(tag)].iloc[0]
+            log(f"[{tag}] bench 不動（正式）{r['excess_pp']:+.2f}pp（CI {r['ci_lo_pp']:+.2f}～{r['ci_hi_pp']:+.2f}、{int(r['n_months'])} 月）"
+                f" vs bench 一併重算 {b_upd['excess_pp']:+.2f}pp（CI {b_upd['ci_lo_pp']:+.2f}～{b_upd['ci_hi_pp']:+.2f}、{int(b_upd['n_months'])} 月）")
+        return 0
+    if a.hold_extra_sens is not None:
+        # ⭐⭐ 敏感度（P4_v3 追加二十一）：只換【持有根數】，其餘一字不動；⛔ 不寫任何正式輸出檔
+        ref = recompute_fwd(panel, cal, D.P4_FWD_HOLD_BARS, a.procs, log)      # 先驗證重算路徑：要逐位元重現面板
+        bad = 0
+        for H in HOLDS:
+            x, y = panel[f"fwd_{H}"].to_numpy(float), ref[f"fwd_{H}"].to_numpy(float)
+            bad += int((~np.isclose(x, y, rtol=0, atol=0, equal_nan=True)).sum())      # ⭐ atol=rtol=0 ⇒ 逐位元；equal_nan ⇒ 兩邊都 NaN 算相同
+        if bad:
+            raise SystemExit(f"⛔ 重算路徑對不上面板（{bad} 格不同）⇒ 敏感度不跑（⛔ 不可以拿對不上的重算去比）")
+        log(f"✅ 重算路徑逐位元重現面板的 fwd_H（hold_extra={D.P4_FWD_HOLD_BARS}、{len(panel):,} 列 × {len(HOLDS)} 欄）")
+        alt = recompute_fwd(panel, cal, a.hold_extra_sens, a.procs, log)
+        rows = []
+        for tag, pnl in (("正式 持有 H+1 根", panel), (f"敏感度 持有 H+{a.hold_extra_sens} 根", alt)):
+            Sx = summary_table(classify(pnl, C, mu, sd))
+            m = Sx[(Sx["period"] == "主格") & (Sx["H"] == 120)]
+            for r in m.itertuples():
+                rows.append({"variant": tag, "hold_bars": 120 + (1 if pnl is panel else a.hold_extra_sens), "type": r.type,
+                             "excess_pp": r.excess_pp, "ci_lo_pp": r.ci_lo_pp, "ci_hi_pp": r.ci_hi_pp, "n_months": r.n_months})
+        T = pd.DataFrame(rows)
+        write_csv(T, os.path.join(a.out, "hold_bars_sens.csv"), stamp, commit)
+        log(T.to_string(index=False))
+        return 0
     cl = classify(panel, C, mu, sd)
     cl.to_csv(os.path.join(a.out, "classified.csv.gz"), index=False)
     S = summary_table(cl); write_csv(S, os.path.join(a.out, "summary.csv"), stamp, commit)
@@ -491,6 +708,13 @@ def main():
     g10 = panel[panel["liq_ok"] & panel["bars_ok"] & ~panel["inst_ok"]][["measure_date", "stock_id", "market", "bars", "inst_win_notraded", "inst_win_missing_traded"] + [f"fwd_{H}" for H in HOLDS]]
     write_csv(g10, os.path.join(a.out, "dropped_inst_nan.csv"), stamp, commit)
     write_csv(sm, os.path.join(a.out, "structural_missing.csv"), stamp, commit)
+    # ⭐ 倖存者區間（K線分析線 0150 §1-3，登錄＝追加十八）：⛔ 結論引區間，不引點估計
+    tdr = P.load_tdr_codes()        # ⛔ 同一份名單（讀不到就大聲失敗）；TDR 是【不明】，⛔ 不進代入
+    SB = survivor_bound(cl, tdr)    # ⭐〈九十四〉：寫死的邊界（−100%／0%），⛔ 不挑代理組
+    write_csv(SB, os.path.join(a.out, "survivor_bound.csv"), stamp, commit)
+    log(f"[倖存者區間] 那批列 {int(SB['miss_rows'].iloc[0]):,} 股-月／{int(SB['miss_stocks'].iloc[0])} 檔"
+        f"＝主格母體 {int(SB['n_main_rows'].iloc[0]):,} 股-月／{int(SB['n_main_stocks'].iloc[0]):,} 檔的 {SB['miss_share_pct'].iloc[0]:.2f}%；"
+        + "；".join(f"{r.scenario}＝{r.excess_pp:+.2f}pp（CI {r.ci_lo_pp:+.2f}～{r.ci_hi_pp:+.2f}，{int(r.n_months)} 月）" for r in SB.itertuples()))
     write_csv(yearly_table(panel, cl), os.path.join(a.out, "yearly.csv"), stamp, commit)
     pA = placebo_A(cl, n_iter=a.placebo_n)
     pB = pd.concat([placebo_B(cl, k) for k in (6, 12, 18)], ignore_index=True)
@@ -511,7 +735,7 @@ def main():
         fh.write(",".join(str(row[c]) for c in cols) + "\n")
     gate_delta = "（第一輪，無上一輪）" if prev is None else "、".join(f"{c} {int(prev[c]):,}→{row[c]:,}（{row[c] - int(prev[c]):+,}）" for c in cols[2:])
     mp_line = open(os.path.join(a.out, "min_periods_check.txt"), encoding="utf-8").read().strip() if os.path.exists(os.path.join(a.out, "min_periods_check.txt")) else "（沿用既有面板，本趟沒跑）"
-    L = [f"# PREREGP4 v3 回溯分析——回測線獨立重算", "", f"產出：{stamp}（台北）、commit {commit}；中心 `centers_v3.json`（sha256 前 16 23be85b004977222）；母體 {len(uni)} 檔、量測日 {len(positions)}；面板 {len(panel):,} 列、流動性合格 {n_liq:,} 列、bars<{P.MIN_BARS} 再擋 {n_gate:,} 列（放棄組⑧）、法人欄 NaN 再擋 {n_inst:,} 列（放棄組⑩，K線分析 2035 (c)）、創新板規則排除 {n_innov} 列、合格 {len(cl):,} 列。", "",
+    L = [f"# PREREGP4 v3 回溯分析——回測線獨立重算", "", f"產出：{stamp}（台北）、commit {commit}；中心 `{CTAG}`；母體 {len(uni)} 檔、量測日 {len(positions)}；面板 {len(panel):,} 列、流動性合格 {n_liq:,} 列、bars<{P.MIN_BARS} 再擋 {n_gate:,} 列（放棄組⑧）、法人欄 NaN 再擋 {n_inst:,} 列（放棄組⑩，K線分析 2035 (c)）、創新板規則排除 {n_innov} 列、合格 {len(cl):,} 列。", "",
          f"環境指紋（〈六十七〉）：python {sys.version.split()[0]}、pandas {pd.__version__}、numpy {np.__version__}；無成交日 amount／volume 依〈七十七〉還原 0（區間內部；依據＝該日日檔存在且不含該檔）。", "",
          f"閘門逐輪計數（〈八十二〉③，vs 上一輪 `gate_history.csv`）：{gate_delta}", "",
          f"閘門（v3 補件 §3-1／§3-2，K線分析 1855 合併）：量測日 bars ≥ {P.MIN_BARS} 才進母體、所有回看窗 min_periods＝w；§4-1 常設斷言：{mp_line}", ""]
