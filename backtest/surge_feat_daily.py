@@ -47,10 +47,15 @@ def ensure_aux(sha):
     key = subprocess.run(["sha1sum"], input="\n".join(tid) + "\n", capture_output=True, text=True).stdout[:16]
     dk = os.path.expanduser(f"~/h2data/surgeaux_{key}")
     if not os.path.isdir(os.path.join(dk, "data", "stocks_margin")):
-        os.makedirs(dk, exist_ok=True)
+        tmp = f"{os.path.dirname(dk)}/.tmp_aux_{os.getpid()}"; os.makedirs(tmp)              # 2026-12-27：先抽到暫存夾、成功才改名，抽一半斷掉不會被當成完整
         p1 = subprocess.Popen(["git", "-C", REPO, "archive", sha, *subs], stdout=subprocess.PIPE)
-        subprocess.run(["tar", "-x", "-C", dk], stdin=p1.stdout, check=True); p1.wait()
-        subprocess.run(["chmod", "-R", "a-w", dk], check=True)
+        subprocess.run(["tar", "-x", "-C", tmp], stdin=p1.stdout, check=True)
+        if p1.wait() != 0:
+            raise RuntimeError("git archive 失敗")
+        subprocess.run(["chmod", "-R", "a-w", os.path.join(tmp, "data")], check=True)
+        if os.path.isdir(dk):                                                               # 以前抽一半留下的殘夾
+            subprocess.run(["chmod", "-R", "u+w", dk], check=True); subprocess.run(["rm", "-rf", dk], check=True)
+        os.replace(tmp, dk)
     return os.path.join(dk, "data")
 
 

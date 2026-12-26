@@ -12,3 +12,11 @@ backtest/resultsp1/regress/closes.npz
 backtest/resultsp1/regress/opens.npz
 backtest/results19_calibA_0914/rows.csv.gz
 backtest/resultsp4/panel.csv.gz
+
+# 使用者的持股與成交：只留本機，⛔ 不進公開庫（裁定 seq345；2026-12-27 移出）
+/backtest/forward/bigrun_monthly/smallpos_user.csv
+/backtest/forward/bigrun_monthly/user_sell.csv
+/backtest/forward/pth10/positions_user.csv
+/backtest/holdings_flow.txt
+/backtest/holdings_same_state.txt
+/backtest/resultsDaily/same_state_2026-09-24.md

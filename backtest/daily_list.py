@@ -291,7 +291,7 @@ def addon_lines(a, sha, log):
     """第六節（2026-10-13）；出錯只影響本節。"""
     try:
         return AD.section(sha, os.path.expanduser(f"~/h2data/{sha}/data"), a.procs, log)
-    except Exception as ex:
+    except (Exception, SystemExit) as ex:
         import traceback
         log(f"[加碼] ⚠ 第六節失敗：{traceback.format_exc()}")
         return [AD.TITLE, "", AD.FIXED, "", f"- ⚠ 本節今天計算失敗（{type(ex).__name__}: {ex}），其他節不受影響"]
@@ -309,7 +309,7 @@ def book_tags(r, log):
         info = FY.update(r["cal"], r["AND"], r["stocks"], r["sha"], os.path.expanduser(f"~/h2data/{r['sha']}/data"), log,
                          A_today=(list(A["代號"].astype(str)) if len(A) else []))
         return FY.daily_tags(info, r["sec"]["一、營飆 v1 已達成"], r["sec"]["二、營量 v1 已達成"], r["gate_on"])
-    except Exception as ex:
+    except (Exception, SystemExit) as ex:                      # forward_yl 有兩處用 SystemExit 停 ⇒ 只影響這幾行，不要整份名單不出
         import traceback
         log(f"[照規則簿] ⚠ 失敗：{traceback.format_exc()}")
         msg = f"照規則簿：今天計算失敗（{type(ex).__name__}: {ex}），空槽資訊從缺。"
@@ -467,6 +467,9 @@ def main():
         names = {**r0["names"], **r1["names"]}
         open(fdiff, "w", encoding="utf-8").write("\n".join(diff_md(asof, sha, det, names)) + "\n")
         log(f"[GATE_V2] ⚠ 開關不一致 ⇒ 正式產出改用新口徑（開）；差異檔 {fdiff}｜{json.dumps(det, ensure_ascii=False)}")
+    from . import holdings as HD
+    for w in HD.check_csv():
+        log(f"持股檔有怪列，請核對：{w}")
     btags = book_tags(r, log)                                  # 照規則簿照舊每次補到資料日；行改放最末第七節（2026-10-14 晚）
     r = dict(r, L=with_mine(r["L"], mine_lines(r, log)))
     r = dict(r, L=with_addon(r["L"], addon_lines(a, sha, log)))

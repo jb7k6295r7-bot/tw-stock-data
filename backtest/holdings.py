@@ -42,6 +42,47 @@ def _split(ln):
     return [x.strip() for x in (ln if "," in ln else ln.replace("，", ",")).split(",", 5)]
 
 
+SRC_OK = {"", "其他", "營量", "營飆", "營飆營量", "營量營飆", "大跌4檔", "高10"}
+
+
+def check_csv(path=None):
+    """默默讀錯的怪列（2026-12-27）：代號不像代號、日期或價格讀不出來、來源不在名單、欄數過多 ⇒ 每列一句話；⛔ 只提醒，不改讀法、不擋。"""
+    import re
+    out = []
+    try:
+        lines = _lines(path or csv_path())
+    except (OSError, ValueError):
+        return out
+    for i, ln in enumerate(lines, 1):
+        ln = ln.strip()
+        if not ln or ln.startswith("#"):
+            continue
+        a = _split(ln); a += [""] * (6 - len(a))
+        if a[0] in ("", "代號"):
+            continue
+        src = a[4].replace("＋", "").replace("+", "").replace("、", "").replace(" ", "")
+        why = []
+        if not re.fullmatch(r"[0-9A-Za-z]{4,6}", a[0]):
+            why.append("代號")
+        if a[1]:
+            try:
+                pd.Timestamp(a[1])
+            except (ValueError, TypeError):
+                why.append("買進日")
+        if a[2]:
+            try:
+                float(a[2])
+            except ValueError:
+                why.append("買進價")
+        if src not in SRC_OK:
+            why.append("來源（備註裡可能有半形逗號）")
+        if "," in a[5]:
+            why.append("欄數過多")
+        if why:
+            out.append(f"第 {i} 列 {a[0][:12]}：{'、'.join(why)}")
+    return out
+
+
 def read_csv(path=None):
     """⇒ [(代號, 買進日 'YYYY-MM-DD' 或 None, 買進價 float 或 None, 備註)]；檔案不存在或讀不了 ⇒ 丟例外。"""
     p = path or csv_path()

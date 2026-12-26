@@ -522,7 +522,9 @@ def run(src, fwd=FWD, priv=PRIV, asof=None, dry=False, now=None, quiet=False):
         sp = os.path.join(fwd, "state.json")
         if os.path.exists(sp):
             old = json.load(open(sp, encoding="utf-8"))
-        json.dump(st, open(sp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        with open(sp + ".tmp", "w", encoding="utf-8") as fh:
+            json.dump(st, fh, ensure_ascii=False, indent=1)
+        os.replace(sp + ".tmp", sp)
         if new or log or old.get("資料日") != st["資料日"]:
             with open(os.path.join(fwd, "runlog.md"), "a", encoding="utf-8") as f:
                 f.write(f"- {now.strftime('%Y-%m-%d %H:%M')}（台北）｜資料 {commit[:10]}（資料日 {D.date()}）｜新增 {len(new)} 列"

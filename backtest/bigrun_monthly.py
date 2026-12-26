@@ -940,16 +940,19 @@ SP_FIRST_KEY = "2026-11"                       # 起點後第一份月報（10 �
 CFG = os.path.join(REPO, "backtest", "forward", "設定_每份金額.json")
 CFG_KEY, CFG_AMT = "小部位_LINE", "小部位"     # ⛔ 本模組不改設定檔；「小部位」＝每份金額（只換算 LINE 股數，seq447 不入登錄）
 USER_COLS = ["stock_id", "name", "event", "trade_date", "shares", "price", "detail", "source", "note"]
-USER_SEED = [   # 情報線 2026-10-22 10:00 信：使用者 10/22 盤中成交（每份 2 萬；非開盤價）
-    {"stock_id": "1503", "name": "士電", "event": "起點買進", "trade_date": "2026-10-22", "shares": "104", "price": "194.5", "detail": "104@194.5",
-     "source": "情報線 20261022-1000（券商截圖）", "note": "盤中成交、非開盤價"},
-    {"stock_id": "1513", "name": "中興電", "event": "起點買進", "trade_date": "2026-10-22", "shares": "123", "price": "163.5", "detail": "123@163.5",
-     "source": "情報線 20261022-1000（券商截圖）", "note": "盤中成交、非開盤價"},
-    {"stock_id": "1305", "name": "華夏", "event": "起點買進", "trade_date": "2026-10-22", "shares": "1574", "price": "12.7365", "detail": "574@12.8＋1000@12.7",
-     "source": "情報線 20261022-1000（券商截圖）", "note": "盤中成交、非開盤價；均價 12.7365"},
-    {"stock_id": "1312", "name": "國喬", "event": "起點買進", "trade_date": "2026-10-22", "shares": "1302", "price": "15.25", "detail": "1000＋302@15.25",
-     "source": "情報線 20261022-1000（券商截圖）", "note": "盤中成交、非開盤價"},
-]
+
+
+def _user_seed():
+    """使用者 10/22 四筆起點成交：⛔ 個人成交不寫進公開程式（裁定 seq345），從本機 smallpos_user.csv 讀；沒有那個檔 ⇒ 空。"""
+    import csv
+    p = os.path.join(REPO, "backtest", "forward", "bigrun_monthly", "smallpos_user.csv")
+    if not os.path.exists(p):
+        return []
+    with open(p, encoding="utf-8-sig", newline="") as f:
+        return [dict(r) for r in csv.DictReader(f) if r["event"] == "起點買進" and r["trade_date"] == "2026-10-22"]
+
+
+USER_SEED = _user_seed()
 
 
 def sp_cfg(path=None):
@@ -994,14 +997,8 @@ def sp_events_report(new_rows, closes, cfg):
 
 
 def _hol_sets(H):
-    hol, trade = set(), set()
-    p = os.path.join(H, "meta", "holiday_schedule.csv")
-    if os.path.exists(p):
-        h = pd.read_csv(p, dtype=str)
-        h = h[h["date"].astype(str).str.match(r"^\d{4}-\d{2}-\d{2}$", na=False)]
-        for d, n, t in zip(h["date"], h["name"].fillna(""), h["note"].fillna("")):
-            (trade if (any(k in n for k in ("開始交易", "最後交易")) and "無交易" not in t) else hol).add(d)
-    return hol, trade
+    from .nightly_util import holiday_sets                      # 2026-12-27：附註講的是別天時不算休市（2027-02-01）；與 run_daily_list 同一份
+    return holiday_sets(os.path.join(H, "meta", "holiday_schedule.csv"))
 
 
 def _is_td(d, hol, trade):
