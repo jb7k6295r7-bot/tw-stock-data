@@ -36,6 +36,12 @@ def _lines(path):
     raise ValueError("編碼不是 UTF-8 也不是 cp950")
 
 
+def _split(ln):
+    """切欄。備註裡的全形逗號「，」⛔ 不是欄位分隔：整列有半形逗號就只照半形切；整列都沒有半形逗號（手打全形）才把全形當分隔。
+    2026-12-27 修：原本一律換成半形 ⇒ 3311、3624、1709 那三列（11-04 大跌加碼，備註有「42，948.91」）來源欄被擠掉變「其他」，誤走飆股流程。"""
+    return [x.strip() for x in (ln if "," in ln else ln.replace("，", ",")).split(",", 5)]
+
+
 def read_csv(path=None):
     """⇒ [(代號, 買進日 'YYYY-MM-DD' 或 None, 買進價 float 或 None, 備註)]；檔案不存在或讀不了 ⇒ 丟例外。"""
     p = path or csv_path()
@@ -44,7 +50,7 @@ def read_csv(path=None):
         ln = ln.strip()
         if not ln or ln.startswith("#"):
             continue
-        a = [x.strip() for x in ln.replace("，", ",").split(",", 5)]
+        a = _split(ln)
         a += [""] * (6 - len(a))
         code = a[0]
         if not code or code == "代號":
@@ -114,7 +120,7 @@ def entry_dates():
             ln = ln.strip()
             if not ln or ln.startswith("#"):
                 continue
-            a = [x.strip() for x in ln.replace("，", ",").split(",", 5)]
+            a = _split(ln)
             if len(a) == 6 and a[0] and a[0] != "代號" and a[5]:
                 try:
                     out[a[0]] = str(pd.Timestamp(a[5]).date())
