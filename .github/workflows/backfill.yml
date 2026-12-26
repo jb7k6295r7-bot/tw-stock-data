@@ -9,7 +9,7 @@ on:
       mode:
         description: "probe 驗端點｜run 逐日回補｜inst 全市場三大法人｜esb 興櫃逐檔逐月｜esb-repair 把某一天被刪掉的興櫃列補回去（日期填 start）｜audit 盤點｜purge 刪區間｜meta 重建 first/last_seen"
         type: choice
-        options: [probe, run, inst, esb, esb-repair, audit, purge, meta, xbrl-rd, treasury, curated, early-feed, mops-news, restore-file, xflag]
+        options: [probe, run, inst, esb, esb-repair, audit, purge, meta, xbrl-rd, treasury, curated, early-feed, mops-news, restore-file, xflag, repair-1226]
         default: probe
       start:
         description: "起日（run 用，YYYY-MM-DD）"
@@ -248,6 +248,14 @@ jobs:
         #   目的檔列數比來源多 ⇒ 不蓋（只准變多），免得重跑 curated 把新月份洗掉
         run: |
           for d in curated/*/; do n=$(basename "$d"); mkdir -p "data/meta/$n"; cp "$d"README.md "data/meta/$n/"; for f in "$d"*.csv; do t="data/meta/$n/$(basename "$f")"; if [ -f "$t" ] && [ "$(wc -l < "$t")" -gt "$(wc -l < "$f")" ]; then echo "略過 $t（比 curated 多列，不蓋）"; else cp "$f" "$t"; fi; done; ls -la "data/meta/$n"; done
+
+      # ⭐ 2026-12-26 審查找到的壞列一次修好；底稿一定取 main 的（分支上沒有資料樹）
+      - name: 修補 2026-12-26 審查找到的壞列
+        if: inputs.mode == 'repair-1226'
+        run: |
+          git fetch origin main || true
+          git checkout origin/main -- data/universe/stophalt data/universe/chtm data/universe/margin data/universe/otcmargin data/stocks_margin data/meta/margin_membership.csv
+          python repair_20261226.py && python margin_universe.py
 
       # ⭐ 2026-09-29（裁定 seq275 §二：上櫃早年版面核准建）：早年段 feed 也能在 backfill 這一組跑
       #   ⇐ feeds 那一組被 t57sb01（doc.twse，限流中）長期佔住；早年 feed 打的是 TWSE／TPEx，平行跑不增加 doc.twse 負載
