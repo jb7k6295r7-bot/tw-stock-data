@@ -65,6 +65,8 @@ grep 不到某個欄位就推論「**資料庫沒有處置資料**」，一口�
 - **停止買賣**：`stophalt` 一天一檔，沒有檔時看 `_asked.json`（empty＝問過、那天沒有）。11-30、12-01 兩天沒有問過。目前停很久的看 `meta/longhalt.csv`。
 - **已凍結、不會再更新**：`data/history/<代號>_*.csv` 與 `data/latest/<代號>_*` 只有早期幾檔看板股；`meta/twse_reduce_early`、`otc_reduce_early`、`crypto_usdt_funding_early` 是一次性整理；興櫃月表 `universe/esb` 停在 2026-09-03（之後看 `daily` 的 emerging）。
 - **每天自動抓怪**：`row_check.py` 檢查漲跌停舊值、股數跳動、重複列、斷列、沒有事件的除息缺口（2015 起全跑過，除了上面列的沒有別的）。
+- **庫藏股 `data/meta/treasury_buyback.csv`**：2026-12-26 起含已下市公司（多 698 件：580 件已下市、118 件現為興櫃或公開發行）；之前只有當時還在上市櫃的公司，有生存者偏誤。
+  `market` 是【今天】的市場，空白＝今天不在上市櫃，⛔ 不是決議當時的市場。`seq` 每次重抓會變，⛔ 不可當鍵；鍵用 `stock_id, board_date, period_start`。`*_now` 欄是今天的最終狀態，回測不可用。
 
 ## 零、界線：資料庫取代數字，不取代消息
 
