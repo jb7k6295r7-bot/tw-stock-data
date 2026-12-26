@@ -1062,6 +1062,14 @@ jobs:
         if: always()
         run: python freshness_check.py
 
+      # ⭐ 2026-12-26（審查）：檔案都在、日期也對，但「內容怪」的沒有人看——
+      #   股數差 10 倍掛了五個月、上櫃漲跌停整天舊值、一列斷成好幾列，都是這樣漏掉的
+      - name: 當天內容檢查（舊值、股數跳動、重複、斷列、漏除息）
+        if: always()
+        timeout-minutes: 5
+        run: |
+          python selftest_row_check.py && python row_check.py
+
       # ⛔⛔ 2026-09-10 才發現的結構性缺口：**上櫃的除權息／減資事件，
       #   在每日排程裡根本不會更新**——只有人手動跑那個幾小時的 FinMind
       #   全掃（`feeds.yml mode=otc-adj`，971 檔 × 2）才會動。
@@ -1540,8 +1548,11 @@ jobs:
           TS=${TS:-0}
           AGE=$(( ( $(date +%s) - TS ) / 86400 ))
           echo "industry.csv 上次更新：$AGE 天前（commit 時間）"
-          if [ "$TS" = "0" ] || [ "$AGE" -ge 28 ]; then
-            DAY=$(python -c "import json;print(json.load(open('data/latest/_manifest.json'))['target_trading_day'])")
+          # ⭐ 2026-12-26（審查）：28 天內新上市櫃的查不到產業（當時缺 9 檔）⇒ 日檔有、產業表沒有就提早跑（最快 6 天一次）
+          DAY=$(python -c "import json;print(json.load(open('data/latest/_manifest.json'))['target_trading_day'])")
+          NEW=$(python industry_missing.py "$DAY" || echo 0)
+          echo "日檔有、產業表沒有的普通股：$NEW 檔"
+          if [ "$TS" = "0" ] || [ "$AGE" -ge 28 ] || { [ "$NEW" -gt 0 ] && [ "$AGE" -ge 6 ]; }; then
             echo "→ 重建（掃類股成員用 $DAY）"
             python industry.py --run --date "$DAY" --sleep 3
           else

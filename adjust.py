@@ -132,12 +132,16 @@ EVENT_DIRS = [("twse", "exright", os.path.join(UNI_DIR, "exright")),
               #   來源 curated/manual_reduce_<市場>/ ⇒ backfill mode=curated 複製到 data/meta/manual_reduce_<市場>/
               #   ⛔ 只放查得到官方前收與參考價（或可由官方漲跌欄反推）的；查不到的留在 breakpoints_unexplained.csv
               ("twse", "reduce", os.path.join(META_DIR, "manual_reduce_twse")),
-              ("tpex", "reduce", os.path.join(META_DIR, "manual_reduce_tpex"))]
+              ("tpex", "reduce", os.path.join(META_DIR, "manual_reduce_tpex")),
+              # ⭐ 2026-12-26（審查）：除權息官方結果表漏列、但漲跌停表看得出當天有除息的（910322 2024-06-12）
+              ("twse", "exright", os.path.join(META_DIR, "manual_exright_twse"))]
 
 # 每種事件的因子合理範圍**必須分開**，用同一組會兩頭錯：
 #   除權息：參考價幾乎一定 ≤ 前收盤，> 1 是罕見的現金增資折價案例（約 0.09%）。
 #   減資　：參考價幾乎一定 > 前收盤（股數變少）。3536 誠創 2015-03-20 是 2.026，
 #           減資九成的話接近 10。**沿用 1.5 的上限會把真事件整批丟掉。**
+#           ⭐ 2026-12-26（審查）：上限 12 → 60。5364 力麗店 2013-12-10 減資 97.5%，
+#             官方 1.15 → 46.04、每千股換 24.98 股 ⇒ 因子 40.03 是真的，原本被當成壞值丟掉。
 # ★ 「會停止買賣數個交易日」的事件種類。前收盤交叉核對要用
 #   「該檔自己在事件日之前的最後一筆收盤」，不是日曆前一交易日。
 #   實測停止買賣天數：減資數日、面額變更 6~8 天、ETF 分割 5~6 天。
@@ -170,7 +174,7 @@ DUP_REL_TOL = 1e-6
 #   ⚠ 兩邊的欄名一模一樣、恆等式也都通過 ⇒ ⛔ 靠欄位分不出來，只能靠**量**。
 EXACT_REF_SRC = {("twse", "exright")}
 
-BOUNDS = {"exright": (0.05, 1.5), "reduce": (0.20, 12.0),
+BOUNDS = {"exright": (0.05, 1.5), "reduce": (0.20, 60.0),
           # ★ 面額變更：因子 ＝ 恢復買賣參考價 ÷ 停止買賣前收盤，**官方直接給**，
           #   所以它是乾淨的 1/k（實測 19/190 ＝ 18.5/185 ＝ 0.10，面額 10→1）。
           #   ⚠ **方向兩邊都要留**：10→1 是 0.1、10→0.5 是 0.05；

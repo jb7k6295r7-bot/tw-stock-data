@@ -535,7 +535,9 @@ def parse_stophalt(d, day, known=None):
         #   1932 那個 bug 就是自己算年份算出來的），⚠ 認不出來就留空、不猜。
         since = _iso_dash(_F.first_date_compact(r[4]))
         out.append([day, code, str(r[1]).strip(), "twse",
-                    since, str(r[2]).strip(), str(r[3]).strip()])
+                    since, str(r[2]).strip().replace(",", "；"),
+                    # ⭐ 2026-12-26（審查）：原因欄會換行（官方硬斷行）⇒ 43 個日檔被切成好幾列
+                    "".join(str(r[3]).split()).replace(",", "；")])
     # ⭐ 說明要講得出**最早的那一段從哪天開始**：那一格就是可回推的歷史。
     starts = sorted(x[4] for x in out if x[4])
     return out, (f"{len(out)} 檔停止買賣中"

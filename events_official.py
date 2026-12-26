@@ -278,7 +278,9 @@ def parse_tpex_div(d, y):
 
 def dividend(a, today):
     rc = 0
-    for y in range(int(a.start[:4]) if a.start else today.year, today.year + 1):
+    # ⭐ 2026-12-26（審查）：只問今年 ⇒ 12 月底才公布或更正的，跨年後就再也不會問 ⇒ 1、2 月連去年一起問
+    y0 = int(a.start[:4]) if a.start else today.year - (today.month <= 2)
+    for y in range(y0, today.year + 1):
         path = os.path.join(META, "dividend_split", f"mops_{y}.csv")
         try:
             got = [r for m in MK for r in parse_mops_div(m, get(MO + "ajax_t108sb27", dict(
@@ -293,7 +295,7 @@ def dividend(a, today):
     path = os.path.join(META, "dividend_split", "tpex.csv")
     old = read(path)
     rows = list(old)
-    for y in range(max(2008, int(a.start[:4]) if a.start else today.year), today.year + 1):
+    for y in range(max(2008, y0), today.year + 1):
         try:
             got = parse_tpex_div(json.loads(get(TP + "bulletin/exDailyQ", dict(startDate=f"{y}/01/01", endDate=f"{y}/12/31", response="json"), a.sleep)), y)
         except (OSError, ValueError, RuntimeError) as ex:
