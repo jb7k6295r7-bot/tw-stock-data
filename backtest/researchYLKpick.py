@@ -8,7 +8,9 @@
 ═══ 落地讀法（⛔ 看任何報酬前寫死並 commit）═══
  ① 原版買進明細 ＝ 該版引擎 audit 的 buy 列（營量 r＝0；營飆 200 顆各一份，每次重抽先以同一個 rng 抽 1 顆再抽跟不跟）。
  ② 「同一買進日一起抽」＝ 同一天的幾筆在同一步抽、各筆獨立（⛔ 不是整天全跟或全不跟）。
- ③ 跟到的筆丟回同一支引擎、n_slots＝K；同一天超過空位時：營量照原版 relvol 大者先，營飆照原版抽籤（rng）。
+ ③ 跟到的筆丟回同一支引擎、n_slots＝K；同一天超過空位時：營量照原版 relvol 大者先，營飆照原版那一顆的買進先後。
+    ⚠ 12-26 首跑對帳閘不過（營飆 200 顆權益最大差 7.4%，營量逐位元相同），停下查：原寫法讓營飆同日幾筆重新抽先後，
+      而現金不夠時最後一筆只拿到剩下的錢 ⇒ 先後不同金額就不同。改成沿用原版先後。改的時候只看過閘的差，⛔ 沒有看過任何 K 的報酬。
  ④ 成本照實隨每筆金額變：衝擊 Q＝50 萬÷K；零股低消的每筆 A＝原版 A×原檔數÷K（總資金不變）。
     ⇒ K 小於原檔數時每筆 ≥ 25,000 元，20 元低消不超過 0.1425% ⇒ 低消多出來的成本是 0；seq603 的「每份 2 萬基準」對這幾格結果相同。
  ⑤ 對帳閘：K＝原檔數（p＝100%）逐日權益要等於原版；同日加總順序造成的浮點尾差（相對 ≤1e-9）視為相等並照報。不過 ⇒ 停。
@@ -58,11 +60,17 @@ def inputs_k(cell, K):
         S.CELLS[cell] = old
 
 
+def pickrows(sig, ks):
+    """ks：{(進場日, 代號): 原版買進序}；只留跟到的列，附原版先後 ord（小序號先 ⇒ 鍵取負、引擎由大到小）。"""
+    o = np.array([ks.get((int(t), s), -1) for t, s in zip(sig["entry_pos"], sig["sid"])]); m = o >= 0
+    return sig[m].assign(ord=-o[m].astype(float))
+
+
 def sim(cell, K, sig, op, cost, kw, rng, audit):
     cf = S.CELLS[cell]; R.COST = cost
     try:
         return R.simulate_mtm(sig, cf["rule"], K, rng, S._G["closes"], op, S._G["NP"], return_equity=True, audit=audit,
-                              pick="relvol" if cell == 13 else None, **kw)
+                              pick="relvol" if cell == 13 else "ord", **kw)
     finally:
         R.COST = S.BASE_COST
 
@@ -101,10 +109,9 @@ def draw(args):
     r = 0 if cell == 13 else int(rng.integers(0, 200))
     buys = _L["B"][(cell, r)]
     keep = rng.random(len(buys)) < K / N0
-    ks = {b for b, k in zip(buys, keep) if k}
+    ks = {b: j for j, (b, k) in enumerate(zip(buys, keep)) if k}
     sig, op, cost, kw = _L[(cell, K)]
-    m = np.fromiter(((int(t), s) in ks for t, s in zip(sig["entry_pos"], sig["sid"])), bool, len(sig))
-    au = []; o = sim(cell, K, sig[m], op, cost, kw, rng, au); st, _ = stats(o)
+    au = []; o = sim(cell, K, pickrows(sig, ks), op, cost, kw, rng, au); st, _ = stats(o)
     yr = S._G["cal"].year; w = wins(au, cost)
     row = {"cell": cell, "K": K, "i": i, "r": r, "跟": int(keep.sum()), "買進": sum(a["side"] == "buy" for a in au), **st}
     for y in sorted({int(yr[t]) for t, _ in buys}):
@@ -115,9 +122,8 @@ def draw(args):
 
 def gate(args):
     cell, r = args
-    N0 = S.CELLS[cell]["N"]; ks = set(_L["B"][(cell, r)]); sig, op, cost, kw = _L[(cell, N0)]
-    m = np.fromiter(((int(t), s) in ks for t, s in zip(sig["entry_pos"], sig["sid"])), bool, len(sig))
-    au = []; _, eq = stats(sim(cell, N0, sig[m], op, cost, kw, np.random.default_rng(1), au))
+    N0 = S.CELLS[cell]["N"]; ks = {b: j for j, b in enumerate(_L["B"][(cell, r)])}; sig, op, cost, kw = _L[(cell, N0)]
+    au = []; _, eq = stats(sim(cell, N0, pickrows(sig, ks), op, cost, kw, np.random.default_rng(1), au))
     e0 = _L["E"][(cell, r)]
     return cell, r, bool((eq == e0).all()), float(np.max(np.abs(eq / e0 - 1))), sum(a["side"] == "buy" for a in au) == len(ks)
 
