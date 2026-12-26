@@ -19,4 +19,6 @@ if __name__ == "__main__":
         E.TREAS, E.TREAS_SHA, E.OUT = T, SHA, OUT; E.main()
     else:
         p = "backtest/researchEvt_check.py"; s = open(p, encoding="utf-8").read(); a, b = '"~/evtdata/treasury_buyback.csv"', 'OUT = "backtest/resultsEvt"'
-        assert s.count(a) == 1 and s.count(b) == 1; exec(compile(s.replace(a, repr(T)).replace(b, f'OUT = "{OUT}"'), p, "exec"))
+        c = 'pd.read_csv(os.path.join(OUT, "single.csv"))'      # 原核對程式讀這檔少了 round_trip ⇒ 末位差 1，n＝1 那格平手少算一次（0.560 對 0.561）
+        assert s.count(a) == 1 and s.count(b) == 1 and s.count(c) == 1
+        exec(compile(s.replace(a, repr(T)).replace(b, f'OUT = "{OUT}"').replace(c, c[:-1] + ', float_precision="round_trip")'), p, "exec"))
