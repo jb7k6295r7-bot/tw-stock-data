@@ -1133,6 +1133,7 @@ stock_id,name,market,prev_date,date,missing_trading_days,rows_in_hole,notrade_in
 6762,達亞,tpex,2022-02-07,2022-02-16,6,6,6,0,notrade
 6762,達亞,tpex,2026-08-17,2026-08-25,5,5,5,0,notrade
 6856,鑫傳,tpex,2025-07-28,2025-08-05,5,5,5,0,notrade
+6870,騰雲*,tpex,2026-12-16,2026-12-28,6,0,0,6,halted
 6997,博弘,tpex,2026-03-31,2026-04-10,5,5,5,0,notrade
 7716,昱臺國際,tpex,2026-04-01,2026-04-13,5,5,5,0,notrade
 8047,星雲,tpex,2016-05-03,2016-05-12,6,6,6,0,notrade
@@ -1163,6 +1164,7 @@ stock_id,name,market,prev_date,date,missing_trading_days,rows_in_hole,notrade_in
 8077,洛碁,tpex,2026-02-26,2026-03-13,9,9,9,0,notrade
 8077,洛碁,tpex,2026-03-24,2026-04-01,5,5,5,0,notrade
 8077,洛碁,tpex,2026-04-27,2026-05-07,6,6,6,0,notrade
+8077,洛碁,tpex,2026-12-17,2026-12-28,5,5,5,0,notrade
 8080,泰霖,tpex,2019-11-18,2020-01-17,42,0,0,42,halted
 8080,泰霖,tpex,2021-04-06,2021-10-07,127,0,0,127,halted
 8080,泰霖,tpex,2022-04-06,2022-05-05,19,0,0,19,halted
