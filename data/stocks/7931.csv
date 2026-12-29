@@ -76,3 +76,4 @@ date,stock_id,name,market,open,high,low,close,volume,amount,change,limit,shares,
 2026-12-23,7931,續升綠能,emerging,,,,,0,,,,,,無成交,,0
 2026-12-24,7931,續升綠能,emerging,,,,,0,,,,,,無成交,,0
 2026-12-28,7931,續升綠能,emerging,,,,,0,,,,,,無成交,,0
+2026-12-29,7931,續升綠能,emerging,,110.5,110.5,110.5,1000,110500,5.45,,,,均價/額推算,110.5,1
