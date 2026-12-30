@@ -77,3 +77,4 @@ date,stock_id,name,market,open,high,low,close,volume,amount,change,limit,shares,
 2026-12-24,6858,愛比科技,emerging,,,,,0,,,,,,無成交,,0
 2026-12-28,6858,愛比科技,emerging,,,,,0,,,,,,無成交,,0
 2026-12-29,6858,愛比科技,emerging,,,,,0,,,,,,無成交,,0
+2026-12-30,6858,愛比科技,emerging,,23.15,23.05,23.05,3030,69842,0.05,,,,均價/額推算,23.15,1

@@ -1,2 +1,3 @@
 date,factor,factor_official,cum_factor,pre_close,ref_price,kind,event
-2026-04-02,0.99262899,,0.99262899,407,404,息,exright
+2026-04-02,0.99262899,,0.98549648,407,404,息,exright
+2026-12-30,0.99281452,,0.99281452,218,216.43,權,exright
