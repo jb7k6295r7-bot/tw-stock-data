@@ -59,6 +59,7 @@ stock_id,name,market,prev_date,date,missing_trading_days,rows_in_hole,notrade_in
 1538,正峰,twse,2026-09-11,2026-09-21,5,5,5,0,notrade
 1538,正峰,twse,2026-10-15,2026-10-27,5,5,5,0,notrade
 1538,正峰,twse,2026-11-09,2026-11-24,10,10,10,0,notrade
+1538,正峰,twse,2026-12-21,2026-12-30,5,5,5,0,notrade
 1591,駿吉-KY,tpex,2026-06-10,2026-07-22,27,0,0,27,halted
 1603,華電,twse,2019-04-03,2019-08-19,92,0,0,0,uncovered
 1742,台蠟,tpex,2015-09-11,2015-10-07,15,0,0,15,halted
@@ -1429,3 +1430,4 @@ stock_id,name,market,prev_date,date,missing_trading_days,rows_in_hole,notrade_in
 9931,欣高,twse,2019-12-18,2019-12-26,5,5,5,0,notrade
 9960,邁達康,tpex,2020-07-30,2020-08-10,6,6,6,0,notrade
 9960,邁達康,tpex,2020-10-26,2020-11-06,8,8,8,0,notrade
+9960,邁達康,tpex,2026-12-16,2026-12-30,8,8,8,0,notrade
