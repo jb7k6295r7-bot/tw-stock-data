@@ -3,7 +3,7 @@
 # 產生方式：python3 breakpoint_check.py
 
 ```
-附表 holes_scan.csv：缺 ≥ 5 日且無事件的洞 1432 個、174 檔；其中 liq_ok 9 個（＝ 進斷點清單的 gap 規則）
+附表 holes_scan.csv：缺 ≥ 5 日且無事件的洞 1433 個、175 檔；其中 liq_ok 9 個（＝ 進斷點清單的 gap 規則）
 母體 2149 檔，斷點 10 個、9 檔
 rule
 gap          8
