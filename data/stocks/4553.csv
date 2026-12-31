@@ -78,3 +78,4 @@ date,stock_id,name,market,open,high,low,close,volume,amount,change,limit,shares,
 2026-12-28,4553,盛復,emerging,,,,,0,,,,,,無成交,,0
 2026-12-29,4553,盛復,emerging,,,,,0,,,,,,無成交,,0
 2026-12-30,4553,盛復,emerging,,,,,0,,,,,,無成交,,0
+2026-12-31,4553,盛復,emerging,,12.55,12.55,12.55,1,13,0.28,,,,均價/額推算,12.55,1
