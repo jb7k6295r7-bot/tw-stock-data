@@ -4,6 +4,8 @@
     python3 curated/takeover_events/build.py [--ref origin/main] [--sample 50]
 
 依據：裁定 seq441；登錄 台股策略線 seq1 sha42899d489f9e0683（被公開收購、經營權變動、私募引進策略投資人，宣告後股價，事件層描述）。
+⛔ 2027-01-01 更正：不加 --pit 的舊表【不含後來下市的公司】（news 的 market 是現在的市場別，下市後變 pub，被 sii／otc 這道濾掉）。
+   要含已下市 ⇒ 用 `--pit`（公告日落在該股上市櫃有價期間內才收），輸出 *_pit.csv，多 market_then、basis 兩欄。
 來源：公開庫 `data/mops/news/<年>.csv`（MOPS 重大訊息主旨，1999 起全市場，含已下市）；只收 market ∈ {sii, otc}。
 ⚠ news 的 market 是「現在（或下市前）的市場別」，不是發布當時的市場 ⇒ 上市櫃之前（興櫃、未上市）發的重訊也會收進來；回測接價格時自然掉（無價），筆數會偏多一點。
 ⛔ 只用主旨；內文（應募人身分、收購價格、持股比例）讀不到 ⇒ 「策略性投資人」只能靠主旨，絕大多數私募主旨不寫應募人身分（見 E3）。
@@ -75,7 +77,10 @@ import argparse, csv, datetime, io, os, random, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
+sys.path.insert(0, REPO)
+import listed_period  # noqa: E402
 OUT = os.path.join(HERE, "takeover_events.csv")
+OUT_PIT = os.path.join(HERE, "takeover_events_pit.csv")
 OUT_E2 = os.path.join(HERE, "e2_candidates.csv")
 
 # ---- E1 ----
@@ -187,14 +192,24 @@ def main():
     ap.add_argument("--seed", type=int, default=20261022)
     ap.add_argument("--resample", action="store_true")
     ap.add_argument("--e2-candidates", default="", help="E2 候選三版輸出路徑（不給就不寫）")
+    ap.add_argument("--pit", action="store_true", help="用當時有沒有價格判市場、含已下市；輸出 takeover_events_pit.csv")
     a = ap.parse_args()
+    seg = listed_period.load(REPO, a.ref) if a.pit else None
     files = subprocess.run(["git", "-C", REPO, "ls-tree", "--name-only", a.ref, "data/mops/news/"],
                            capture_output=True, text=True).stdout.split()
     allrows = []
     for f in sorted(x for x in files if re.search(r"/\d{4}\.csv$", x)):
         t = subprocess.run(["git", "-C", REPO, "show", f"{a.ref}:{f}"], capture_output=True, text=True).stdout
         for r in csv.DictReader(io.StringIO(t)):
-            if r.get("market") not in ("sii", "otc"):
+            a_m = listed_period.market_at(seg, r["stock_id"], r["date"]) if seg else None
+            if seg is None:
+                if r.get("market") not in ("sii", "otc"):
+                    continue
+            elif a_m:
+                r["market_then"], r["basis"] = a_m, "price"
+            elif r.get("market") in ("sii", "otc") and r["date"] < listed_period.COVER[{"sii": "twse", "otc": "tpex"}[r["market"]]]:
+                r["market_then"], r["basis"] = "", "news_market"      # 早於日 K 起點 ⇒ 沒得對，照舊判準收
+            else:
                 continue
             r["s"] = re.sub(r"\s+", "", r.get("subject", ""))
             allrows.append(r)
@@ -273,14 +288,17 @@ def main():
     out = e1 + e1fu + e3 + e2m
     out.sort(key=lambda r: (r["date"], r.get("time", ""), r["stock_id"], r["cls"]))
     hdr = ["date", "time", "stock_id", "name", "market", "class", "followup", "first12m", "outcome", "acq_date",
-           "with_reduction", "reduction_gap", "reduction_type", "strategic_subj", "instrument", "overlap_e1", "subject", "serial"]
-    with io.open(OUT, "w", encoding="utf-8", newline="") as f:
+           "with_reduction", "reduction_gap", "reduction_type", "strategic_subj", "instrument", "overlap_e1", "subject", "serial"] + (["market_then", "basis"] if seg else [])
+    with io.open(OUT_PIT if seg else OUT, "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, lineterminator="\n"); w.writerow(hdr)
         for r in out:
             w.writerow([r["date"], r.get("time", ""), r["stock_id"], r.get("name", ""), r["market"], r["cls"], r["followup"],
                         r.get("first12m", ""), r.get("outcome", ""), r.get("acq_date", ""), r.get("with_reduction", ""),
                         r.get("reduction_gap", ""), r.get("reduction_type", ""), r.get("strategic_subj", ""),
-                        r.get("instrument", ""), r.get("overlap_e1", ""), r["subject"], r.get("serial", "")])
+                        r.get("instrument", ""), r.get("overlap_e1", ""), r["subject"], r.get("serial", "")] + ([r["market_then"], r["basis"]] if seg else []))
+    if seg:
+        g = listed_period.gone(seg); hit = {r["stock_id"] for r in out} & g
+        print(f"涵蓋檢查：2015 起後來消失的普通股 {len(g)} 家，本表有事件的 {len(hit)} 家｜早於日 K 起點、照 news 市場別收 {sum(r['basis'] != 'price' for r in out)} 列")
 
     # E2 候選三版（只在給 --e2-candidates 路徑時輸出；seq443 後不放 curated 目錄）
     e1_by = {}
@@ -319,7 +337,7 @@ def main():
         q1 = [x for x in e1 if (x["date"], x["stock_id"], x["subject"]) not in seen]
         q3 = [x for x in e3 if (x["date"], x["stock_id"], x["subject"]) not in seen]
         write_sample(p2, random.sample(q1, min(a.sample, len(q1))) + random.sample(q3, min(a.sample, len(q3))), cols)
-    if a.resample or not os.path.exists(pe2):
+    if a.resample or not (seg or os.path.exists(pe2)):
         random.seed(a.seed + 2)
         e2s = []
         for v in ("e2_v1", "e2_v2", "e2_v3"):
