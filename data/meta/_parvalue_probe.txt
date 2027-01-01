@@ -1,4 +1,4 @@
-# ⏱ 這一趟：2026-12-26T23:19:33+08:00（台北）｜ref claude/financial-market-analysis-mmm5kf｜Actions｜run 51965659471
+# ⏱ 這一趟：2027-01-01T21:43:44+08:00（台北）｜ref claude/financial-market-analysis-mmm5kf｜Actions｜run 53145388061
 # parvalue_probe.py 的輸出。這是探針結果，不是資料。
 # 端點：https://www.twse.com.tw/rwd/zh/change/TWTB8U
 
@@ -161,8 +161,8 @@
          toLoad:!0,autoChange:!1,beforeInit:e=>{},beforeRender:modifyJson,afterRender:()=>{},tables:[{align:"auto C8",sortable:!0,pagin:10}]});
       ── 第 3 段（1,097 字）
          (function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$
-         params={r:'a7010fb6cdc3a219',t:'MTc5ODI5ODM0MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).
-         origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a7010fb6cdc3a219',a=document.createElement('script');a.src=o?new URL(u,o).href:
+         params={r:'a731f20c3e36d6cb',t:'MTc5ODgxMDkyOA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).
+         origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a731f20c3e36d6cb',a=document.createElement('script');a.src=o?new URL(u,o).href:
          u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('if
          rame');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild
          (a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechang
@@ -172,22 +172,21 @@
       data-format = 'print'
      ── ⭐ 照它自己寫的形狀打一發（`API_PATTERN="/www/{LANG}/{ACTION}"` ⇒ `/www/<lang>/<action>`）
         https://www.tpex.org.tw/www/zh-tw/bulletin/pvChgAnn
-           [形狀] 430 bytes｜中文 68 字｜<tr> 0 個｜js 0 支｜開頭 '{"tables":[{"title":"","subtitle":"115年12月24日 上櫃股票變更股票面額預告表","totalCount":1,"fields":["�'
+           [形狀] 317 bytes｜中文 66 字｜<tr> 0 個｜js 0 支｜開頭 '{"tables":[{"title":"","subtitle":"115年12月31日 上櫃股票變更股票面額預告表","totalCount":0,"fields":["�'
            ⚠ 沒有列 ⇒ ⛔ 不可以讀成「這條路不通」（可能要 POST／要參數／是 js 空殼）
         https://www.tpex.org.tw/www/en-us/bulletin/pvChgAnn
-           [形狀] 345 bytes｜中文 0 字｜<tr> 0 個｜js 0 支｜開頭 '{"tables":[{"title":"","subtitle":"2026/12/24 Change of Par Value Announcement","totalCount":0,"fields":["Code","Name","'
+           [形狀] 345 bytes｜中文 0 字｜<tr> 0 個｜js 0 支｜開頭 '{"tables":[{"title":"","subtitle":"2026/12/31 Change of Par Value Announcement","totalCount":0,"fields":["Code","Name","'
            ⚠ 沒有列 ⇒ ⛔ 不可以讀成「這條路不通」（可能要 POST／要參數／是 js 空殼）
         https://www.tpex.org.tw/www/zh_hant/bulletin/pvChgAnn
            [形狀] 11,504 bytes｜中文 754 字｜<tr> 0 個｜js 10 支　⛔ **js 空殼**｜開頭 '<!DOCTYPE html><html lang="zh-Hant-tw"><head><title>404 - 證券櫃檯買賣中心</title><meta charset="utf-8"><meta na'
            ⚠ 沒有列 ⇒ ⛔ 不可以讀成「這條路不通」（可能要 POST／要參數／是 js 空殼）
      ── ⭐⭐ 照 `revivt`／`exDailyQ` 的既有配方 POST 一次（⛔ GET 的日期參數會被靜靜忽略，這句話在 `otc_exright_history` 檔頭）
-        https://www.tpex.org.tw/www/zh-tw/bulletin/pvChgAnn　[形狀] 430 bytes
-           ⭐ 它回顯的 `date`：（沒有這個鍵）｜`totalCount`：['1']
+        https://www.tpex.org.tw/www/zh-tw/bulletin/pvChgAnn　[形狀] 317 bytes
+           ⭐ 它回顯的 `date`：（沒有這個鍵）｜`totalCount`：['0']
            ⚠ 回應裡沒有 `date` 鍵 ⇒ ⛔ 這一格**判不出**參數有沒有生效（⚠ 不可以讀成「有生效」）
-           開頭 '{"tables":[{"title":"","subtitle":"115年12月24日 上櫃股票變更股票面額預告表","totalCount":1,"fields":["證券代號","證券名稱","停止買賣日期","變更股票面額換股率","變更前股票面額","變更後股票面額","恢復買賣日期","恢復買賣參考價"]'
+           開頭 '{"tables":[{"title":"","subtitle":"115年12月31日 上櫃股票變更股票面額預告表","totalCount":0,"fields":["證券代號","證券名稱","停止買賣日期","變更股票面額換股率","變更前股票面額","變更後股票面額","恢復買賣日期","恢復買賣參考價"]'
            ── ⭐ 原始回應整份（⛔ 不是摘要）──
-             {"tables":[{"title":"","subtitle":"115年12月24日 上櫃股票變更股票面額預告表","totalCount":1,"fields":["證券代號","證券名稱","停止買賣日期","變更股票面額換股率","變更前股票面額","變更後股票面額","恢復買賣日期","恢復買賣參考價"],"data":[["6870","騰雲","1151217","4.00000
-             000","10.00","2.50","1151228","./change/quotes.html?param2=10.00&param3=2.50"]]}],"stat":"ok"}
+             {"tables":[{"title":"","subtitle":"115年12月31日 上櫃股票變更股票面額預告表","totalCount":0,"fields":["證券代號","證券名稱","停止買賣日期","變更股票面額換股率","變更前股票面額","變更後股票面額","恢復買賣日期","恢復買賣參考價"],"data":[]}],"stat":"ok"}
 
   ── 變更股票面額恢復交易參考價
      https://www.tpex.org.tw/zh-tw/announce/market/change/reference.html
@@ -320,8 +319,8 @@
          t>.hide");popupWindow.open(e.html())}));
       ── 第 3 段（1,097 字）
          (function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$
-         params={r:'a7010fd2ed0468e8',t:'MTc5ODI5ODM0NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).
-         origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a7010fd2ed0468e8',a=document.createElement('script');a.src=o?new URL(u,o).href:
+         params={r:'a731f31c3b44476b',t:'MTc5ODgxMDk3MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).
+         origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a731f31c3b44476b',a=document.createElement('script');a.src=o?new URL(u,o).href:
          u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('if
          rame');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild
          (a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechang
@@ -333,12 +332,14 @@
       data-start = '20190909'
      ── ⭐ 照它自己寫的形狀打一發（`API_PATTERN="/www/{LANG}/{ACTION}"` ⇒ `/www/<lang>/<action>`）
         https://www.tpex.org.tw/www/zh-tw/bulletin/pvChgRslt
-           [形狀] 849 bytes｜中文 99 字｜<tr> 6 個｜js 0 支｜開頭 '{"date":"20261226~20261228","tables":[{"title":"","totalCount":1,"fields":["恢復買賣日期","證券代號","證券�'
-           ⭐ 有列 ⇒ 下一步是問它吃不吃期間參數
+           [形狀] 292 bytes｜中文 52 字｜<tr> 0 個｜js 0 支｜開頭 '{"date":"20270101~null","tables":[{"title":"","totalCount":0,"fields":["恢復買賣日期","證券代號","證券名稱'
+           ⚠ 沒有列 ⇒ ⛔ 不可以讀成「這條路不通」（可能要 POST／要參數／是 js 空殼）
         https://www.tpex.org.tw/www/en-us/bulletin/pvChgRslt
-           [形狀] 1,115 bytes｜中文 0 字｜<tr> 6 個｜js 0 支｜開頭 '{"date":"20261226~20261228","tables":[{"title":"","totalCount":1,"fields":["Resume Trading Date","Code","Name","Closing '
-           ⭐ 有列 ⇒ 下一步是問它吃不吃期間參數
-        https://www.tpex.org.tw/www/zh_hant/bulletin/pvChgRslt　⛔ HTTP 404 Not Found | <html> <head><meta http-equiv="refresh" content="0; url=h...{function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.docum　⇒ ⚠ 取不回來**不等於**它不存在
+           [形狀] 316 bytes｜中文 0 字｜<tr> 0 個｜js 0 支｜開頭 '{"date":"20270101~null","tables":[{"title":"","totalCount":0,"fields":["Resume Trading Date","Code","Name","Closing Pric'
+           ⚠ 沒有列 ⇒ ⛔ 不可以讀成「這條路不通」（可能要 POST／要參數／是 js 空殼）
+        https://www.tpex.org.tw/www/zh_hant/bulletin/pvChgRslt
+           [形狀] 11,504 bytes｜中文 754 字｜<tr> 0 個｜js 10 支　⛔ **js 空殼**｜開頭 '<!DOCTYPE html><html lang="zh-Hant-tw"><head><title>404 - 證券櫃檯買賣中心</title><meta charset="utf-8"><meta na'
+           ⚠ 沒有列 ⇒ ⛔ 不可以讀成「這條路不通」（可能要 POST／要參數／是 js 空殼）
      ── ⭐⭐ 照 `revivt`／`exDailyQ` 的既有配方 POST 一次（⛔ GET 的日期參數會被靜靜忽略，這句話在 `otc_exright_history` 檔頭）
         https://www.tpex.org.tw/www/zh-tw/bulletin/pvChgRslt　[形狀] 8,025 bytes
            ⭐ 它回顯的 `date`：20150101~20260915｜`totalCount`：['14']
@@ -457,10 +458,10 @@ TWSE 踩過：`TWT49U` 不吃 `date` 卻把它原樣回傳，日期核對被騙�
      ⇒ 2015 以前 **0 筆**（⇒ 我方 par_change.csv 從 2015 起是完整的）
 
 [T9] ★★ 減資 TWTAUU 一次要十五年＋**雙向**對我方的 535 筆（使用者 2026-09-09 15:20 提供）
-  ── ① 我方在用的（帶 /zh/）：2011-01-01 ~ 20261226
-     ✓ 帶 /zh/：stat='OK'｜title='100年01月01日 至 115年12月26日 股票減資恢復買賣參考價格'｜列數 409
+  ── ① 我方在用的（帶 /zh/）：2011-01-01 ~ 20270101
+     ✓ 帶 /zh/：stat='OK'｜title='100年01月01日 至 116年01月01日 股票減資恢復買賣參考價格'｜列數 409
   ── ② 使用者給的（不帶 /zh/），⛔ 只是要看兩條是不是同一個東西
-     ✓ 不帶 /zh/：stat='OK'｜title='100年01月01日 至 115年12月26日 股票減資恢復買賣參考價格'｜列數 409
+     ✓ 不帶 /zh/：stat='OK'｜title='100年01月01日 至 116年01月01日 股票減資恢復買賣參考價格'｜列數 409
      ⇒ 兩條列數 409 vs 409（一樣 ⇒ 同一個東西，`/zh/` 可有可無）
      官方 409 列｜解析出 404 筆｜日期 2011-01-25 ~ 2026-12-21
      ── 雙向對帳（只比 2013-01-16 之後，⛔ 我方價格從 2015 起，拿更早的官方事件說我方漏抓是錯的比法）
@@ -484,12 +485,12 @@ TWSE 踩過：`TWT49U` 不吃 `date` 卻把它原樣回傳，日期核對被騙�
        末列：[27, '6957', '裕慶-KY', '115/12/16', '8:00', '115/12/17', '8:00']
   ── ③ 帶日期（⛔ TWSE 會把 `date` 原樣抄回來，**只能看 title**）
      ✓ ?date=20150701&response=json｜stat='OK'｜title='暫停交易證券 查詢範圍：全部上市證券 期間：115/12/16 到 115/12/16'｜列數 27｜2,378 bytes
-     ✓ ?date=20261226&response=json｜stat='OK'｜title='暫停交易證券 查詢範圍：全部上市證券 期間：115/12/16 到 115/12/16'｜列數 27｜2,378 bytes
-     ✓ ?startDate=20150101&endDate=20261226&response=json｜stat='OK'｜title='暫停交易證券 查詢範圍：全部上市證券 期間：104/01/01 到 115/12/26'｜列數 7243｜541,554 bytes
+     ✓ ?date=20270101&response=json｜stat='OK'｜title='暫停交易證券 查詢範圍：全部上市證券 期間：115/12/16 到 115/12/16'｜列數 27｜2,378 bytes
+     ✓ ?startDate=20150101&endDate=20270101&response=json｜stat='OK'｜title='暫停交易證券 查詢範圍：全部上市證券 期間：104/01/01 到 116/01/01'｜列數 7243｜541,554 bytes
      ⇒ ⭐ 3 發**回應不同** ⇒ 參數有生效，下一步是確認它回的是不是**被要求的那一個日期**（⛔ 看 title，不看回音的 date）
 
   ── ④ ⭐ 它解不解釋得掉我方的長洞（⛔ 端點可用 ≠ 對我方有用）
-     ✓ 長區間 7243 列｜title='暫停交易證券 查詢範圍：全部上市證券 期間：104/01/01 到 115/12/26'
+     ✓ 長區間 7243 列｜title='暫停交易證券 查詢範圍：全部上市證券 期間：104/01/01 到 116/01/01'
        ⚠ **回音要對得上我要的區間**（TWT49U 那次就是回音沒對上，把 2026 的資料寫進 2015 的每一天）
        解析出 7,243 筆／6,683 檔｜暫停日 2015-03-30 ~ 2026-12-16
      ★ 流動性足夠（要查的那幾檔）：7 個｜**TWTAWU 解釋得掉 1｜解釋不掉 6**
@@ -514,9 +515,9 @@ TWSE 踩過：`TWT49U` 不吃 `date` 卻把它原樣回傳，日期核對被騙�
 [T12] 回測線要的 `FMNPTK`／`FMSRFK`（⛔ 區段名我不知道，逐個試）
      判準：stat=OK ＋ **title 要提到我要的標的與期間** ＋ 欄位逐字 ＋ 列數
   ── FMNPTK
-     ✓ afterTrading/｜stat='OK'｜title=None｜列數 32
+     ✓ afterTrading/｜stat='OK'｜title=None｜列數 33
        欄位逐字：['年度', '成交股數', '成交金額', '成交筆數', '最高價', '日期', '最低價', '日期', '收盤平均價']
-       首列：[83, '260,767,893', '43,077,714,614', '90,627', '177.00', '10/05', '96.00', '9/05', '159.04']｜末列：[114, '8,999,950,601', '10,296,188,010,790', '18,620,227', '1,550.00', '12/31', '780.00', '4/09', '1,163.06']
+       首列：[83, '260,767,893', '43,077,714,614', '90,627', '177.00', '10/05', '96.00', '9/05', '159.04']｜末列：[115, '9,139,239,630', '19,727,790,784,722', '41,847,147', '2,590.00', '10/06', '1,545.00', '1/02', '2,189.09']
   ── FMSRFK
      ✓ afterTrading/｜stat='OK'｜title='114年2330 台積電           月成交資訊'｜列數 12
        欄位逐字：['年度', '月份', '最高價', '最低價', '加權(A/B)平均價', '成交筆數', '成交金額(A)', '成交股數(B)', '週轉率(%)']

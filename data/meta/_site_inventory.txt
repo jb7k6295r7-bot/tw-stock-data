@@ -1,4 +1,4 @@
-# ⏱ 這一趟：2026-12-26T23:24:27+08:00（台北）｜ref claude/financial-market-analysis-mmm5kf｜Actions｜run 51965659471
+# ⏱ 這一趟：2027-01-01T21:56:50+08:00（台北）｜ref claude/financial-market-analysis-mmm5kf｜Actions｜run 53145388061
 # site_inventory.py 的輸出。**只讀不寫資料。**
 # 問的是：「這個站到底有沒有我要的東西」——一次問完。
 # ⛔ 它只回答「選單上有沒有這個名字」，不回答「那條端點能不能用」。
@@ -9,7 +9,7 @@
   ⇒ 命中之後仍然要照 `docs/NEW_ENDPOINT.md` 走一次（第 0 步：先印 notes／hints／title／params／total）。
 
 ── TWSE｜https://www.twse.com.tw/res/data/zh/menu-mega.html
-   ✓ 36,153 bytes｜攤平出 **280 條**選單項目
+   ✓ 36,278 bytes｜攤平出 **281 條**選單項目
 
 ── TPEx｜https://www.tpex.org.tw/data/menu/zh-tw/menu.json
    ✓ 73,635 bytes｜攤平出 **804 條**選單項目
@@ -18,7 +18,7 @@
    ✓ 309,984 bytes｜攤平出 **143 條**選單項目
 
 ── TPEx-OpenAPI｜https://www.tpex.org.tw/openapi/swagger.json
-   ✓ 476,923 bytes｜攤平出 **225 條**選單項目
+   ✓ 476,866 bytes｜攤平出 **225 條**選單項目
 
 ── TWSE-sitemap｜https://www.twse.com.tw/sitemap.xml
    ✓ 261,860 bytes｜攤平出 **3109 條**選單項目
@@ -26,7 +26,7 @@
 ── 逐條比對「我方還缺什麼」──
 
 ★ 月營收（歷史，逐月）
-   TWSE：⛔ 選單上**沒有**這個名字（⚠ 這不代表站上沒有，只代表選單沒列｜這份目錄 275/280 條含中文）
+   TWSE：⛔ 選單上**沒有**這個名字（⚠ 這不代表站上沒有，只代表選單沒列｜這份目錄 276/281 條含中文）
    TPEx：⭐ **3 條**
       上櫃 / 上櫃公司資訊 / 上櫃財務統計報表 / 上櫃公司月報 / 營業額及背書保證金額彙總表
         → /zh-tw/mainboard/listed/month/revenue.html
@@ -51,7 +51,7 @@
    TWSE-sitemap：⛔ 選單上**沒有**這個名字（⚠ 這不代表站上沒有，只代表選單沒列｜這份目錄 0/3109 條含中文）
 
 ★ 財報（歷史，逐季）
-   TWSE：⛔ 選單上**沒有**這個名字（⚠ 這不代表站上沒有，只代表選單沒列｜這份目錄 275/280 條含中文）
+   TWSE：⛔ 選單上**沒有**這個名字（⚠ 這不代表站上沒有，只代表選單沒列｜這份目錄 276/281 條含中文）
    TPEx：⭐ **12 條**
       上櫃 / 上櫃公司資訊 / 上櫃財務統計報表 / 上櫃公司季報
         → /zh-tw/mainboard/listed/financial/summary.html
@@ -250,7 +250,7 @@
    TWSE-sitemap：⛔⛔ 這份目錄 3109 條**一條中文都沒有**，而這一列沒有路徑詞 ⇒ 這個 0 是結構造成的，**不是「站上沒有」**
 
 ★ 集保／股權分散（歷史）
-   TWSE：⛔ 選單上**沒有**這個名字（⚠ 這不代表站上沒有，只代表選單沒列｜這份目錄 275/280 條含中文）
+   TWSE：⛔ 選單上**沒有**這個名字（⚠ 這不代表站上沒有，只代表選單沒列｜這份目錄 276/281 條含中文）
    TPEx：⛔ 選單上**沒有**這個名字（⚠ 這不代表站上沒有，只代表選單沒列｜這份目錄 801/804 條含中文）
    TWSE-OpenAPI：⛔ 選單上**沒有**這個名字（⚠ 這不代表站上沒有，只代表選單沒列｜這份目錄 143/143 條含中文）
    TPEx-OpenAPI：⛔ 選單上**沒有**這個名字（⚠ 這不代表站上沒有，只代表選單沒列｜這份目錄 225/225 條含中文）
@@ -340,7 +340,9 @@
    TWSE-sitemap：⛔⛔ 這份目錄 3109 條**一條中文都沒有**，而這一列沒有路徑詞 ⇒ 這個 0 是結構造成的，**不是「站上沒有」**
 
 ★ 變更股票面額
-   TWSE：⭐ **2 條**
+   TWSE：⭐ **3 條**
+      採彈性面額之上市公司資訊
+        → ${root}/zh/listed/listed/flexible-value-listing.html
       變更股票面額預告表
         → ${root}/zh/announcement/change/twtb7u.html
       變更股票面額恢復買賣參考價格
@@ -536,7 +538,7 @@
    TWSE-sitemap：⛔⛔ 這份目錄 3109 條**一條中文都沒有**，而這一列沒有路徑詞 ⇒ 這個 0 是結構造成的，**不是「站上沒有」**
 
 ★ 發行股數／股本
-   TWSE：⛔ 選單上**沒有**這個名字（⚠ 這不代表站上沒有，只代表選單沒列｜這份目錄 275/280 條含中文）
+   TWSE：⛔ 選單上**沒有**這個名字（⚠ 這不代表站上沒有，只代表選單沒列｜這份目錄 276/281 條含中文）
    TPEx：⭐ **3 條**
       上櫃 / 交易資訊 / 盤後資訊 / 個股本益比、殖利率及股價淨值比(依日期查詢)
         → /zh-tw/mainboard/trading/info/daily-pe.html
@@ -953,7 +955,7 @@
         → https://www.twse.com.tw/zh/brokerService/downloads/T30/T30/
 
 ★ 八大行庫／官股買賣
-   TWSE：⛔ 選單上**沒有**這個名字（⚠ 這不代表站上沒有，只代表選單沒列｜這份目錄 275/280 條含中文）
+   TWSE：⛔ 選單上**沒有**這個名字（⚠ 這不代表站上沒有，只代表選單沒列｜這份目錄 276/281 條含中文）
    TPEx：⛔ 選單上**沒有**這個名字（⚠ 這不代表站上沒有，只代表選單沒列｜這份目錄 801/804 條含中文）
    TWSE-OpenAPI：⛔ 選單上**沒有**這個名字（⚠ 這不代表站上沒有，只代表選單沒列｜這份目錄 143/143 條含中文）
    TPEx-OpenAPI：⛔ 選單上**沒有**這個名字（⚠ 這不代表站上沒有，只代表選單沒列｜這份目錄 225/225 條含中文）
@@ -1126,7 +1128,7 @@
       臺灣證券交易所FMI原則資訊揭露及自我評估報告
         → ${root}/zh/clearing/download/pfmidisclosure20180912zh.pdf
       即時重大訊息
-        → http://mops.twse.com.tw/mops/web/t05sr01_1
+        → https://mops.twse.com.tw/mops/#/web/t05sr01_1
    TPEx：⭐ **21 條**
       上櫃 / 交易資訊 / 交易制度專區 / 開收盤前資訊揭露配套措施專區
         → /zh-tw/mainboard/trading/rules/opening-closing.html
@@ -1399,12 +1401,12 @@
    TWSE-sitemap：⛔⛔ 這份目錄 3109 條**一條中文都沒有**，而這一列沒有路徑詞 ⇒ 這個 0 是結構造成的，**不是「站上沒有」**
 
 ── ⭐ 掃描範圍表（⛔ 只要有一列失敗，這一趟就不可以寫出「官方沒有」）──
-  ✅ TWSE｜280 條（含中文 275）｜https://www.twse.com.tw/res/data/zh/menu-mega.html
+  ✅ TWSE｜281 條（含中文 276）｜https://www.twse.com.tw/res/data/zh/menu-mega.html
   ✅ TPEx｜804 條（含中文 801）｜https://www.tpex.org.tw/data/menu/zh-tw/menu.json
   ✅ TWSE-OpenAPI｜143 條（含中文 143）｜https://openapi.twse.com.tw/v1/swagger.json
   ✅ TPEx-OpenAPI｜225 條（含中文 225）｜https://www.tpex.org.tw/openapi/swagger.json
   ✅ TWSE-sitemap｜3109 條（含中文 0）｜https://www.twse.com.tw/sitemap.xml
-  ⇒ 成功 5 / 5 份目錄｜合計 4,561 條
+  ⇒ 成功 5 / 5 份目錄｜合計 4,562 條
 
 ── ⇒ 這份輸出的用法 ──
   ① 有命中的：拿連結照 `docs/NEW_ENDPOINT.md` 走一次，⛔ 不要直接當成可用
