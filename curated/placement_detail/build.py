@@ -47,6 +47,7 @@ GAP = 4.5
 BLOCK = re.compile(r"安全性考量|驗證碼|captcha|CAPTCHA|THE PAGE CANNOT BE ACCESSED|查詢過量|過於頻繁|請稍後再|Too Many|Forbidden")
 _last = [0.0]
 _echo_bad = [0]
+PIT = False
 
 
 def log(msg):
@@ -161,6 +162,10 @@ def parse_detail(h):
 
 
 def load_e3(ref):
+    if PIT:   # 含已下市版（2027-01-01）：market 是現在的市場別（下市＝pub）⇒ 改用事件當時的市場；沒有就照舊
+        t = open(os.path.join(REPO, "curated", "takeover_events", "takeover_events_pit.csv"), encoding="utf-8").read()
+        return [dict(r, market={"twse": "sii", "tpex": "otc"}.get(r["market_then"], r["market"]))
+                for r in csv.DictReader(io.StringIO(t)) if r["class"] == "E3"]
     if ref == "worktree":  # 用工作目錄裡剛重產、尚未入庫的 takeover_events.csv
         t = open(os.path.join(REPO, "curated", "takeover_events", "takeover_events.csv"), encoding="utf-8").read()
     else:
@@ -189,7 +194,7 @@ def fetch(e3, only):
     todo = []
     for i, (sid, mk) in enumerate(sorted(firms.items())):
         got = None
-        for m2 in (mk, "otc" if mk == "sii" else "sii"):
+        for m2 in (mk, "otc" if mk == "sii" else "sii") + (("pub",) if PIT else ()):
             p = list_path(sid, m2)
             if os.path.exists(p):
                 h = open(p, encoding="utf-8").read()
@@ -262,7 +267,7 @@ def build(e3, ref):
     hdr = ["stock_id", "decide_date", "report_type", "stock_kind", "sec_kind", "is_bond", "form_title", "is_insider", "is_strategic",
            "control_change", "non_cash", "indep_objection", "price_floor_pct", "fs_period", "nav_ps", "net_income_k", "accum_pl_k",
            "close_prev", "report_date", "first_confirm_date", "echo_ok", "fetched"]
-    with io.open(os.path.join(HERE, "placement_detail.csv"), "w", encoding="utf-8", newline="") as f:
+    with io.open(os.path.join(HERE, "placement_detail_pit.csv" if PIT else "placement_detail.csv"), "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, lineterminator="\n"); w.writerow(hdr)
         for r in uniq:
             w.writerow([r.get(c, "") for c in hdr])
@@ -289,7 +294,7 @@ def build(e3, ref):
         out.append([e["date"], e["stock_id"], e.get("name", ""), e.get("first12m", ""), e["subject"], c["decide_date"], best, len(cs),
                     "+".join(sorted({x["report_type"] for x in cs})), "+".join(sorted({x["sec_kind"] for x in cs})),
                     int(any(x["is_bond"] for x in cs)), c.get("is_insider", ""), c.get("is_strategic", ""), c.get("control_change", "")])
-    with io.open(os.path.join(HERE, "e3_placement_match.csv"), "w", encoding="utf-8", newline="") as f:
+    with io.open(os.path.join(HERE, "e3_placement_match_pit.csv" if PIT else "e3_placement_match.csv"), "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, lineterminator="\n"); w.writerow(mhdr); w.writerows(out)
     # summary
     new = [r for r in uniq if r.get("fetched")]
@@ -315,7 +320,10 @@ def main():
     ap.add_argument("--fetch", action="store_true")
     ap.add_argument("--build", action="store_true")
     ap.add_argument("--only", default="")
+    ap.add_argument("--pit", action="store_true", help="公司取自 takeover_events_pit.csv（含已下市），輸出 *_pit.csv；舊檔不動")
     a = ap.parse_args()
+    global PIT
+    PIT = a.pit
     if not a.fetch and not a.build:
         a.fetch = a.build = True
     e3 = load_e3(a.ref)
