@@ -1,4 +1,4 @@
-# 2026-12-02 仍缺股數 20 檔
+# 2027-01-01 仍缺股數 28 檔
 01001T,土銀富邦R1,twse
 01002T,土銀國泰R1,twse
 01004T,土銀富邦R2,twse
@@ -19,3 +19,11 @@
 020036,元大金融配息N,twse
 020037,元大金融高股息N,twse
 020038,元大ESG配息N,twse
+7548,偉喬生醫,emerging
+7977,亞洲準譯,emerging
+7978,明昌國際,emerging
+7979,中欣實業,emerging
+7982,森森燒肉,emerging
+7983,欣亞,emerging
+7985,磐石,emerging
+7986,長聯科技,emerging
