@@ -1094,7 +1094,10 @@ def main():
 
     def _note(kind, per, mkt, msg):
         """★ 尚未公告的期別**不是失敗**——但判準要對，否則會反過來把失敗藏起來。"""
-        st = "pending" if _pending(per) else "fail"
+        # 2027-01-01：每月 1～5 日，上個月的月營收常常還沒有任何公司申報（元旦、連假）⇒ 0 列是「還沒公告」，不是失敗
+        early = (kind == "revenue" and msg.startswith("0 列") and time.localtime().tm_mday <= 5
+                 and per == time.strftime("%Y-%m", time.localtime(time.time() - 6 * 86400)))
+        st = "pending" if _pending(per) or early else "fail"
         state[(kind, per, mkt)] = (st, msg)
         (pending if st == "pending" else fails).append((kind, per, mkt, msg))
 

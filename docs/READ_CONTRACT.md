@@ -65,6 +65,11 @@ grep 不到某個欄位就推論「**資料庫沒有處置資料**」，一口�
 - **停止買賣**：`stophalt` 一天一檔，沒有檔時看 `_asked.json`（empty＝問過、那天沒有）。11-30、12-01 兩天沒有問過。目前停很久的看 `meta/longhalt.csv`。
 - **已凍結、不會再更新**：`data/history/<代號>_*.csv` 與 `data/latest/<代號>_*` 只有早期幾檔看板股；`meta/twse_reduce_early`、`otc_reduce_early`、`crypto_usdt_funding_early` 是一次性整理；興櫃月表 `universe/esb` 停在 2026-09-03（之後看 `daily` 的 emerging）。
 - **每天自動抓怪**：`row_check.py` 檢查漲跌停舊值、股數跳動、重複列、斷列、沒有事件的除息缺口（2015 起全跑過，除了上面列的沒有別的）。
+- ⛔⛔ **哪些表沒有「後來下市的公司」（2027-01-01 全庫檢查；2015 起消失的普通股 151 家）**：
+  - **幾乎沒有（1～3 家）**：`mops/fs_hist`、`bs_hist`、`revenue_hist`、`mops/fs`、`bs`、`revenue`、`meta/capital`、`par_timeline`、`industry`、`dividend_split/mops_*`、`seo_cb_events.csv`、`takeover_events.csv`、`placement_detail.csv`、`e3_placement_match.csv`；`industry_hist/industry_pit` 只有 23 家 ⇒ ⛔ 拿來做歷史研究會有存活者偏差。
+  - **齊的（改讀這些）**：季財報 `mops/fin_hist` 與 `meta/fs_xbrl`（151/151，2013Q1 起）；重訊 `mops/news`；財報日 `filing_dates`；`foreign_holding`、`insider_holding`；事件表改讀 `*_pit.csv`。
+  - **月營收仍有缺口**：`meta/revenue_delisted` 補了 73 家（2021 年以後下市的齊全）；2015～2020 年下市的約 80 家沒有免費來源 ⇒ 只能用 `fin_hist` 的季營收。
+  - 自己查：`python3 delisted_coverage.py`（每張表比較「消失的公司」與「現存公司」的出現率；差一倍以上標 ⚠）。新增歷史表前先跑一次。
 - **庫藏股 `data/meta/treasury_buyback.csv`**：2026-12-26 起含已下市公司（多 698 件：580 件已下市、118 件現為興櫃或公開發行）；之前只有當時還在上市櫃的公司，有生存者偏誤。
   `market` 是【今天】的市場，空白＝今天不在上市櫃，⛔ 不是決議當時的市場。`seq` 每次重抓會變，⛔ 不可當鍵；鍵用 `stock_id, board_date, period_start`。`*_now` 欄是今天的最終狀態，回測不可用。
 
